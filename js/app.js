@@ -1,0 +1,1680 @@
+/* =====================================================================
+   EL TREN DEL CIVIL · VALÈNCIA ➔ ALACANT (PARA MARTA)
+   Mobile-First Safari Web Game · Zero-dependency ES5/ES6 clean JS
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'tren_civil_marta_v1';
+  const LETTERS = ['A', 'B', 'C', 'D'];
+
+  const VAGON_META = [
+    {
+      num: 1,
+      badge: 'Vagón 1 · Inicial',
+      shortTitle: 'Clase Turista',
+      img: './assets/vagon-1-turista.jpg',
+      character: '🎫 Revisor de Renfe (con guiño de Cardós)',
+      dialogue:
+        '«¡Billetes y acciones reales, por favor! El tren acaba de clavarse entre Xàtiva y Villena. Si Marta no domina la reivindicatoria, la LPH, las hipotecas y las garantías personales, de aquí no pasamos ni a empujones.»',
+      themeClass: ''
+    },
+    {
+      num: 2,
+      badge: 'Vagón 2 · Cocina',
+      shortTitle: 'Vagón Cafetería',
+      img: './assets/vagon-2-cafeteria.jpg',
+      character: '☕ Camarero de la Cafetería Renfe',
+      dialogue:
+        '«¡Marchando una horchata bien fría y dos contratos de alquiler! Ojo que aquí la LAU 2026 viene calentita: habitaciones, temporales, IRAV, cláusulas abusivas y solares por obra futura. ¡Que no te cuelen un local por vivienda!»',
+      themeClass: ''
+    },
+    {
+      num: 3,
+      badge: 'Vagón 3 · Preferente',
+      shortTitle: 'Primera Clase',
+      img: './assets/vagon-3-primera.jpg',
+      character: '💍 Pareja en crisis en asiento 4A–4B',
+      dialogue:
+        '«¡Perdone, abogada! Dígale a mi ex que la hipoteca NO es carga del matrimonio y que el art. 1438 CC solo vale en separación de bienes… ¡y de paso ayúdenos con el cuaderno particional del abuelo antes de llegar a Elda!»',
+      themeClass: ''
+    },
+    {
+      num: 4,
+      badge: 'Vagón 4 · VIP Satírico',
+      shortTitle: 'Vagón PSOE (Parodia)',
+      img: './assets/vagon-4-psoe.jpg',
+      character: '💼 Político con maletín y Juez de peluca torcida',
+      dialogue:
+        '«¡Chist, Marta, entra sin hacer ruido! Aquí brindamos entre sociedades pantalla, pactos parasociales en sobres cerrados y juntas convocadas “sin querer”. Solo alguien que domine la LSC y el levantamiento del velo nos desbarata el chiringuito.»',
+      themeClass: 'psoe-theme',
+      cardClass: 'vagon-psoe'
+    },
+    {
+      num: 5,
+      badge: 'Vagón 5 · Cabina',
+      shortTitle: 'Cabina del Maquinista',
+      img: './assets/vagon-5-maquinista.jpg',
+      character: '🚆 Maquinista del Media Distancia',
+      dialogue:
+        '«¡Marta, menos mal que llegas! El tren está bloqueado por un MASC sin acreditar y una inadmisión de prueba en Audiencia Previa. Supera Litigación Civil, tira de la palanca verde START y te llevo directa a Alacant-Terminal.»',
+      themeClass: ''
+    }
+  ];
+
+  const LAWS_BOE = [
+    { sigla: 'CC', nombre: 'Código Civil (1889)', desc: 'Reales, obligaciones, contratos, familia, sucesiones, art. 1438', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763' },
+    { sigla: 'LEC', nombre: 'Ley 1/2000 de Enjuiciamiento Civil', desc: 'Preliminares, cautelares, demanda, AP, juicio, familia 748–778', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2000-323' },
+    { sigla: 'LSC', nombre: 'RDL 1/2010 Sociedades de Capital', desc: 'SA y SRL, junta, quórums, administradores, cuentas, disolución', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2010-10544' },
+    { sigla: 'LAU', nombre: 'Ley 29/1994 Arrendamientos Urbanos', desc: 'Vivienda, uso distinto, prórrogas, fianza, tanteo, reformas', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003' },
+    { sigla: 'LO 1/2025', nombre: 'Ley Eficiencia Justicia (MASC)', desc: 'MASC obligatorio (30d/3m/1a), Tribunales de Instancia, verbal 438.8', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2025-76' },
+    { sigla: 'LPH', nombre: 'Ley 49/1960 Propiedad Horizontal', desc: 'Mayorías art. 17 (3/5, VUT 17.12), impugnación art. 18 (3m/1a)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906' },
+    { sigla: 'LCCI', nombre: 'Ley 5/2019 Crédito Inmobiliario', desc: 'Vencimiento anticipado (3%/12m · 7%/15m), gastos hipoteca', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814' },
+    { sigla: 'TRLGDCU', nombre: 'RDL 1/2007 Consumidores y Usuarios', desc: 'Consumidor art. 3, cláusulas abusivas arts. 82–90, nulidad art. 83', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555' },
+    { sigla: 'LCGC', nombre: 'Ley 7/1998 Condiciones Generales', desc: 'Control incorporación B2B y B2C, interpretación contra proferentem', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1998-8789' },
+    { sigla: 'RDL 5/2023', nombre: 'Modificaciones Estructurales', desc: 'Transformación, fusión, escisión/segregación, cesión global', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2023-15135' },
+    { sigla: 'LCRJA CV', nombre: 'Ley 3/2013 Contratos Agrarios CV', desc: 'Venta a ull, per arrovat, alfarrassador, tornallom (única foral vigente)', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2013-9025' },
+    { sigla: 'LH', nombre: 'Ley Hipotecaria (1946)', desc: 'Arts. 14 (heredero único), 34, 38, 114 (+3 pts), 129 bis', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453' }
+  ];
+
+  const PROFESSORS_CHEATSHEET = [
+    {
+      name: 'José María Cardós Elena',
+      weight: '35% examen',
+      role: 'Coordinador Civil · Prof. Ayudante Doctor UV · Ex-Cuatrecasas (15+ años) · Esp. Derecho Civil Valenciano',
+      tips: 'Sus preguntas son 100% micro-casos prácticos con matrices simétricas 2×2. Trampas favoritas: declarativa vs. reivindicatoria, voto presunto ausente LPH (solo si se aprobó), vencimiento anticipado LCCI (1ª mitad 3%/12 vs 2ª 7%/15), cláusula penal por retraso (no moderable), fianza vivienda vs. local, y novedades LAU 2026 (habitaciones, temporales 32d–12m, IRAV 2%, art. 21.5, enervación Admón.).'
+    },
+    {
+      name: 'María Jesús Romero Bella',
+      weight: '15% examen',
+      role: 'Abogada ICAV (Familia) · Prof. externa UV',
+      tips: 'Preguntas directas de juzgado ("Cauce + Causa"). Repasa sus 20 alertas de examen: alimentos sí caben en custodia compartida, hipoteca = pasivo (no carga), compensatoria en cualquier régimen vs. art. 1438 SOLO separación de bienes, medidas provisionales NUNCA por escrito y solo una parte, 771 dura 30 días y nunca cabe en modificación, 156 CC (patria potestad) vs. 158 CC (riesgo), apelación no cabe en mutuo acuerdo con hijos, medidas ejecutables pese a apelación (774.5 LEC).'
+    },
+    {
+      name: 'Guillermo José Duyos Lledó',
+      weight: '15% examen',
+      role: 'Abogado litigador ICAV · Ex-diputado Junta ICAV · Litigación y Herencias',
+      tips: 'Usa nombres con humor ("Promociones Nos Forramos SL"). Claves: heredero único NO hace partición (documento privado con firma legitimada art. 14 LH), contador-partidor dativo (50%), medidas cautelares nunca de oficio (solo actor/reconvencional), MASC LO 1/2025 (30d/3m/1a y exclusiones), diligencias preliminares (3d caución / 1m demanda), incomparecencia ambos en Ordinario = visto para sentencia (art. 432), diligencias finales también en Verbal.'
+    },
+    {
+      name: 'Alberto Miguel Primo Llácer',
+      weight: '10% examen',
+      role: 'Prof. Asociado Civil UV · Primo Llácer Abogados · Ex-alcalde Alcàsser',
+      tips: 'Muy preciso con ámbitos normativos y jurisprudencia TS/TJUE: B2B aplica SOLO LCGC (nunca TRLGDCU), permuta solar por obra futura (sin tercería de dominio: derecho de crédito STS 1992), aval a primer requerimiento como solución barata, comunidad de propietarios y abogado fuera de despacho = consumidores, intereses moratorios abusivos → sigue remuneratorio, DA 1ª LOE cantidades a cuenta.'
+    },
+    {
+      name: 'Rosa Sendra Morera / Pilar Colomer',
+      weight: '10% examen',
+      role: 'Abogadas litigadoras ICAV · Fase declarativa (Demanda, Contestación, AP)',
+      tips: 'Técnica procesal pura: rebeldía NO equivale a allanamiento (art. 496), inadmisión de prueba en AP → reposición in voce resuelta en el acto + protesta (art. 285.2), preclusión art. 400, art. 264.4º MASC, reconvención conexa (cabe verbal en ordinario, no al revés), poder especial procurador en AP, sentencia sin juicio en 20d (art. 429.8), reforma Verbal art. 438.8 (5d prueba / 3d impugnar).'
+    },
+    {
+      name: 'J. L. López Guardiola y P. Tortajada',
+      weight: '10% examen',
+      role: 'Depto. Derecho Mercantil "Manuel Broseta Pont" UV · Árbitro TAV',
+      tips: 'Derecho societario milimétrico (LSC y RDL 5/2023): formación vs. irregular (>1 año → responsabilidad solidaria socios art. 39), instrucciones junta art. 161, tabla de quórums y mayorías SA vs. SRL, minorías 1% y 5%, pactos parasociales inoponibles (STS 103/2016) y competencia 1ª Instancia vs. Mercantil, levantamiento del velo, cierre registral 1 año, segregación vs. escisión parcial, exclusión socio ≥25% requiere sentencia firme.'
+    },
+    {
+      name: 'Palmira Trelis Martín',
+      weight: '5% examen',
+      role: 'Directora Trelis Abogados · Presidenta Sección Familia y Sucesiones ICAV',
+      tips: 'Liquidación de gananciales al detalle: inventario arts. 808–809 LEC desde admitida la demanda, daños personales = privativos (art. 1346.6º), valoración al momento de liquidación (no disolución), comunidad posganancial germánica, ITPAJD exenta pero SÍ se presenta autoliquidación, rescisión por lesión > 1/4.'
+    }
+  ];
+
+  // =========================================================
+  // SOUND ENGINE (Web Audio API — iOS Safari friendly)
+  // =========================================================
+  let audioCtx = null;
+  function getAudio() {
+    if (!state.sound) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playTone(freq, duration, type, volume, delay) {
+    const ctx = getAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime + (delay || 0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(volume || 0.12, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function sfxCorrect() {
+    playTone(523.25, 0.12, 'triangle', 0.11, 0);
+    playTone(659.25, 0.14, 'triangle', 0.11, 0.08);
+    playTone(783.99, 0.22, 'triangle', 0.12, 0.16);
+  }
+
+  function sfxWrong() {
+    playTone(230, 0.16, 'sawtooth', 0.07, 0);
+    playTone(185, 0.24, 'sawtooth', 0.07, 0.12);
+  }
+
+  function sfxTap() {
+    playTone(440, 0.05, 'sine', 0.05, 0);
+  }
+
+  function sfxWhistle() {
+    // Playful Renfe train departure chord!
+    playTone(587.33, 0.45, 'triangle', 0.12, 0);
+    playTone(739.99, 0.45, 'triangle', 0.10, 0.04);
+    playTone(880.00, 0.65, 'triangle', 0.11, 0.25);
+    playTone(1174.66, 0.75, 'sine', 0.10, 0.35);
+  }
+
+  // =========================================================
+  // CONFETTI CELEBRATION
+  // =========================================================
+  function launchConfetti(durationMs) {
+    const canvas = document.getElementById('confetti-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.scale(dpr, dpr);
+
+    const colors = ['#830065', '#EE7A25', '#12855F', '#DFA017', '#D13447', '#3B82F6'];
+    const particles = [];
+    for (let i = 0; i < 85; i++) {
+      particles.push({
+        x: Math.random() * window.innerWidth,
+        y: -20 - Math.random() * 140,
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2.5 + Math.random() * 4.2,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        color: colors[i % colors.length]
+      });
+    }
+
+    const end = performance.now() + (durationMs || 2400);
+    function frame(now) {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (now < end) {
+        requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // =========================================================
+  // STATE & PERSISTENCE
+  // =========================================================
+  function defaultState() {
+    return {
+      seenIntro: false,
+      freeMode: true, // Marta can always access any vagón or toggle progressive campaign
+      sound: true,
+      streak: 0,
+      bestStreak: 0,
+      answers: {},       // { "Q001": { correct: true, selected: 1, attempts: 1 } }
+      wrongPool: [],     // ["Q005", ...]
+      starred: [],       // ["Q012", ...]
+      extrasDone: {},    // { "v1_e0": true }
+      simulacros: [],    // [{ date, score, total, pct }]
+      arrivedAlicante: false
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return Object.assign(defaultState(), JSON.parse(raw));
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* Safari private mode fallback */ }
+  }
+
+  const DATA = window.GAME_DATA || { vagones: [], allQuestions: [] };
+  let state = loadState();
+
+  // Navigation state
+  let currentTab = 'viaje';
+  let currentView = 'home'; // home | vagon | quiz | extras | results | victory
+  let activeVagonNum = 1;
+  let cuadernoSubtab = 'fallos'; // fallos | guardadas | leyes | profesores
+
+  // Active Quiz / Extras Session
+  let session = null;
+  let timerInterval = null;
+
+  // =========================================================
+  // HELPERS
+  // =========================================================
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getVagonData(num) {
+    return DATA.vagones.find(v => v.vagon === num);
+  }
+
+  function getVagonStats(num) {
+    const v = getVagonData(num);
+    if (!v) return { answered: 0, correct: 0, total: 40, extrasDone: 0, extrasTotal: 8, pct: 0, stars: 0 };
+    let answered = 0, correct = 0;
+    for (const q of v.preguntas) {
+      const a = state.answers[q.id];
+      if (a) {
+        answered++;
+        if (a.correct) correct++;
+      }
+    }
+    let extrasDone = 0;
+    v.extras.forEach((_, idx) => {
+      if (state.extrasDone[`v${num}_e${idx}`]) extrasDone++;
+    });
+    const pct = v.preguntas.length ? Math.round((correct / v.preguntas.length) * 100) : 0;
+    let stars = 0;
+    if (answered >= 20 && pct >= 50) stars = 1;
+    if (answered >= 30 && pct >= 70) stars = 2;
+    if (answered >= 40 && pct >= 85) stars = 3;
+    return { answered, correct, total: v.preguntas.length, extrasDone, extrasTotal: v.extras.length, pct, stars };
+  }
+
+  function isVagonUnlocked(num) {
+    if (state.freeMode || num === 1) return true;
+    const prev = getVagonStats(num - 1);
+    return prev.answered >= 20;
+  }
+
+  function getGlobalStats() {
+    const totalQ = DATA.allQuestions.length || 200;
+    let answered = 0, correct = 0;
+    for (const q of DATA.allQuestions) {
+      const a = state.answers[q.id];
+      if (a) {
+        answered++;
+        if (a.correct) correct++;
+      }
+    }
+    let extrasDone = 0, extrasTotal = 0;
+    for (const v of DATA.vagones) {
+      extrasTotal += v.extras.length;
+      v.extras.forEach((_, idx) => {
+        if (state.extrasDone[`v${v.vagon}_e${idx}`]) extrasDone++;
+      });
+    }
+    return {
+      totalQ,
+      answered,
+      correct,
+      accuracy: answered ? Math.round((correct / answered) * 100) : 0,
+      progressPct: Math.round((answered / totalQ) * 100),
+      extrasDone,
+      extrasTotal
+    };
+  }
+
+  function clearTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // =========================================================
+  // TOP BAR & BOTTOM NAV RENDER
+  // =========================================================
+  function updateChrome() {
+    const streakEl = document.getElementById('streak-count');
+    if (streakEl) streakEl.textContent = state.streak;
+
+    const soundBtn = document.getElementById('sound-toggle');
+    if (soundBtn) soundBtn.textContent = state.sound ? '🔊' : '🔇';
+
+    const topLeft = document.getElementById('top-bar-left');
+    const bottomNav = document.getElementById('bottom-nav');
+    const mainView = document.getElementById('main-view');
+
+    const isFocusedMode = ['quiz', 'extras', 'results', 'victory'].includes(currentView);
+    bottomNav.classList.toggle('hidden', isFocusedMode);
+    mainView.classList.toggle('quiz-mode', isFocusedMode);
+
+    if (currentView === 'vagon') {
+      topLeft.innerHTML = `
+        <button class="back-btn" id="btn-go-home" type="button">← Tren</button>
+        <div class="brand-text">
+          <span class="brand-kicker">VAGÓN ${activeVagonNum} DE 5</span>
+          <h1 class="brand-title">${esc(VAGON_META[activeVagonNum - 1].shortTitle)}</h1>
+        </div>
+      `;
+      document.getElementById('btn-go-home').addEventListener('click', () => {
+        sfxTap();
+        currentView = 'home';
+        render();
+      });
+    } else if (isFocusedMode) {
+      const backLabel = session && session.returnTo === 'vagon' ? '← Vagón' : '← Salir';
+      topLeft.innerHTML = `
+        <button class="back-btn" id="btn-exit-session" type="button">${backLabel}</button>
+        <div class="brand-text">
+          <span class="brand-kicker">${esc((session && session.kicker) || 'PRÁCTICA')}</span>
+          <h1 class="brand-title">${esc((session && session.title) || 'El Tren del Civil')}</h1>
+        </div>
+      `;
+      document.getElementById('btn-exit-session').addEventListener('click', () => {
+        sfxTap();
+        clearTimer();
+        if (session && session.returnTo === 'vagon') {
+          currentView = 'vagon';
+        } else {
+          currentView = 'home';
+        }
+        session = null;
+        render();
+      });
+    } else {
+      topLeft.innerHTML = `
+        <img src="./assets/marta-avatar.jpg" alt="Marta" class="mini-avatar" />
+        <div class="brand-text">
+          <span class="brand-kicker">VALÈNCIA ➔ ALACANT</span>
+          <h1 class="brand-title">El Tren del Civil</h1>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === currentTab);
+    });
+  }
+
+  // =========================================================
+  // STORY INTRO MODAL (ESTACIÓ DEL NORD ➔ PARADA EN VÍA)
+  // =========================================================
+  function showStoryModal(step) {
+    const root = document.getElementById('modal-root');
+    root.classList.remove('hidden');
+
+    if (step === 1) {
+      root.innerHTML = `
+        <div class="modal-sheet">
+          <img src="./assets/estacion-norte-valencia.jpg" alt="Estació del Nord València" class="modal-img" />
+          <div class="modal-body">
+            <span class="tag tag-tema" style="align-self:flex-start;">☀️ Estació del Nord · València</span>
+            <h2 class="modal-title">¡Hola, Marta! Sube al tren rumbo a Alacant</h2>
+            <p class="modal-text">
+              Te pones tu camiseta favorita del perro salchicha, agarras el Código Civil y subes al <strong>Renfe Media Distancia València ➔ Alacant</strong> en la preciosa Estació del Nord. Todo va genial… hasta que pasa algo inesperado.
+            </p>
+            <button class="btn-primary" id="story-next" type="button">Subir al tren 🚆</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('story-next').addEventListener('click', () => {
+        sfxTap();
+        showStoryModal(2);
+      });
+    } else {
+      root.innerHTML = `
+        <div class="modal-sheet">
+          <img src="./assets/tren-renfe-parado.jpg" alt="Tren Renfe parado en la huerta" class="modal-img" />
+          <div class="modal-body">
+            <span class="tag tag-diff-trampa" style="align-self:flex-start;">⚠️ ¡Incidencia entre Xàtiva y Villena!</span>
+            <h2 class="modal-title">¡El tren se ha parado en mitad de la huerta!</h2>
+            <p class="modal-text">
+              Por megafonía anuncian que el sistema ferroviario está bloqueado por <strong>200 preguntas tipo test y 40 retos jurídicos</strong> del Máster de Abogacía UV. Avanza vagón a vagón —pasando por la Cafetería, Primera Clase y hasta el temido <strong>Vagón PSOE</strong>— hasta llegar a la Cabina del Maquinista y arrancar rumbo a <strong>Alacant-Terminal</strong>.
+            </p>
+            <button class="btn-primary" id="story-start" type="button">¡A por los 5 vagones! ⚖️</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('story-start').addEventListener('click', () => {
+        sfxWhistle();
+        state.seenIntro = true;
+        saveState();
+        root.classList.add('hidden');
+        root.innerHTML = '';
+      });
+    }
+  }
+
+  // =========================================================
+  // VIEW 1: VIAJE (HOME — TRAIN MAP + 5 VAGONES)
+  // =========================================================
+  function renderViaje(container) {
+    const g = getGlobalStats();
+    const stops = [
+      { name: 'València', pct: 0 },
+      { name: 'Xàtiva', pct: 25 },
+      { name: 'Villena', pct: 50 },
+      { name: 'Elda', pct: 75 },
+      { name: 'Alacant', pct: 100 }
+    ];
+    const trainLeft = Math.max(4, Math.min(96, g.progressPct));
+
+    const greeting = g.answered === 0
+      ? '«¡Venga, que este examen de Civil y Mercantil lo sacamos con nota! Empieza por el Vagón 1 o salta al tema que prefieras.»'
+      : g.progressPct >= 100
+        ? '«¡Increíble, Marta! Has dominado las 200 preguntas del tren. ¡A celebrar en Alacant-Terminal!»'
+        : `«Llevas ${g.answered}/200 preguntas (${g.accuracy}% de acierto) y ${g.extrasDone}/${g.extrasTotal} retos extra. ¡Sigue avanzando hacia la cabina!»`;
+
+    const heroImg = state.arrivedAlicante ? './assets/estacion-alicante.jpg' : './assets/estacion-norte-valencia.jpg';
+    const heroBadge = state.arrivedAlicante ? '🎉 ¡Llegada a Alacant!' : '🚆 Media Distancia · Parado en vía';
+    const heroTitle = state.arrivedAlicante ? 'Alacant-Terminal · ¡Reto superado!' : 'València Nord ➔ Alacant';
+    const heroSub = state.arrivedAlicante
+      ? 'Has reactivado el tren y dominado Práctica Civil y Mercantil UV.'
+      : '5 vagones · 200 preguntas tipo test sin sesgos · 40 retos dinámicos';
+
+    let html = `
+      <section class="hero-card">
+        <img src="${heroImg}" alt="${esc(heroTitle)}" class="hero-img" />
+        <div class="hero-badge">${heroBadge}</div>
+        <button class="hero-story-btn" id="btn-replay-story" type="button">📖 Historia</button>
+        <div class="hero-overlay">
+          <h2 class="hero-title">${heroTitle}</h2>
+          <p class="hero-sub">${heroSub}</p>
+        </div>
+      </section>
+
+      <section class="marta-card">
+        <img src="./assets/marta-avatar.jpg" alt="Marta con su perro salchicha" class="marta-card-avatar" />
+        <div class="marta-card-body">
+          <div class="marta-card-name">Marta · Futura Abogada UV 🐾</div>
+          <p class="marta-card-msg">${greeting}</p>
+        </div>
+      </section>
+
+      <section class="route-card">
+        <div class="route-head">
+          <span class="route-title">Recorrido del Tren</span>
+          <span class="route-meta">${g.answered} / ${g.totalQ} preguntas (${g.progressPct}%)</span>
+        </div>
+        <div class="track-wrap">
+          <div class="track-train-pin" style="left:${trainLeft}%;">🚆</div>
+          <div class="track-rail">
+            <div class="track-fill" style="width:${g.progressPct}%;"></div>
+          </div>
+          <div class="track-stops">
+            ${stops.map(s => `
+              <div class="track-stop ${g.progressPct >= s.pct ? 'reached' : ''}">
+                <span class="track-dot"></span>
+                <span>${s.name}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2 class="section-title">Los 5 Vagones</h2>
+        <button class="pill-toggle ${state.freeMode ? 'on' : ''}" id="btn-toggle-freemode" type="button">
+          ${state.freeMode ? '🔓 Estudio Libre' : '🔒 Modo Historia'}
+        </button>
+      </div>
+
+      <section class="vagones-list">
+        ${VAGON_META.map(meta => {
+          const v = getVagonData(meta.num);
+          const st = getVagonStats(meta.num);
+          const unlocked = isVagonUnlocked(meta.num);
+          const starsTxt = st.stars > 0 ? '★'.repeat(st.stars) + '☆'.repeat(3 - st.stars) : `${st.answered}/${st.total}`;
+          const fillPct = Math.round((st.answered / st.total) * 100);
+          return `
+            <button class="vagon-card ${meta.cardClass || ''} ${unlocked ? '' : 'locked'}" data-vagon="${meta.num}" type="button">
+              <div class="vagon-card-media">
+                <img src="${meta.img}" alt="${esc(meta.shortTitle)}" loading="lazy" />
+                <span class="vagon-num-badge">${esc(meta.badge)}</span>
+                <span class="vagon-status-badge ${st.answered >= st.total ? 'done' : ''}">
+                  ${unlocked ? (st.answered >= st.total ? `✓ ${st.pct}%` : starsTxt) : '🔒 Bloqueado'}
+                </span>
+              </div>
+              <div class="vagon-card-body">
+                <h3 class="vagon-card-title">
+                  <span>${esc(v ? v.titulo : meta.shortTitle)}</span>
+                  <span style="font-size:14px;color:var(--plum);">➔</span>
+                </h3>
+                <p class="vagon-card-sub">${esc(v ? v.subtitulo : '')}</p>
+                <div class="vagon-progress-row">
+                  <div class="mini-bar"><div class="mini-bar-fill" style="width:${fillPct}%;"></div></div>
+                  <span class="vagon-stats-txt">${st.correct}✓ · ${st.extrasDone}/${st.extrasTotal}⚡</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('')}
+      </section>
+    `;
+
+    container.innerHTML = html;
+
+    document.getElementById('btn-replay-story').addEventListener('click', () => {
+      sfxTap();
+      showStoryModal(1);
+    });
+
+    document.getElementById('btn-toggle-freemode').addEventListener('click', () => {
+      sfxTap();
+      state.freeMode = !state.freeMode;
+      saveState();
+      render();
+    });
+
+    container.querySelectorAll('.vagon-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const num = Number(card.dataset.vagon);
+        if (!isVagonUnlocked(num)) {
+          sfxWrong();
+          alert(`Completa al menos 20 preguntas del Vagón ${num - 1} o activa el "Estudio Libre" arriba para entrar ya.`);
+          return;
+        }
+        sfxTap();
+        activeVagonNum = num;
+        currentView = 'vagon';
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+  }
+
+  // =========================================================
+  // VIEW 2: VAGON DETAIL (4 TRAMOS DE 10 + 8 RETOS EXTRA)
+  // =========================================================
+  function renderVagonDetail(container) {
+    const meta = VAGON_META[activeVagonNum - 1];
+    const v = getVagonData(activeVagonNum);
+    const st = getVagonStats(activeVagonNum);
+
+    const tramos = [0, 1, 2, 3].map(idx => {
+      const qs = v.preguntas.slice(idx * 10, idx * 10 + 10);
+      let ans = 0, ok = 0;
+      for (const q of qs) {
+        const a = state.answers[q.id];
+        if (a) { ans++; if (a.correct) ok++; }
+      }
+      return { idx, label: `Tramo ${idx + 1}`, range: `${idx * 10 + 1}–${idx * 10 + 10}`, ans, ok, qs };
+    });
+
+    const pendingQs = v.preguntas.filter(q => !state.answers[q.id] || !state.answers[q.id].correct);
+    const vfCount = v.extras.filter(e => e.tipo === 'vf').length;
+    const plazoCount = v.extras.filter(e => e.tipo === 'plazo').length;
+    const casoCount = v.extras.filter(e => e.tipo === 'caso_expres').length;
+
+    let html = `
+      <section class="hero-card">
+        <img src="${meta.img}" alt="${esc(v.titulo)}" class="hero-img" />
+        <div class="hero-badge">${esc(meta.badge)}</div>
+        <div class="hero-overlay">
+          <h2 class="hero-title">${esc(v.titulo)}</h2>
+          <p class="hero-sub">Prof.: ${esc(v.profesorPrincipal)}</p>
+        </div>
+      </section>
+
+      <section class="dialogue-box ${meta.themeClass}">
+        <span class="dialogue-ico">${activeVagonNum === 4 ? '🎭' : '💬'}</span>
+        <div>
+          <strong style="display:block;margin-bottom:3px;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;">${esc(meta.character)}</strong>
+          <span>${esc(meta.dialogue)}</span>
+        </div>
+      </section>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="stat-num">${st.answered}/${st.total}</div>
+          <div class="stat-lbl">Respondidas</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">${st.pct}%</div>
+          <div class="stat-lbl">Dominio</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">${st.extrasDone}/${st.extrasTotal}</div>
+          <div class="stat-lbl">Retos Extra</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3 class="section-title">Tramos Tipo Test (40 preg.)</h3>
+      </div>
+
+      <div class="tramos-grid">
+        ${tramos.map(t => `
+          <button class="tramo-card ${t.ans === 10 && t.ok >= 8 ? 'completed' : ''}" data-tramo="${t.idx}" type="button">
+            <div class="tramo-top">
+              <span class="tramo-kicker">${t.label}</span>
+              <span>${t.ans === 10 ? (t.ok >= 8 ? '🌟' : '✓') : '▶'}</span>
+            </div>
+            <div class="tramo-name">Preguntas ${t.range}</div>
+            <div class="tramo-meta">${t.ans}/10 hechas · ${t.ok} aciertos</div>
+          </button>
+        `).join('')}
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button class="btn-primary" id="btn-vagon-pending" type="button">
+          ${pendingQs.length ? `🎯 Repasar pendientes (${pendingQs.length})` : '🔄 Repetir las 40 preguntas'}
+        </button>
+      </div>
+
+      <div class="section-header">
+        <h3 class="section-title">Retos Dinámicos del Vagón</h3>
+      </div>
+
+      <div class="extras-strip">
+        <button class="extra-launch-btn" data-extra="vf" type="button">
+          <div class="extra-ico-circle ico-vf">⚡</div>
+          <div class="extra-launch-body">
+            <div class="extra-launch-title">Relámpago Verdadero o Falso (${vfCount})</div>
+            <div class="extra-launch-sub">Caza mitos y trampas típicas en segundos</div>
+          </div>
+          <span style="color:var(--plum);font-weight:800;">➔</span>
+        </button>
+        <button class="extra-launch-btn" data-extra="plazo" type="button">
+          <div class="extra-ico-circle ico-plazo">⏱️</div>
+          <div class="extra-launch-body">
+            <div class="extra-launch-title">Radar de Plazos y Mayorías (${plazoCount})</div>
+            <div class="extra-launch-sub">Clava las cifras exactas que caen en el examen</div>
+          </div>
+          <span style="color:var(--plum);font-weight:800;">➔</span>
+        </button>
+        <button class="extra-launch-btn" data-extra="caso_expres" type="button">
+          <div class="extra-ico-circle ico-caso">⚖️</div>
+          <div class="extra-launch-body">
+            <div class="extra-launch-title">Caso Exprés: «¡Actúa como abogada!» (${casoCount})</div>
+            <div class="extra-launch-sub">Flashcards prácticas de despacho para memorizar</div>
+          </div>
+          <span style="color:var(--plum);font-weight:800;">➔</span>
+        </button>
+      </div>
+    `;
+
+    if (activeVagonNum === 5) {
+      const canRestart = st.answered >= 10 || state.arrivedAlicante;
+      html += `
+        <section class="lever-box">
+          <div style="font-size:30px;">🟢🚆</div>
+          <h3 style="margin:0;font-family:var(--font-display);font-size:20px;">Palanca START de la Cabina</h3>
+          <p style="margin:0;font-size:13px;opacity:0.9;line-height:1.45;">
+            ${canRestart
+              ? '¡Ya tienes el control del tren! Tira de la palanca verde para reanudar la marcha y entrar triunfante en Alacant-Terminal.'
+              : 'Responde al menos 10 preguntas en la Cabina del Maquinista para desbloquear la palanca de arranque rumbo a Alicante.'}
+          </p>
+          <button class="btn-primary emerald" id="btn-pull-lever" type="button" ${canRestart ? '' : 'disabled style="opacity:0.5;"'}>
+            🚀 ¡Tirar de la palanca y arrancar a Alacant!
+          </button>
+        </section>
+      `;
+    }
+
+    container.innerHTML = html;
+
+    container.querySelectorAll('.tramo-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxTap();
+        const idx = Number(btn.dataset.tramo);
+        startQuizSession({
+          kicker: `VAGÓN ${activeVagonNum} · TRAMO ${idx + 1}`,
+          title: meta.shortTitle,
+          questions: tramos[idx].qs,
+          returnTo: 'vagon',
+          mode: 'study'
+        });
+      });
+    });
+
+    document.getElementById('btn-vagon-pending').addEventListener('click', () => {
+      sfxTap();
+      const pool = pendingQs.length ? pendingQs : shuffle(v.preguntas);
+      startQuizSession({
+        kicker: `VAGÓN ${activeVagonNum} · REPASO`,
+        title: meta.shortTitle,
+        questions: pool.slice(0, 20),
+        returnTo: 'vagon',
+        mode: 'study'
+      });
+    });
+
+    container.querySelectorAll('.extra-launch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxTap();
+        const tipo = btn.dataset.extra;
+        const items = v.extras
+          .map((item, globalIdx) => ({ item, key: `v${activeVagonNum}_e${globalIdx}` }))
+          .filter(x => x.item.tipo === tipo);
+        startExtrasSession(tipo, items, meta.shortTitle);
+      });
+    });
+
+    const leverBtn = document.getElementById('btn-pull-lever');
+    if (leverBtn) {
+      leverBtn.addEventListener('click', () => {
+        if (leverBtn.disabled) return;
+        sfxWhistle();
+        state.arrivedAlicante = true;
+        saveState();
+        session = { kicker: '¡LLEGADA!', title: 'Alacant-Terminal', returnTo: 'home' };
+        currentView = 'victory';
+        render();
+        launchConfetti(3500);
+      });
+    }
+  }
+
+  // =========================================================
+  // QUIZ RUNNER ENGINE (STUDY & OFFICIAL EXAM SIMULATION)
+  // =========================================================
+  function startQuizSession(cfg) {
+    clearTimer();
+    session = {
+      kicker: cfg.kicker,
+      title: cfg.title,
+      questions: cfg.questions,
+      returnTo: cfg.returnTo || 'home',
+      mode: cfg.mode || 'study', // 'study' | 'simulacro'
+      index: 0,
+      results: [], // { q, selected, correct }
+      answeredCurrent: false,
+      selectedCurrent: null,
+      secondsLeft: cfg.seconds || 0,
+      useTimer: Boolean(cfg.seconds)
+    };
+    currentView = 'quiz';
+
+    if (session.useTimer) {
+      timerInterval = setInterval(() => {
+        if (!session) return clearTimer();
+        session.secondsLeft--;
+        const el = document.getElementById('quiz-timer-val');
+        if (el) el.textContent = formatTime(Math.max(0, session.secondsLeft));
+        if (session.secondsLeft <= 0) {
+          clearTimer();
+          finishQuizSession();
+        }
+      }, 1000);
+    }
+
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function renderQuiz(container) {
+    if (!session || !session.questions.length) {
+      currentView = 'home';
+      return render();
+    }
+    const q = session.questions[session.index];
+    const pct = Math.round(((session.index + (session.answeredCurrent ? 1 : 0)) / session.questions.length) * 100);
+    const isStarred = state.starred.includes(q.id);
+    const diffLabel = q.dificultad === 'trampa' ? '🔥 Trampa' : q.dificultad === 'base' ? '📘 Base' : '⚖️ Examen';
+
+    let html = `
+      <div class="quiz-progress-header">
+        <div class="quiz-meta-bar">
+          <span class="quiz-counter">Pregunta ${session.index + 1} de ${session.questions.length} · <span style="color:var(--plum);">${q.id}</span></span>
+          ${session.useTimer ? `<span class="quiz-timer">⏱ <span id="quiz-timer-val">${formatTime(session.secondsLeft)}</span></span>` : `<span class="quiz-counter">${pct}%</span>`}
+        </div>
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;"></div></div>
+      </div>
+
+      <article class="question-card">
+        <div class="q-tags-row">
+          <span class="tag tag-tema">${esc(q.tema)}</span>
+          <span class="tag tag-prof">👩‍🏫 ${esc(q.profesor)}</span>
+          <span class="tag tag-diff-${esc(q.dificultad || 'examen')}">${diffLabel}</span>
+          <button class="star-btn ${isStarred ? 'starred' : ''}" id="btn-star-q" type="button" aria-label="Guardar en cuaderno">${isStarred ? '⭐' : '☆'}</button>
+        </div>
+        <p class="q-text">${esc(q.pregunta)}</p>
+      </article>
+
+      <div class="options-stack">
+        ${q.opciones.map((opt, idx) => {
+          let cls = 'option-btn';
+          if (session.answeredCurrent) {
+            if (idx === q.correcta) cls += ' correct';
+            else if (idx === session.selectedCurrent) cls += ' wrong';
+            else cls += ' dimmed';
+          }
+          return `
+            <button class="${cls}" data-opt="${idx}" type="button" ${session.answeredCurrent ? 'disabled' : ''}>
+              <span class="opt-letter">${LETTERS[idx]}</span>
+              <span class="opt-text">${esc(opt)}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    if (session.answeredCurrent) {
+      const isOk = session.selectedCurrent === q.correcta;
+      html += `
+        <section class="feedback-card ${isOk ? 'ok' : 'ko'}">
+          <div class="feedback-title">${isOk ? '✅ ¡Exacto, Marta! Punto para el aprobado' : `❌ ¡Ojo! La correcta es la ${LETTERS[q.correcta]}`}</div>
+          <p class="feedback-body">${esc(q.explicacion)}</p>
+          <span class="legal-pill">📜 ${esc(q.baseLegal)}</span>
+          ${q.curiosidad ? `
+            <div class="curiosity-box">
+              <strong>💡 Curiosidad / Truco de examen</strong>
+              ${esc(q.curiosidad)}
+            </div>
+          ` : ''}
+        </section>
+
+        <button class="btn-primary" id="btn-next-q" type="button">
+          ${session.index + 1 < session.questions.length ? 'Siguiente pregunta ➔' : 'Ver resultados 🎉'}
+        </button>
+      `;
+    }
+
+    container.innerHTML = html;
+
+    document.getElementById('btn-star-q').addEventListener('click', () => {
+      sfxTap();
+      const pos = state.starred.indexOf(q.id);
+      if (pos >= 0) state.starred.splice(pos, 1);
+      else state.starred.push(q.id);
+      saveState();
+      render();
+    });
+
+    if (!session.answeredCurrent) {
+      container.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const chosen = Number(btn.dataset.opt);
+          const isOk = chosen === q.correcta;
+          session.answeredCurrent = true;
+          session.selectedCurrent = chosen;
+          session.results.push({ q, selected: chosen, correct: isOk });
+
+          // Persist answer & streak
+          const prev = state.answers[q.id];
+          state.answers[q.id] = {
+            correct: isOk,
+            selected: chosen,
+            attempts: (prev ? prev.attempts : 0) + 1
+          };
+
+          if (isOk) {
+            state.streak++;
+            if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+            state.wrongPool = state.wrongPool.filter(id => id !== q.id);
+            sfxCorrect();
+          } else {
+            state.streak = 0;
+            if (!state.wrongPool.includes(q.id)) state.wrongPool.push(q.id);
+            sfxWrong();
+          }
+          saveState();
+          render();
+          // Smooth scroll slightly on mobile so feedback + Next button are comfortably visible
+          setTimeout(() => {
+            const fb = container.querySelector('.feedback-card');
+            if (fb) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }, 60);
+        });
+      });
+    } else {
+      document.getElementById('btn-next-q').addEventListener('click', () => {
+        sfxTap();
+        if (session.index + 1 < session.questions.length) {
+          session.index++;
+          session.answeredCurrent = false;
+          session.selectedCurrent = null;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          finishQuizSession();
+        }
+      });
+    }
+  }
+
+  function finishQuizSession() {
+    clearTimer();
+    const ok = session.results.filter(r => r.correct).length;
+    const total = session.questions.length;
+    const pct = total ? Math.round((ok / total) * 100) : 0;
+
+    if (session.mode === 'simulacro') {
+      // Spanish UV exam score on 10 (without harsh negative, or showing both)
+      const nota10 = Number(((ok / total) * 10).toFixed(2));
+      state.simulacros.unshift({
+        date: new Date().toLocaleDateString('es-ES'),
+        score: ok,
+        total,
+        pct,
+        nota10
+      });
+      if (state.simulacros.length > 10) state.simulacros.pop();
+      saveState();
+    }
+
+    currentView = 'results';
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (pct >= 70) {
+      sfxWhistle();
+      launchConfetti(2200);
+    }
+  }
+
+  function renderResults(container) {
+    const ok = session.results.filter(r => r.correct).length;
+    const total = session.questions.length;
+    const pct = total ? Math.round((ok / total) * 100) : 0;
+    const nota10 = ((ok / total) * 10).toFixed(1);
+    const stars = pct >= 85 ? 3 : pct >= 65 ? 2 : pct >= 45 ? 1 : 0;
+    const failed = session.results.filter(r => !r.correct);
+
+    // Breakdown by professor if simulacro
+    const byProf = {};
+    for (const r of session.results) {
+      const p = r.q.profesor;
+      if (!byProf[p]) byProf[p] = { ok: 0, tot: 0 };
+      byProf[p].tot++;
+      if (r.correct) byProf[p].ok++;
+    }
+
+    const msg = pct >= 85
+      ? '¡Brutal, Marta! Nivel matrícula de honor UV.'
+      : pct >= 65
+        ? '¡Muy bien! Vas súper encaminada hacia el aprobado.'
+        : '¡Buen calentamiento! Los fallos ya están en tu Cuaderno para clavarlos a la próxima.';
+
+    container.innerHTML = `
+      <section class="score-hero">
+        <div class="stars-row">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+        <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;">${esc(session.kicker)}</div>
+        <div class="score-big">${ok}/${total}</div>
+        <div style="font-size:15px;font-weight:700;opacity:0.95;">${pct}% de acierto · Nota: ${nota10} / 10</div>
+        <p style="margin:10px 0 0;font-size:13.5px;opacity:0.9;">${msg}</p>
+      </section>
+
+      ${Object.keys(byProf).length > 1 ? `
+        <section class="info-card">
+          <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Desglose por profesor</h3>
+          ${Object.entries(byProf).map(([prof, d]) => {
+            const pp = Math.round((d.ok / d.tot) * 100);
+            return `
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+                  <span>${esc(prof)}</span>
+                  <span style="color:var(--plum);">${d.ok}/${d.tot} (${pp}%)</span>
+                </div>
+                <div class="mini-bar"><div class="mini-bar-fill" style="width:${pp}%;"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </section>
+      ` : ''}
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        ${failed.length ? `
+          <button class="btn-primary" id="btn-retry-failed" type="button">
+            🔁 Repasar solo los ${failed.length} fallos ahora
+          </button>
+        ` : ''}
+        <button class="btn-secondary" id="btn-back-after-results" type="button">
+          ${session.returnTo === 'vagon' ? `Volver al Vagón ${activeVagonNum} 🚆` : 'Volver al Mapa del Tren 🚆'}
+        </button>
+      </div>
+    `;
+
+    const retryBtn = document.getElementById('btn-retry-failed');
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        sfxTap();
+        startQuizSession({
+          kicker: 'REPASO DE FALLOS',
+          title: session.title,
+          questions: failed.map(f => f.q),
+          returnTo: session.returnTo,
+          mode: 'study'
+        });
+      });
+    }
+
+    document.getElementById('btn-back-after-results').addEventListener('click', () => {
+      sfxTap();
+      const dest = session.returnTo;
+      session = null;
+      currentView = dest === 'vagon' ? 'vagon' : 'home';
+      render();
+    });
+  }
+
+  // =========================================================
+  // EXTRAS ENGINE (RELÁMPAGO V/F, RADAR PLAZOS, CASO EXPRÉS)
+  // =========================================================
+  function startExtrasSession(tipo, items, vagonTitle) {
+    const labels = {
+      vf: '⚡ Relámpago V/F',
+      plazo: '⏱️ Radar de Plazos',
+      caso_expres: '⚖️ Caso Exprés'
+    };
+    session = {
+      kicker: labels[tipo] || 'RETOS EXTRA',
+      title: vagonTitle,
+      tipo,
+      items,
+      index: 0,
+      revealed: false,
+      selected: null,
+      score: 0,
+      returnTo: 'vagon'
+    };
+    currentView = 'extras';
+    render();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function renderExtras(container) {
+    if (!session || !session.items.length) {
+      currentView = 'vagon';
+      return render();
+    }
+    const entry = session.items[session.index];
+    const it = entry.item;
+    const total = session.items.length;
+    const pct = Math.round(((session.index + (session.revealed ? 1 : 0)) / total) * 100);
+
+    let bodyHtml = '';
+
+    if (it.tipo === 'vf') {
+      const isOk = session.revealed && session.selected === it.correcta;
+      bodyHtml = `
+        <article class="question-card">
+          <span class="tag tag-diff-examen" style="align-self:flex-start;">⚡ ¿Verdadero o Falso?</span>
+          <p class="q-text">${esc(it.afirmacion)}</p>
+        </article>
+        <div class="vf-buttons">
+          <button class="vf-btn ${session.revealed ? (it.correcta === true ? 'correct' : session.selected === true ? 'wrong' : '') : ''}" data-vf="true" type="button" ${session.revealed ? 'disabled' : ''}>
+            <span style="font-size:26px;">✅</span><span>VERDADERO</span>
+          </button>
+          <button class="vf-btn ${session.revealed ? (it.correcta === false ? 'correct' : session.selected === false ? 'wrong' : '') : ''}" data-vf="false" type="button" ${session.revealed ? 'disabled' : ''}>
+            <span style="font-size:26px;">❌</span><span>FALSO</span>
+          </button>
+        </div>
+        ${session.revealed ? `
+          <section class="feedback-card ${isOk ? 'ok' : 'ko'}">
+            <div class="feedback-title">${isOk ? '✅ ¡Clavado!' : `❌ Era ${it.correcta ? 'VERDADERO' : 'FALSO'}`}</div>
+            <p class="feedback-body">${esc(it.explicacion)}</p>
+            <span class="legal-pill">📜 ${esc(it.baseLegal)}</span>
+          </section>
+        ` : ''}
+      `;
+    } else if (it.tipo === 'plazo') {
+      const isOk = session.revealed && session.selected === it.correcta;
+      bodyHtml = `
+        <article class="question-card">
+          <span class="tag tag-tema" style="align-self:flex-start;">⏱️ Radar de Plazos y Mayorías</span>
+          <p class="q-text">${esc(it.enunciado)}</p>
+        </article>
+        <div class="options-stack">
+          ${it.opciones.map((opt, idx) => {
+            let cls = 'option-btn';
+            if (session.revealed) {
+              if (idx === it.correcta) cls += ' correct';
+              else if (idx === session.selected) cls += ' wrong';
+              else cls += ' dimmed';
+            }
+            return `
+              <button class="${cls}" data-plazo="${idx}" type="button" ${session.revealed ? 'disabled' : ''}>
+                <span class="opt-letter">${LETTERS[idx]}</span>
+                <span class="opt-text">${esc(opt)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${session.revealed ? `
+          <section class="feedback-card ${isOk ? 'ok' : 'ko'}">
+            <div class="feedback-title">${isOk ? '✅ ¡Cifra clavada!' : `❌ Respuesta correcta: ${LETTERS[it.correcta]}`}</div>
+            <p class="feedback-body">${esc(it.explicacion)}</p>
+            <span class="legal-pill">📜 ${esc(it.baseLegal)}</span>
+          </section>
+        ` : ''}
+      `;
+    } else {
+      // caso_expres flashcard
+      bodyHtml = `
+        <article class="question-card">
+          <span class="tag tag-diff-base" style="align-self:flex-start;">⚖️ Caso Exprés · Piensa como abogada</span>
+          <p class="q-text" style="font-weight:500;">${esc(it.situacion)}</p>
+          <p style="margin:0;font-weight:800;color:var(--plum);font-size:15px;">❓ ${esc(it.pregunta)}</p>
+        </article>
+        ${!session.revealed ? `
+          <button class="btn-primary" id="btn-reveal-flash" type="button">👀 Descubrir solución de despacho</button>
+        ` : `
+          <section class="flashcard-answer">
+            <div style="font-size:13px;font-weight:800;color:var(--plum);text-transform:uppercase;">✅ Respuesta Modelo</div>
+            <p class="feedback-body">${esc(it.respuestaModelo)}</p>
+            ${it.claveExamen ? `
+              <div class="curiosity-box">
+                <strong>🎯 Clave de Examen</strong>
+                ${esc(it.claveExamen)}
+              </div>
+            ` : ''}
+            <span class="legal-pill">📜 ${esc(it.baseLegal)}</span>
+          </section>
+        `}
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="quiz-progress-header">
+        <div class="quiz-meta-bar">
+          <span class="quiz-counter">Reto ${session.index + 1} de ${total}</span>
+          <span class="quiz-counter">${pct}%</span>
+        </div>
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;"></div></div>
+      </div>
+      ${bodyHtml}
+      ${session.revealed ? `
+        <button class="btn-primary" id="btn-next-extra" type="button">
+          ${session.index + 1 < total ? 'Siguiente reto ➔' : '¡Completar retos del vagón! 🎉'}
+        </button>
+      ` : ''}
+    `;
+
+    // Listeners
+    container.querySelectorAll('[data-vf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.vf === 'true';
+        session.selected = val;
+        session.revealed = true;
+        if (val === it.correcta) { session.score++; sfxCorrect(); } else { sfxWrong(); }
+        state.extrasDone[entry.key] = true;
+        saveState();
+        render();
+      });
+    });
+
+    container.querySelectorAll('[data-plazo]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.plazo);
+        session.selected = idx;
+        session.revealed = true;
+        if (idx === it.correcta) { session.score++; sfxCorrect(); } else { sfxWrong(); }
+        state.extrasDone[entry.key] = true;
+        saveState();
+        render();
+      });
+    });
+
+    const revBtn = document.getElementById('btn-reveal-flash');
+    if (revBtn) {
+      revBtn.addEventListener('click', () => {
+        sfxCorrect();
+        session.revealed = true;
+        state.extrasDone[entry.key] = true;
+        saveState();
+        render();
+      });
+    }
+
+    const nextBtn = document.getElementById('btn-next-extra');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        sfxTap();
+        if (session.index + 1 < total) {
+          session.index++;
+          session.revealed = false;
+          session.selected = null;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          launchConfetti(1600);
+          sfxWhistle();
+          session = null;
+          currentView = 'vagon';
+          render();
+        }
+      });
+    }
+  }
+
+  // =========================================================
+  // VICTORY SCREEN (ALACANT-TERMINAL)
+  // =========================================================
+  function renderVictory(container) {
+    const g = getGlobalStats();
+    container.innerHTML = `
+      <section class="hero-card">
+        <img src="./assets/estacion-alicante.jpg" alt="Alacant-Terminal" class="hero-img" />
+        <div class="hero-badge" style="background:var(--green);">🎉 ¡PRÓXIMA PARADA ALCANZADA!</div>
+        <div class="hero-overlay">
+          <h2 class="hero-title">¡Bienvenida a Alacant-Terminal, Marta!</h2>
+          <p class="hero-sub">El Renfe ha vuelto a rodar gracias a tu dominio del Civil y Mercantil.</p>
+        </div>
+      </section>
+
+      <section class="marta-card" style="border-color:rgba(18,133,95,0.35);background:var(--green-soft);">
+        <img src="./assets/marta-avatar.jpg" alt="Marta" class="marta-card-avatar" style="border-color:var(--green);" />
+        <div class="marta-card-body">
+          <div class="marta-card-name" style="color:var(--green);">Diploma del Viaje · Máster Abogacía UV</div>
+          <p class="marta-card-msg">
+            Has recorrido los 5 vagones con <strong>${g.correct} aciertos</strong> (${g.accuracy}% de precisión) y racha máxima de <strong>${state.bestStreak} 🔥</strong>. ¡Ese examen tipo test de la UV es tuyo!
+          </p>
+        </div>
+      </section>
+
+      <button class="btn-primary" id="btn-victory-home" type="button">Volver al Mapa del Tren 🚆</button>
+    `;
+    document.getElementById('btn-victory-home').addEventListener('click', () => {
+      sfxTap();
+      session = null;
+      currentView = 'home';
+      render();
+    });
+  }
+
+  // =========================================================
+  // TAB 2: SIMULACRO OFICIAL UV (40 PREGUNTAS PONDERADAS)
+  // =========================================================
+  function buildOfficialExam40() {
+    // Ponderación realista inspirada en el examen oficial 5/12/2024:
+    // Vagón 1 (Cardós Civil Patrimonial): 10 | Vagón 2 (Arrendamientos + Primo): 10
+    // Vagón 3 (Familia Romero/Trelis + Herencia Duyos): 8 | Vagón 4 (Mercantil): 5 | Vagón 5 (Litigación): 7 -> Total 40
+    const quotas = [
+      { v: 1, n: 10 },
+      { v: 2, n: 10 },
+      { v: 3, n: 8 },
+      { v: 4, n: 5 },
+      { v: 5, n: 7 }
+    ];
+    let picked = [];
+    for (const q of quotas) {
+      const vg = getVagonData(q.v);
+      if (vg) picked = picked.concat(shuffle(vg.preguntas).slice(0, q.n));
+    }
+    return picked;
+  }
+
+  function renderSimulacro(container) {
+    container.innerHTML = `
+      <section class="hero-card">
+        <img src="./assets/tren-renfe-parado.jpg" alt="Simulacro oficial UV" class="hero-img" />
+        <div class="hero-badge">🎯 Formato Oficial UV</div>
+        <div class="hero-overlay">
+          <h2 class="hero-title">Simulacro Examen Final</h2>
+          <p class="hero-sub">40 preguntas ponderadas según el claustro real de la UV</p>
+        </div>
+      </section>
+
+      <section class="info-card">
+        <h3 style="margin:0;font-family:var(--font-display);font-size:19px;">Elige modalidad de simulacro</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-muted);line-height:1.45;">
+          Cada simulacro selecciona <strong>40 preguntas aleatorias</strong> respetando el peso real de cada profesor (Cardós, Romero Bella, Duyos, Primo, Sendra/Colomer, López Guardiola/Tortajada y Trelis), con desglose final de nota sobre 10.
+        </p>
+        <button class="btn-primary" id="btn-sim-timed" type="button">⏱️ Simulacro Oficial (40 preg. · 60 min)</button>
+        <button class="btn-secondary" id="btn-sim-free" type="button">☕ Simulacro sin reloj (40 preg. a tu ritmo)</button>
+        <button class="btn-secondary" id="btn-sim-express" type="button">⚡ Mini-Examen Exprés (20 preg. · igual que 5/12/2024)</button>
+      </section>
+
+      ${state.simulacros.length ? `
+        <section class="info-card">
+          <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Historial de simulacros</h3>
+          ${state.simulacros.map(s => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:var(--bg-soft);font-size:13px;">
+              <span>📅 ${esc(s.date)} · ${s.score}/${s.total}</span>
+              <strong style="color:${s.pct >= 50 ? 'var(--green)' : 'var(--red)'};">Nota ${s.nota10} (${s.pct}%)</strong>
+            </div>
+          `).join('')}
+        </section>
+      ` : ''}
+    `;
+
+    document.getElementById('btn-sim-timed').addEventListener('click', () => {
+      sfxTap();
+      startQuizSession({
+        kicker: 'SIMULACRO OFICIAL UV',
+        title: '40 preguntas · 60 min',
+        questions: buildOfficialExam40(),
+        returnTo: 'home',
+        mode: 'simulacro',
+        seconds: 60 * 60
+      });
+    });
+
+    document.getElementById('btn-sim-free').addEventListener('click', () => {
+      sfxTap();
+      startQuizSession({
+        kicker: 'SIMULACRO SIN RELOJ',
+        title: '40 preguntas oficiales',
+        questions: buildOfficialExam40(),
+        returnTo: 'home',
+        mode: 'simulacro'
+      });
+    });
+
+    document.getElementById('btn-sim-express').addEventListener('click', () => {
+      sfxTap();
+      startQuizSession({
+        kicker: 'MINI-EXAMEN EXPRÉS',
+        title: '20 preguntas · Formato UV',
+        questions: buildOfficialExam40().slice(0, 20),
+        returnTo: 'home',
+        mode: 'simulacro'
+      });
+    });
+  }
+
+  // =========================================================
+  // TAB 3: CUADERNO DE MARTA (FALLOS, GUARDADAS, BOE, PROFESORES)
+  // =========================================================
+  function renderCuaderno(container) {
+    const failedQs = DATA.allQuestions.filter(q => state.wrongPool.includes(q.id));
+    const starredQs = DATA.allQuestions.filter(q => state.starred.includes(q.id));
+
+    let contentHtml = '';
+    if (cuadernoSubtab === 'fallos') {
+      contentHtml = failedQs.length
+        ? `
+          <section class="info-card">
+            <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Bolsa de fallos (${failedQs.length})</h3>
+            <p style="margin:0;font-size:13px;color:var(--ink-muted);">Cuando aciertes una pregunta de esta bolsa, desaparecerá automáticamente. ¡A dejarla a cero!</p>
+            <button class="btn-primary" id="btn-drill-wrong" type="button">🔥 Practicar mis ${failedQs.length} fallos</button>
+          </section>
+          ${failedQs.slice(0, 25).map(q => `
+            <div class="prof-bias-card">
+              <div class="prof-bias-head">
+                <span class="tag tag-tema">${esc(q.id)} · ${esc(q.tema)}</span>
+                <span class="tag tag-prof">Vagón ${q.vagon}</span>
+              </div>
+              <p class="prof-tips" style="font-weight:700;margin-bottom:6px;">${esc(q.pregunta)}</p>
+              <p class="prof-tips" style="color:var(--green);font-weight:700;">✓ ${esc(q.opciones[q.correcta])}</p>
+              <p class="prof-role" style="margin-top:4px;">📜 ${esc(q.baseLegal)}</p>
+            </div>
+          `).join('')}
+        `
+        : `
+          <section class="info-card" style="text-align:center;padding:28px 18px;">
+            <div style="font-size:38px;">✨</div>
+            <h3 style="margin:0;font-family:var(--font-display);">¡Cero fallos pendientes!</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Todas las preguntas que falles se guardarán aquí automáticamente para repasarlas hasta dominarlas.</p>
+          </section>
+        `;
+    } else if (cuadernoSubtab === 'guardadas') {
+      contentHtml = starredQs.length
+        ? `
+          <section class="info-card">
+            <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Favoritas de Marta (${starredQs.length})</h3>
+            <button class="btn-primary" id="btn-drill-starred" type="button">⭐ Practicar mis ${starredQs.length} favoritas</button>
+          </section>
+          ${starredQs.map(q => `
+            <div class="prof-bias-card">
+              <div class="prof-bias-head">
+                <span class="tag tag-tema">${esc(q.id)} · ${esc(q.tema)}</span>
+                <span class="tag tag-prof">${esc(q.profesor)}</span>
+              </div>
+              <p class="prof-tips" style="font-weight:700;margin-bottom:6px;">${esc(q.pregunta)}</p>
+              <p class="prof-tips" style="color:var(--green);font-weight:700;">✓ ${esc(q.opciones[q.correcta])}</p>
+              <p class="prof-role" style="margin-top:4px;">${esc(q.explicacion)}</p>
+            </div>
+          `).join('')}
+        `
+        : `
+          <section class="info-card" style="text-align:center;padding:28px 18px;">
+            <div style="font-size:38px;">⭐</div>
+            <h3 style="margin:0;font-family:var(--font-display);">Aún no tienes favoritas</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-muted);">Pulsa la estrella ☆ en cualquier pregunta del test para guardarla aquí y repasarla antes del examen.</p>
+          </section>
+        `;
+    } else if (cuadernoSubtab === 'leyes') {
+      contentHtml = `
+        <section class="info-card">
+          <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Acceso rápido al BOE consolidado</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--ink-muted);">Pulsa cualquier norma para abrir directamente la versión vigente actualizada en <strong>boe.es</strong>.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${LAWS_BOE.map(l => `
+              <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="law-link-card">
+                <div>
+                  <div style="font-size:13.5px;font-weight:800;color:var(--plum);">${esc(l.sigla)} · <span style="color:var(--ink);">${esc(l.nombre)}</span></div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">${esc(l.desc)}</div>
+                </div>
+                <span style="font-size:16px;flex-shrink:0;">↗</span>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    } else {
+      contentHtml = `
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${PROFESSORS_CHEATSHEET.map(p => `
+            <article class="prof-bias-card">
+              <div class="prof-bias-head">
+                <span class="prof-name">${esc(p.name)}</span>
+                <span class="prof-weight">${esc(p.weight)}</span>
+              </div>
+              <p class="prof-role">${esc(p.role)}</p>
+              <p class="prof-tips">${esc(p.tips)}</p>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">Cuaderno de Marta</h2>
+      </div>
+      <div class="subtabs">
+        <button class="subtab ${cuadernoSubtab === 'fallos' ? 'active' : ''}" data-sub="fallos" type="button">❌ Fallos (${failedQs.length})</button>
+        <button class="subtab ${cuadernoSubtab === 'guardadas' ? 'active' : ''}" data-sub="guardadas" type="button">⭐ Favoritas (${starredQs.length})</button>
+        <button class="subtab ${cuadernoSubtab === 'profesores' ? 'active' : ''}" data-sub="profesores" type="button">👩‍🏫 Profes y Sesgos</button>
+        <button class="subtab ${cuadernoSubtab === 'leyes' ? 'active' : ''}" data-sub="leyes" type="button">📜 Leyes BOE</button>
+      </div>
+      ${contentHtml}
+    `;
+
+    container.querySelectorAll('.subtab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxTap();
+        cuadernoSubtab = btn.dataset.sub;
+        render();
+      });
+    });
+
+    const drillWrong = document.getElementById('btn-drill-wrong');
+    if (drillWrong) {
+      drillWrong.addEventListener('click', () => {
+        sfxTap();
+        startQuizSession({
+          kicker: 'CUADERNO · FALLOS',
+          title: 'Repaso de fallos',
+          questions: shuffle(failedQs),
+          returnTo: 'home',
+          mode: 'study'
+        });
+      });
+    }
+
+    const drillStar = document.getElementById('btn-drill-starred');
+    if (drillStar) {
+      drillStar.addEventListener('click', () => {
+        sfxTap();
+        startQuizSession({
+          kicker: 'CUADERNO · FAVORITAS',
+          title: 'Preguntas guardadas',
+          questions: starredQs,
+          returnTo: 'home',
+          mode: 'study'
+        });
+      });
+    }
+  }
+
+  // =========================================================
+  // TAB 4: PROGRESO Y ESTADÍSTICAS
+  // =========================================================
+  function renderProgreso(container) {
+    const g = getGlobalStats();
+    container.innerHTML = `
+      <div class="section-header">
+        <h2 class="section-title">Progreso de Marta</h2>
+      </div>
+
+      <section class="marta-card">
+        <img src="./assets/marta-avatar.jpg" alt="Marta" class="marta-card-avatar" />
+        <div class="marta-card-body">
+          <div class="marta-card-name">Estado del Billete Renfe</div>
+          <p class="marta-card-msg">
+            <strong>${g.correct}</strong> aciertos de <strong>${g.answered}</strong> respondidas · Mejor racha: <strong>${state.bestStreak} 🔥</strong>
+          </p>
+        </div>
+      </section>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="stat-num">${g.progressPct}%</div>
+          <div class="stat-lbl">Temario visto</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">${g.accuracy}%</div>
+          <div class="stat-lbl">Precisión</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">${g.extrasDone}/${g.extrasTotal}</div>
+          <div class="stat-lbl">Retos extra</div>
+        </div>
+      </div>
+
+      <section class="info-card">
+        <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Dominio por Vagón</h3>
+        ${VAGON_META.map(m => {
+          const st = getVagonStats(m.num);
+          return `
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+                <span>Vagón ${m.num} · ${esc(m.shortTitle)}</span>
+                <span style="color:var(--plum);">${st.correct}/${st.total} (${st.pct}%)</span>
+              </div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:${st.pct}%;"></div></div>
+            </div>
+          `;
+        }).join('')}
+      </section>
+
+      <section class="info-card">
+        <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Ajustes</h3>
+        <button class="btn-secondary" id="btn-reset-progress" type="button" style="color:var(--red);border-color:rgba(209,52,71,0.3);">
+          🗑️ Reiniciar todo mi progreso
+        </button>
+      </section>
+    `;
+
+    document.getElementById('btn-reset-progress').addEventListener('click', () => {
+      if (confirm('¿Seguro que quieres borrar todas tus respuestas, rachas y simulacros para empezar el viaje de cero?')) {
+        state = defaultState();
+        state.seenIntro = true;
+        saveState();
+        render();
+      }
+    });
+  }
+
+  // =========================================================
+  // MASTER RENDER DISPATCHER
+  // =========================================================
+  function render() {
+    updateChrome();
+    const container = document.getElementById('main-view');
+    if (currentView === 'vagon') {
+      renderVagonDetail(container);
+    } else if (currentView === 'quiz') {
+      renderQuiz(container);
+    } else if (currentView === 'extras') {
+      renderExtras(container);
+    } else if (currentView === 'results') {
+      renderResults(container);
+    } else if (currentView === 'victory') {
+      renderVictory(container);
+    } else {
+      if (currentTab === 'viaje') renderViaje(container);
+      else if (currentTab === 'simulacro') renderSimulacro(container);
+      else if (currentTab === 'cuaderno') renderCuaderno(container);
+      else renderProgreso(container);
+    }
+  }
+
+  // =========================================================
+  // INIT
+  // =========================================================
+  function init() {
+    document.getElementById('sound-toggle').addEventListener('click', () => {
+      state.sound = !state.sound;
+      saveState();
+      if (state.sound) sfxTap();
+      updateChrome();
+    });
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxTap();
+        clearTimer();
+        session = null;
+        currentTab = btn.dataset.tab;
+        currentView = 'home';
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    });
+
+    render();
+
+    if (!state.seenIntro) {
+      showStoryModal(1);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#7E0060" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Tren del Civil" />
+  <meta name="description" content="Juego interactivo para Marta: 200 preguntas tipo test y 40 retos dinámicos de Práctica Civil y Mercantil (Máster Abogacía y Procura UV) en un viaje Renfe de València a Alacant." />
+  <title>¡Próxima Parada: Alacant! · El Tren del Civil para Marta</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/marta-avatar.jpg" />
+  <link rel="icon" type="image/jpeg" href="./assets/marta-avatar.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header id="top-bar" class="top-bar">
+      <div class="top-bar-left" id="top-bar-left">
+        <img src="./assets/marta-avatar.jpg" alt="Marta" class="mini-avatar" />
+        <div class="brand-text">
+          <span class="brand-kicker">VALÈNCIA ➔ ALACANT</span>
+          <h1 class="brand-title">El Tren del Civil</h1>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <div class="streak-pill" id="streak-pill" title="Racha actual">
+          <span>🔥</span><span id="streak-count">0</span>
+        </div>
+        <button id="sound-toggle" class="icon-btn" aria-label="Activar o silenciar sonido" title="Sonido">🔊</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View -->
+    <main id="main-view" class="main-view" role="main"></main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-tab active" data-tab="viaje" type="button">
+        <span class="nav-ico">🚆</span>
+        <span class="nav-lbl">Viaje</span>
+      </button>
+      <button class="nav-tab" data-tab="simulacro" type="button">
+        <span class="nav-ico">🎯</span>
+        <span class="nav-lbl">Simulacro</span>
+      </button>
+      <button class="nav-tab" data-tab="cuaderno" type="button">
+        <span class="nav-ico">📚</span>
+        <span class="nav-lbl">Cuaderno</span>
+      </button>
+      <button class="nav-tab" data-tab="progreso" type="button">
+        <span class="nav-ico">📊</span>
+        <span class="nav-lbl">Progreso</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Modal Layer -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+
+  <!-- Game Data (compiled from src/data/vagon1..5.json) + App Logic -->
+  <script src="./js/game-data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

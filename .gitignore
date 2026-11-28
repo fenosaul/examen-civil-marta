@@ -1,0 +1,10 @@
+# Excluir PDFs originales del temario y examen de los profesores (derechos de autor / privacidad)
+contenido-examen-civil/
+
+# Archivos de sistema y cachés
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+.vscode/

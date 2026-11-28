@@ -1,0 +1,17 @@
+{
+  "name": "El Tren del Civil · València a Alacant",
+  "short_name": "Tren del Civil",
+  "description": "Juego de estudio para Marta: 200 preguntas tipo test y 40 retos dinámicos de Práctica Civil y Mercantil (UV).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#7E0060",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "./assets/marta-avatar.jpg",
+      "sizes": "720x720",
+      "type": "image/jpeg"
+    }
+  ]
+}

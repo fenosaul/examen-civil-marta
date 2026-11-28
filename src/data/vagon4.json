@@ -1,0 +1,754 @@
+{
+  "vagon": 4,
+  "titulo": "Vagón 4 · Vagón PSOE (VIP Satírico)",
+  "subtitulo": "Derecho Mercantil Societario: Velo, Pactos Reservados, Juntas y RDL 5/2023",
+  "profesorPrincipal": "José Luis López Guardiola y Pablo Tortajada Chardí",
+  "preguntas": [
+    {
+      "id": "Q121",
+      "tema": "Tema 01 · Formas jurídicas de empresa y trámites",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "Tres asesores de comunicación institucional en València quieren lanzar GESTIÓN DE SUBVENCIONES LEVANTE para facturar consultoría pública con responsabilidad limitada, personalidad jurídica propia y el menor capital inicial posible. ¿Qué régimen se aplica si optan por una SRL en lugar de una comunidad de bienes?",
+      "opciones": [
+        "La SRL exige capital mínimo de 3.000 euros íntegramente desembolsados, tributa por IRPF en atribución de rentas y carece de personalidad jurídica propia.",
+        "La comunidad de bienes cuenta con personalidad jurídica diferenciada, tributa siempre por el Impuesto sobre Sociedades y limita el riesgo a lo aportado.",
+        "La SRL tiene personalidad jurídica propia, puede constituirse con 1 euro de capital mínimo, tributa por el Impuesto sobre Sociedades y limita la responsabilidad.",
+        "Ambas figuras permiten limitar la responsabilidad frente a acreedores y tributar en el Impuesto sobre Sociedades si se inscriben en el Registro Mercantil."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 1, 2 y 4.1 LSC (redacción Ley 18/2022)",
+      "explicacion": "La SRL posee personalidad jurídica propia, limita la responsabilidad de los socios al capital aportado, tributa por el Impuesto sobre Sociedades (IS) y su capital mínimo legal actual es de 1 euro (tras la reforma de la Ley 18/2022; con reglas de reserva legal mientras no alcance 3.000 €). La comunidad de bienes carece de personalidad jurídica, tributa en IRPF y genera responsabilidad personal, solidaria e ilimitada.",
+      "curiosidad": "Ojo con el clásico despiste de examen: aunque la SRL clásica exigía 3.000 €, hoy el capital mínimo legal es de 1 € (Tema 01 de JLLG). ¡Y recuerda que el administrador o socio con control efectivo en SRL cotiza en el RETA!"
+    },
+    {
+      "id": "Q122",
+      "tema": "Tema 02 · Comunidad de bienes y sociedad civil",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Dos hermanos heredan un local comercial en el centro de Alicante y, en lugar de limitarse a alquilarlo, deciden explotar conjuntamente una agencia de eventos institucionales bajo el formato de sociedad civil privada con objeto mercantil. ¿Cómo tributan sus beneficios conforme a la normativa vigente?",
+      "opciones": [
+        "Tributa por el Impuesto sobre Sociedades desde el 1 de enero de 2016, al tratarse de una sociedad civil con objeto mercantil sujeta a la Ley 27/2014.",
+        "Tributa necesariamente por el IRPF en régimen de atribución de rentas, porque las sociedades civiles jamás son contribuyentes del Impuesto sobre Sociedades.",
+        "Queda exenta de tributación directa durante los dos primeros ejercicios si sus ingresos anuales no superan el umbral del régimen simplificado de módulos.",
+        "Tributa como comunidad de bienes en el IRPF salvo que los socios opten voluntariamente por inscribir su contrato privado en el Registro Mercantil."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 7.1.a) Ley 27/2014, del Impuesto sobre Sociedades; arts. 1665 ss. CC",
+      "explicacion": "Mientras la comunidad de bienes (arts. 392 ss. CC) es estática y de mera conservación o disfrute (IRPF), la explotación empresarial dinámica bajo sociedad civil con objeto mercantil pasó a ser contribuyente del Impuesto sobre Sociedades desde el 1 de enero de 2016 (Ley 27/2014)."
+    },
+    {
+      "id": "Q123",
+      "tema": "Tema 02 · Comunidad de bienes: régimen procesal",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "Un proveedor impagado de EVENTOS DEL PALCO CB, integrada por cuatro comuneros en Xàtiva, interpone demanda de reclamación de cantidad dirigiendo la acción únicamente contra la comunidad de bienes, sin demandar individualmente a los cuatro comuneros. ¿Qué consecuencia procesal se produce?",
+      "opciones": [
+        "La demanda es plenamente correcta porque la comunidad de bienes posee personalidad jurídica plena y su condena se ejecuta sin más sobre todos los comuneros.",
+        "La comunidad de bienes carece por completo de capacidad procesal en la LEC, por lo que el juzgado debe archivar de plano cualquier litigio donde intervenga.",
+        "Basta con demandar al comunero que firmó el contrato como representante tácito para que la sentencia despliegue eficacia ejecutiva frente al patrimonio de los cuatro.",
+        "Aunque la comunidad tiene capacidad procesal, no cabe demandar solo a la CB: hay que demandar a los comuneros y la sentencia no vincula a los no demandados."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 6 y 7 LEC; arts. 392 ss. CC",
+      "explicacion": "Conforme a los apuntes de Mercantil (Tema 02), la comunidad de bienes carece de personalidad jurídica propia y, aunque tiene capacidad procesal ex arts. 6 y 7 LEC, no puede demandarse exclusivamente a la CB de forma aislada: debe demandarse a todos los comuneros, pues la sentencia no vincula a quienes no fueron demandados.",
+      "curiosidad": "Trampa predilecta de práctica forense: la CB responde con responsabilidad personal, solidaria e ilimitada, pero si el abogado se olvida de demandar a los comuneros en el encabezamiento, no podrá ejecutar contra el patrimonio de los omitidos."
+    },
+    {
+      "id": "Q124",
+      "tema": "Tema 03 · Constitución de sociedades y estatutos",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "En relación con la constitución de sociedades de capital, los estatutos sociales y las aportaciones al capital conforme a la Ley de Sociedades de Capital, señale la afirmación jurídicamente correcta:",
+      "opciones": [
+        "La constitución sucesiva está permitida tanto para la sociedad anónima como para la limitada, siempre que el capital inicial supere los 60.000 euros.",
+        "El trabajo o los servicios personales no pueden aportarse al capital social, sino configurarse en su caso como prestaciones accesorias en los estatutos.",
+        "Si los estatutos no fijan fecha de cierre del ejercicio ni duración, la ley presume una duración de diez años y el cierre social el 30 de junio de cada año.",
+        "El plazo legal para presentar la escritura de constitución a inscripción en el Registro Mercantil es de seis meses desde su otorgamiento ante notario."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 19, 23, 25, 26, 32, 58 y 86 LSC",
+      "explicacion": "En las sociedades de capital solo pueden ser objeto de aportación al capital los bienes o derechos patrimoniales susceptibles de valoración económica, nunca el trabajo o servicios (art. 58.2 LSC), que únicamente pueden articularse como prestaciones accesorias (art. 86 LSC). Además, la constitución sucesiva es exclusiva de la SA, el plazo de inscripción es de 2 meses y por defecto la duración es indefinida con cierre a 31 de diciembre."
+    },
+    {
+      "id": "Q125",
+      "tema": "Tema 03 · Sociedad en formación vs. sociedad irregular",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Otorgada ante notario la escritura de ASESORES EN LA SOMBRA SL el 10 de febrero, y antes de su inscripción registral, el administrador designado en la escritura firma el 5 de marzo la compra de equipamiento informático expresamente incluida dentro de las facultades que la escritura le atribuyó para el periodo previo. ¿Quién responde de esa deuda?",
+      "opciones": [
+        "Responden únicamente los socios fundadores con su patrimonio personal de forma solidaria e ilimitada, aplicándose las reglas de la sociedad colectiva.",
+        "Responde la sociedad en formación con el patrimonio que tuviere, respondiendo los socios solo hasta el límite de lo que se hubiesen obligado a aportar.",
+        "Responde de forma exclusiva y personal el administrador firmante sin afectar al patrimonio social, aunque actuase dentro de las facultades de la escritura.",
+        "El contrato es nulo de pleno derecho por falta de personalidad jurídica inscrita, de modo que ni la sociedad ni el administrador quedan obligados a pagarlo."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 36 y 37 LSC",
+      "explicacion": "Estamos ante una sociedad en formación (no ha pasado 1 año ni consta voluntad de no inscribir). Aunque la regla general del art. 36 LSC impone responsabilidad solidaria a quienes celebraron actos antes de la inscripción, el art. 37 LSC excepciona los actos indispensables para la inscripción y los realizados por los administradores dentro de las facultades conferidas por la escritura para la fase anterior a la inscripción: de estos responde la propia sociedad en formación con su patrimonio.",
+      "curiosidad": "En el examen oficial de 2024 cayó la sociedad devenida irregular (>1 año, art. 39 LSC). Por contraste directo, conviene dominar la excepción del art. 37 LSC para la sociedad en formación (<1 año)."
+    },
+    {
+      "id": "Q126",
+      "tema": "Tema 03 · Nulidad de la sociedad inscrita",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "Inscrita ya en el Registro Mercantil CONTRATAS TRANSPARENTES SL con cuatro socios fundadores, se descubre que uno de ellos tenía judicialmente modificada su capacidad para contratar sin medidas de apoyo, mientras los otros tres eran plenamente capaces y todo el capital fue íntegramente desembolsado. ¿Cabe declarar la nulidad de la sociedad ex art. 56 LSC?",
+      "opciones": [
+        "Sí, porque la incapacidad de cualquiera de los fundadores constituye causa automática de nulidad absoluta de la sociedad inscrita según el artículo 56 LSC.",
+        "Sí, siempre que la demanda de nulidad se interponga dentro del plazo de caducidad de un año desde la publicación de la inscripción en el BORME.",
+        "No, porque el artículo 56 LSC contiene una lista taxativa y solo contempla como causa de nulidad la incapacidad de todos los socios fundadores.",
+        "No, porque una vez inscrita la escritura en el Registro Mercantil la sociedad queda blindada y no admite declaración judicial de nulidad por causa alguna."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 56.1.b) LSC",
+      "explicacion": "El art. 56 LSC establece un sistema de numerus clausus para la nulidad de la sociedad inscrita. Respecto a la incapacidad, la letra b) exige expresamente la incapacidad de TODOS los socios fundadores; si concurre voluntad válida de al menos dos fundadores capaces (o del socio único en unipersonal), la sociedad no es nula."
+    },
+    {
+      "id": "Q127",
+      "tema": "Tema 03 · Constitución telemática de SRL",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Dos promotores desean constituir telemáticamente en 48 horas la mercantil CONSULTORA PUERTA GIRATORIA SL mediante el sistema CIRCE y DUE a través de un PAE, aportando 1.000 euros en efectivo y una furgoneta valorada en 12.000 euros como aportación no dineraria. ¿Es viable este procedimiento?",
+      "opciones": [
+        "No, porque la Ley 14/2013 prohíbe expresamente acudir al procedimiento de constitución telemática de la SRL cuando existan aportaciones no dinerarias.",
+        "Sí, siempre que la furgoneta se acompañe de un informe de experto independiente designado por el Registro Mercantil y emitido en los dos meses previos.",
+        "Sí, porque en la SRL no se exige informe de experto para aportaciones no dinerarias y el sistema CIRCE admite cualquier bien mueble registrable.",
+        "No, salvo que el capital social mínimo alcance los 3.000 euros en metálico y la furgoneta se incorpore como prima de asunción en el mismo documento DUE."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 15 y 16 Ley 14/2013, de apoyo a los emprendedores",
+      "explicacion": "Conforme a los arts. 15 y 16 de la Ley 14/2013 (Tema 03 de JLLG), la constitución telemática ágil de SRL (mediante PAE, CIRCE y DUE) queda prohibida si existen aportaciones no dinerarias; solo cabe con aportaciones dinerarias.",
+      "curiosidad": "Regla relámpago de los apuntes de JLLG: si ves PAE + CIRCE + DUE + aportación no dineraria (un coche, un local, un software), la constitución telemática está prohibida."
+    },
+    {
+      "id": "Q128",
+      "tema": "Tema 04 · Pactos parasociales e inoponibilidad",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Dos de los tres socios de HOLDING DEL TURIA SL firman un pacto reservado comprometiéndose a votar siempre juntos el reparto del 60 % de beneficios. En la Junta ordinaria, uno incumple el pacto y vota con el tercer socio no firmante para llevar todo a reservas, cumpliendo ley y estatutos. ¿Puede el socio perjudicado anular el acuerdo social solo por esa infracción?",
+      "opciones": [
+        "Sí, porque cualquier pacto parasocial firmado por socios que representen más del cincuenta por ciento del capital prevalece sobre los estatutos sociales.",
+        "Sí, siempre que el pacto parasocial se haya elevado a escritura pública ante notario antes de la convocatoria de la Junta General ordinaria.",
+        "No, salvo que el socio perjudicado ostente al menos el cinco por ciento del capital y acredite que la sociedad conocía informalmente el convenio.",
+        "No, porque los pactos reservados son inoponibles a la sociedad y su mera infracción no basta por sí sola para anular un acuerdo social conforme a ley."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 29 LSC; STS 103/2016, de 25 de febrero",
+      "explicacion": "Según el art. 29 LSC, los pactos que se mantengan reservados entre los socios no serán oponibles a la sociedad. La jurisprudencia consolidada (STS 103/2016) establece que la mera infracción de un pacto parasocial no basta por sí sola para anular un acuerdo social adoptado conforme a la ley y los estatutos, sin perjuicio de las acciones contractuales indemnizatorias inter partes (arts. 1255 y 1091 CC)."
+    },
+    {
+      "id": "Q129",
+      "tema": "Tema 04 · Pacto parasocial omnilateral y abuso de derecho",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "Los tres únicos socios de PROTOCOLOS Y SOBRES SL suscriben un pacto parasocial omnilateral fijando un turno rotatorio en la administración. Meses después, la Junta adopta por mayoría un acuerdo exactamente acorde con dicho pacto, pero el socio saliente lo impugna alegando que vulnera la literalidad de los estatutos. ¿Cómo resuelve la doctrina del Tribunal Supremo?",
+      "opciones": [
+        "La impugnación debe prosperar en todo caso, porque la inoponibilidad del artículo 29 LSC impide valorar el pacto incluso cuando lo firmaron todos los socios.",
+        "El pacto omnilateral modifica automáticamente los estatutos sociales sin necesidad de escritura pública ni inscripción en el Registro Mercantil.",
+        "La impugnación puede desestimarse por mala fe y abuso de derecho, pues resulta contrario a los actos propios atacar un acuerdo fiel al pacto omnilateral.",
+        "El juez debe suspender el procedimiento mercantil y remitir las actuaciones al Registro Mercantil para que inscriba de oficio el pacto entre los socios."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 7 CC; art. 29 LSC; STS 103/2016, de 25 de febrero",
+      "explicacion": "La STS 103/2016 distingue con precisión: aunque infringir un pacto parasocial no basta para anular un acuerdo social, cuando el pacto es omnilateral (firmado por todos los socios) e impugna un socio un acuerdo adoptado precisamente en cumplimiento de ese pacto invocando la contradicción estatutaria, la demanda puede rechazarse por mala fe y abuso de derecho (art. 7 CC).",
+      "curiosidad": "La STS 103/2016 es la sentencia estrella del Tema 04 de López Guardiola: no invalida un acuerdo por incumplir el pacto, pero frena al socio hipócrita que impugna un acuerdo fiel al pacto omnilateral."
+    },
+    {
+      "id": "Q130",
+      "tema": "Tema 04 · Competencia judicial en pactos parasociales",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "En caso de litigio derivado de un pacto parasocial entre socios de una sociedad de capital y de los acuerdos adoptados en su Junta General, ¿cómo se distribuye la competencia objetiva entre los órganos judiciales?",
+      "opciones": [
+        "La acción de impugnación o incumplimiento del pacto parasocial corresponde al Juzgado de Primera Instancia y la impugnación del acuerdo social al de lo Mercantil.",
+        "Ambas pretensiones corresponden en exclusiva al Juzgado de lo Mercantil por tratarse siempre de materia societaria regulada en el artículo 29 de la LSC.",
+        "Ambas acciones corresponden al Juzgado de Primera Instancia del domicilio social, salvo que la sociedad cotice en bolsa o supere los seis millones de capital.",
+        "La impugnación del pacto parasocial corresponde al Juzgado de lo Mercantil si es omnilateral y al de Primera Instancia si solo lo firmó una parte de los socios."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 86 ter LOPJ (actual art. 86 bis LOPJ); Tema 04 JLLG",
+      "explicacion": "Como destaca expresamente el Tema 04 de JLLG, el pacto parasocial tiene naturaleza contractual civil entre los socios (arts. 1091 y 1255 CC), por lo que su impugnación o reclamación por incumplimiento corresponde al Juzgado de Primera Instancia; en cambio, la impugnación de acuerdos sociales es competencia del Juzgado de lo Mercantil."
+    },
+    {
+      "id": "Q131",
+      "tema": "Tema 05 · Levantamiento del velo y sociedad de las cenizas",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Condenada CONTRATAS TRANSPARENTES SA al pago de 400.000 euros, su administrador único vacía su cartera de clientes y maquinaria y constituye al mes siguiente GESTORA DE CENIZAS SL en el mismo local, con los mismos empleados y su cuñado como testaferro. Si el acreedor solicita el levantamiento del velo, ¿qué exige la jurisprudencia del TS?",
+      "opciones": [
+        "Exige probar el dolo penal subjetivo del administrador y esperar a la conclusión firme de un concurso culpable previo contra la sociedad originaria.",
+        "Aplica la doctrina con carácter excepcional y restrictivo, pero objetivando la prueba del fraude desde los resultados sin exigir prueba de dolo subjetivo.",
+        "Aplica el levantamiento del velo de manera automática siempre que dos sociedades compartan domicilio fiscal o el mismo objeto social estatutario.",
+        "Impide extender la responsabilidad a la nueva sociedad porque el principio de personalidad jurídica separada solo cede mediante reforma legal expresa."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 6.4 y 7.2 CC; STS 28/05/1984; STS 20/12/2017",
+      "explicacion": "La doctrina jurisprudencial del levantamiento del velo (inaugurada en España por la STS 28/05/1984 y aplicada a la sucesión abusiva o 'sociedad de las cenizas' en la STS 20/12/2017) se rige por dos reglas esenciales: (1) aplicación excepcional y restrictiva, y (2) objetivación de la prueba del fraude atendiendo al resultado abusivo, sin exigir acreditar intención dolosa subjetiva.",
+      "curiosidad": "La expresión 'sociedad que renace de las cenizas' (sucesión abusiva con testaferro y vaciamiento patrimonial) aparece expresamente en los apuntes del Tema 05. ¡Recuerda las dos palabras mágicas: excepcional y objetivación!"
+    },
+    {
+      "id": "Q132",
+      "tema": "Tema 05 · Naturaleza y límites del levantamiento del velo",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "¿Cuál es el fundamento normativo y el alcance principal de la doctrina del levantamiento del velo de la persona jurídica en el Derecho societario español?",
+      "opciones": [
+        "Se regula con lista cerrada en el artículo 56 de la LSC y provoca la nulidad radical y cancelación inmediata de la hoja registral de la sociedad pantalla.",
+        "Es una sanción administrativa impuesta por el ICAC cuando una sociedad mercantil presenta confusión contable o incumple el depósito de cuentas anuales.",
+        "Constituye una regla ordinaria aplicable a todo grupo de sociedades para que la matriz responda automáticamente por cualquier deuda impagada de sus filiales.",
+        "Es una creación jurisprudencial fundada en la prohibición del fraude de ley y abuso de derecho para perforar la limitación de responsabilidad en casos extremos."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 6.4 y 7.2 CC; STS 28/05/1984",
+      "explicacion": "El levantamiento del velo no está tipificado como causa de nulidad registral ni opera automáticamente en todo grupo de empresas: es una construcción jurisprudencial (STS 28/05/1984) apoyada en la buena fe, el abuso de derecho y el fraude de ley (arts. 6 y 7 CC) para evitar el uso torticero de la personalidad jurídica (confusión de patrimonios, testaferros, infracapitalización abusiva o sucesión fraudulenta)."
+    },
+    {
+      "id": "Q133",
+      "tema": "Tema 06 · Desembolso y aportaciones no dinerarias",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "En la constitución de PALCO VIP MEDITERRÁNEO SL, un socio aporta una colección de obras de arte valorada en 90.000 euros sin recabar informe de experto independiente. Dos años después, se acredita que su valor real apenas alcanzaba 15.000 euros. ¿Qué régimen legal de responsabilidad se aplica?",
+      "opciones": [
+        "Aunque en la SRL el informe de experto no es obligatorio, los fundadores y socios responden solidariamente de la realidad y valoración de la aportación.",
+        "La aportación es nula de pleno derecho porque tanto en SA como en SRL toda aportación no dineraria exige informe preceptivo de experto del Registro Mercantil.",
+        "Solo responde el socio aportante por el valor restante, quedando exonerados los demás socios fundadores si aceptaron la tasación de buena fe en escritura.",
+        "El régimen es válido y sin responsabilidad alguna siempre que el capital social esté desembolsado al menos en un veinticinco por ciento de su importe."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 67, 73, 76, 78 y 79 LSC",
+      "explicacion": "En la SRL el desembolso ha de ser del 100 % (en la SA basta ≥25 % de cada acción) y no es preceptivo el informe de experto independiente del RM (que sí es obligatorio en la SA, art. 67 LSC). Sin embargo, en la SRL los fundadores, socios al tiempo del aumento y adquirentes responden solidariamente frente a la sociedad y acreedores de la realidad y valoración de las aportaciones no dinerarias (art. 73 LSC), salvo que voluntariamente se sometan a valoración pericial de experto (art. 76 LSC)."
+    },
+    {
+      "id": "Q134",
+      "tema": "Tema 06 · Derechos de la minoría societaria",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Marta posee un 3 % del capital social de CHIRINGUITO MEDITERRÁNEO SL y sospecha de gastos inflados en comidas de representación. Quiere actuar de inmediato contra el administrador mayoritario. ¿Cuál de las siguientes facultades puede ejercitar legítimamente por sí sola con ese 3 %?",
+      "opciones": [
+        "Exigir a los administradores la convocatoria obligatoria de una Junta General extraordinaria con el orden del día que ella proponga por escrito.",
+        "Solicitar al Registro Mercantil el nombramiento de un auditor de cuentas de la minoría dentro de los tres meses siguientes al cierre del ejercicio.",
+        "Impugnar judicialmente los acuerdos lesivos de la Junta General por alcanzar el umbral legal del uno por ciento exigido para la legitimación activa.",
+        "Examinar en el domicilio social los documentos que sirven de soporte y antecedente a las cuentas anuales antes de su aprobación en Junta ordinaria."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 168, 206, 265.2 y 272.3 LSC",
+      "explicacion": "Con un 3 % del capital social, Marta supera el umbral del 1 % exigido para impugnar acuerdos de la Junta General (art. 206 LSC) y del Consejo (art. 251 LSC). En cambio, pedir convocatoria de JG (art. 168), solicitar auditoría por la minoría (art. 265.2) y examinar los documentos soporte de las cuentas anuales en la SRL (art. 272.3) exigen alcanzar al menos el 5 % del capital.",
+      "curiosidad": "Regla de oro de los porcentajes de minoría: 1 % = impugnar acuerdos + acta notarial en SA; 5 % = convocar junta, complemento en SA, examen soporte cuentas SRL, acta notarial SRL, auditoría minoría y oponerse a transacción en acción social."
+    },
+    {
+      "id": "Q135",
+      "tema": "Tema 06 · Asistencia y derecho de voto en SA vs. SRL",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "Respecto a las reglas estatutarias sobre asistencia a la Junta General y configuración del derecho de voto en las sociedades anónimas frente a las sociedades limitadas, señale la afirmación correcta:",
+      "opciones": [
+        "En la sociedad limitada puede exigirse un mínimo de participaciones de hasta el uno por mil para asistir a la junta, pero está prohibido el voto plural.",
+        "En la sociedad anónima los estatutos pueden crear acciones con voto plural sin límite, pero nunca pueden establecer un número máximo de votos por accionista.",
+        "En ambas formas sociales queda prohibida cualquier limitación al número máximo de votos y el voto debe guardar estricta proporcionalidad con el nominal.",
+        "En la sociedad anónima cabe fijar mínimo de asistencia de hasta el uno por mil y tope máximo de votos, mientras en la SRL no cabe mínimo de asistencia pero sí voto plural."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 179 y 188 LSC",
+      "explicacion": "En la SRL todos los socios tienen derecho a asistir sin que pueda exigirse mínimo de participaciones (art. 179.1 LSC) y se admite el voto plural salvo disposición contraria (art. 188.1 LSC). En la SA puede exigirse un mínimo de acciones de hasta el 1 ‰ del capital para asistir (art. 179.2 LSC) y está prohibido alterar la proporcionalidad entre valor nominal y derecho de voto (no cabe voto plural), aunque sí se permite fijar un número máximo de votos que puede emitir un mismo accionista (art. 188.2 y 3 LSC)."
+    },
+    {
+      "id": "Q136",
+      "tema": "Tema 06 · Transmisión de participaciones en SRL",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Los fundadores de ASESORÍA SIN HUELLA SL quieren blindar al máximo su capital en los estatutos para impedir la entrada de terceros molestos y proponen incluir una cláusula que prohíba transmitir participaciones por actos inter vivos durante 8 años sin reconocer derecho de separación. ¿Es válida esa cláusula?",
+      "opciones": [
+        "No, porque la prohibición temporal sin derecho de separación no puede exceder de cinco años y la prohibición sin ese límite exige reconocer separación en cualquier momento.",
+        "Sí, porque en la sociedad limitada, al ser una sociedad cerrada, los estatutos pueden prohibir libremente la transmisión durante diez años sin derecho de separación.",
+        "No, porque en la sociedad limitada la transmisión de participaciones es siempre libre por mandato legal y cualquier restricción estatutaria es nula de pleno derecho.",
+        "Sí, siempre que se apruebe por mayoría reforzada de dos tercios del capital social y excluya expresamente las transmisiones a favor de cónyuge o descendientes."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 107 y 108 LSC",
+      "explicacion": "En la SRL son nulas las cláusulas que hagan prácticamente libre la transmisión voluntaria inter vivos (art. 108.1 LSC). Las cláusulas que prohíben la transmisión solo son válidas si los estatutos reconocen al socio el derecho a separarse en cualquier momento (art. 108.3, exigiendo consentimiento unánime) o si impiden la transmisión o el ejercicio de separación por un periodo NO superior a 5 años desde la constitución o ampliación (art. 108.4 LSC)."
+    },
+    {
+      "id": "Q137",
+      "tema": "Tema 06 · Derechos reales sobre participaciones y acciones",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "Al fallecer el fundador de OBRAS DEL COMPADRE SA, su viuda recibe el usufructo vitalicio de 5.000 acciones y sus dos hijos heredan la nuda propiedad. Los estatutos guardan silencio sobre el régimen del usufructo. En la próxima Junta General, ¿quién vota y quién cobra los dividendos acordados?",
+      "opciones": [
+        "La viuda usufructuaria ostenta la cualidad de socia y ejerce el voto, mientras que los hijos nudos propietarios perciben los dividendos ordinarios acordados.",
+        "Los hijos nudos propietarios ostentan la cualidad de socios y ejercen los derechos políticos, mientras que la viuda usufructuaria tiene derecho a los dividendos acordados.",
+        "Tanto el derecho de voto como el cobro de los dividendos se ejercen mancomunadamente por la viuda y los hijos, nombrando necesariamente a un representante común.",
+        "La viuda usufructuaria ejerce el voto y cobra dividendos en la Junta ordinaria, reservándose a los nudos propietarios el voto únicamente en Juntas extraordinarias."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 127 LSC",
+      "explicacion": "Según el art. 127.1 LSC, en caso de usufructo de participaciones o de acciones la cualidad de socio reside en el nudo propietario, pero el usufructuario tendrá derecho en todo caso a los dividendos acordados por la sociedad durante el usufructo. Salvo disposición contraria de los estatutos, el ejercicio de los demás derechos de socio (como asistencia y voto) corresponde al nudo propietario."
+    },
+    {
+      "id": "Q138",
+      "tema": "Tema 06 · Autocartera originaria y derivativa",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "Con ocasión de un aumento de capital, dos sociedades del mismo grupo —una SA y una SRL— suscriben respectivamente sus propias acciones y participaciones recién emitidas (adquisición originaria). ¿Qué consecuencia jurídica prevé la LSC para cada una de ellas?",
+      "opciones": [
+        "La adquisición originaria es nula de pleno derecho tanto en la SA como en la SRL, debiendo restituirse las aportaciones y reducirse el capital en tres meses.",
+        "La adquisición originaria es plenamente válida en ambas formas societarias si no supera el diez por ciento del capital y se dota una reserva indisponible.",
+        "Es válida en la SRL si la autoriza la Junta General con mayoría reforzada, pero radicalmente nula en la SA por vulnerar el principio de integridad del capital.",
+        "En la SRL la adquisición originaria es nula de pleno derecho, mientras que en la SA es válida pero las acciones deberán enajenarse en un año o amortizarse."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 134, 135, 136 y 139 LSC",
+      "explicacion": "Aunque la adquisición originaria está prohibida para ambas sociedades (art. 134 LSC), la sanción legal difiere radicalmente: en la SRL la adquisición originaria es nula de pleno derecho (art. 135 LSC), mientras que en la SA las acciones suscritas son válidas y propiedad de la sociedad (respondiendo los fundadores o administradores del desembolso, art. 136), pero deben enajenarse en el plazo máximo de 1 año o, en su defecto, amortizarse con reducción de capital (art. 139 LSC).",
+      "curiosidad": "Trampa clásica de autocartera: originaria en SRL = NULA; originaria en SA = válida pero enajenar en 1 año (y en derivativa, el plazo de enajenación o amortización sube a 3 años tanto en SRL como en los supuestos libres de SA)."
+    },
+    {
+      "id": "Q139",
+      "tema": "Tema 07 · Competencias de la Junta e instrucciones de gestión",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "La Junta General de LICITACIONES EXPRÉS SL, cuyos estatutos no contienen restricción al respecto, acuerda instruir al administrador único para que no firme ningún contrato de alquiler de oficinas sin su visto bueno previo. Desoyendo la instrucción, el administrador suscribe un arrendamiento con un propietario de buena fe. ¿Es válido el contrato frente al arrendador?",
+      "opciones": [
+        "No, porque el artículo 161 LSC atribuye eficacia externa erga omnes a las instrucciones de gestión acordadas por la Junta General frente a cualquier tercero.",
+        "Sí, porque la instrucción de la Junta es lícita ex artículo 161 LSC pero despliega efectos internos, sin perjudicar la representación frente a terceros del artículo 234.",
+        "No, porque la Junta General carece por completo de competencia para impartir instrucciones de gestión al órgano de administración en las sociedades limitadas.",
+        "Sí, pero únicamente si el acuerdo de la Junta General no fue elevado a escritura pública ni depositado previamente en el Registro Mercantil provincial."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 161 y 234 LSC",
+      "explicacion": "El art. 161 LSC permite a la Junta General impartir instrucciones al órgano de administración o someter a autorización determinados asuntos de gestión (salvo disposición estatutaria contraria), pero precisa expresamente que ello se entiende 'sin perjuicio de lo establecido en el artículo 234'. Por tanto, el incumplimiento genera responsabilidad interna del administrador, pero el contrato es plenamente válido frente al tercero de buena fe."
+    },
+    {
+      "id": "Q140",
+      "tema": "Tema 07 · Junta ordinaria fuera de plazo y Junta universal",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "El administrador de BANDA ANCHA DEL JÚCAR SA olvida convocar la Junta General ordinaria antes del 30 de junio y finalmente la convoca con todos los requisitos legales para el 25 de septiembre. El socio minoritario sostiene que todos los acuerdos de cuentas anuales adoptados en esa reunión serán nulos por extemporáneos. ¿Tiene razón?",
+      "opciones": [
+        "Sí, porque la Junta General ordinaria celebrada transcurridos los seis primeros meses del ejercicio es nula de pleno derecho por incompetencia temporal.",
+        "Sí, salvo que a la reunión de septiembre asista el cien por cien del capital social y los accionistas acepten por unanimidad celebrarla como universal.",
+        "No, porque la Ley de Sociedades de Capital establece expresamente que la Junta General ordinaria será válida aunque haya sido convocada o celebrada fuera de plazo.",
+        "No, siempre que el Registro Mercantil haya concedido previamente una prórroga de tres meses para formular y aprobar las cuentas anuales del ejercicio."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 164.2 y 178 LSC",
+      "explicacion": "Aunque la Junta ordinaria debe reunirse dentro de los 6 primeros meses de cada ejercicio para aprobar gestión, cuentas y aplicación del resultado, el art. 164.2 LSC dispone expresamente que será válida aunque haya sido convocada o se celebre fuera de plazo (sin perjuicio de la eventual responsabilidad de los administradores o el cierre registral si transcurre un año sin depósito)."
+    },
+    {
+      "id": "Q141",
+      "tema": "Tema 07 · Convocatoria y complemento del orden del día",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "En relación con los plazos mínimos de convocatoria de la Junta General y el derecho al complemento de convocatoria en las sociedades de capital, indique cuál de las siguientes afirmaciones es correcta:",
+      "opciones": [
+        "La antelación mínima es de quince días en la SA y de un mes en la SRL, reconociéndose el complemento de convocatoria en ambas para socios con el cinco por ciento.",
+        "La antelación mínima es de un mes en la SA y de quince días en la SRL, existiendo el complemento de convocatoria para socios con el cinco por ciento en ambos tipos.",
+        "La antelación mínima es de un mes en la SA y de quince días en la SRL, y el complemento de convocatoria del artículo 172 LSC existe únicamente en la sociedad anónima.",
+        "En la sociedad anónima el complemento puede pedirse por accionistas con el uno por ciento dentro de los diez días siguientes, sin que su omisión anule la junta."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 172 y 176 LSC",
+      "explicacion": "La antelación mínima entre la convocatoria y la fecha prevista de la junta es de 1 mes en la SA (con al menos 24 horas entre 1ª y 2ª convocatoria) y de 15 días en la SRL (art. 176 LSC). El complemento de convocatoria (art. 172 LSC: socios con ≥5 %, solicitado en los 5 días siguientes y publicado con ≥15 días de antelación, cuya omisión causa nulidad de la junta) está previsto exclusivamente para la sociedad anónima.",
+      "curiosidad": "¡Ojo al doble filtro de JLLG! Si te preguntan por complemento de convocatoria en una SRL, la respuesta es que NO existe (solo SA, art. 172 LSC)."
+    },
+    {
+      "id": "Q142",
+      "tema": "Tema 07 · Derecho de información y acta notarial",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Un grupo de socios titulares del 28 % del capital de FUNDACIONES Y ENLACES SL solicita por escrito, antes de la Junta General, explicaciones sobre unas comisiones pagadas a una consultora externa. El administrador único se niega a facilitar la información alegando que perjudica el interés social. ¿Es lícita su negativa?",
+      "opciones": [
+        "Sí, porque el administrador tiene plena discrecionalidad para denegar cualquier información que estime confidencial si cuenta con el aval del presidente.",
+        "Sí, siempre que los estatutos no contemplen expresamente la obligación de entregar facturas detalladas a los socios que no formen parte del órgano gestor.",
+        "No, salvo que el administrador solicite un acta notarial de la junta y deposite la documentación en sobre cerrado ante el registrador mercantil provincial.",
+        "No, porque en la sociedad limitada el órgano de administración no puede denegar la información cuando la solicitud esté apoyada por al menos el veinticinco por ciento."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 196.3 LSC",
+      "explicacion": "En la SRL (art. 196.3 LSC), al igual que en la SA (art. 197.4 LSC), el órgano de administración no puede denegar la información amparándose en el perjuicio al interés social cuando la solicitud esté apoyada por socios que representen, al menos, el 25 % del capital social (porcentaje que los estatutos pueden rebajar por debajo del 25 %, pero nunca elevar). Con un 28 %, la negativa del administrador es ilícita."
+    },
+    {
+      "id": "Q143",
+      "tema": "Tema 08 · Quórum y mayorías en SA (acuerdos especiales)",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "La Junta General extraordinaria de OBRAS DEL COMPADRE SA se reúne en segunda convocatoria para votar un aumento de capital y modificación de estatutos. Concurren accionistas titulares del 40 % del capital suscrito con derecho a voto, votando a favor el 24 % del capital total (el 60 % de los presentes) y en contra el 16 % (el 40 % de los presentes). ¿Se ha aprobado el acuerdo?",
+      "opciones": [
+        "No, porque aunque el quórum del cuarenta por ciento supera el veinticinco por ciento de segunda convocatoria, al no alcanzar el cincuenta por ciento exige dos tercios de los presentes.",
+        "Sí, porque en segunda convocatoria de sociedad anónima basta con que concurra el veinticinco por ciento del capital y el acuerdo se adopte por mayoría absoluta de presentes.",
+        "No, porque la modificación de estatutos y el aumento de capital en sociedad anónima exigen en todo caso un quórum mínimo de asistencia del cincuenta por ciento.",
+        "Sí, porque el sesenta por ciento del capital concurrente supera holgadamente la mayoría simple que el artículo 201 LSC exige como regla general en segunda convocatoria."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 194 y 201.2 LSC",
+      "explicacion": "Para acordar un aumento de capital o modificación estatutaria en SA, el art. 194 LSC exige quórum del 50 % en 1ª convocatoria y del 25 % en 2ª convocatoria (el 40 % cumple quórum). Pero en cuanto a la mayoría de voto (art. 201.2 LSC), cuando en 2ª convocatoria concurre menos del 50 % del capital (entre el 25 % y menos del 50 %), es necesario el voto favorable de los DOS TERCIOS (66,67 %) del capital presente o representado. Como solo votó a favor el 60 % de los presentes, el acuerdo NO queda aprobado.",
+      "curiosidad": "Esta es la jugada matemática reina del Cuadro Maestro de JLLG (Tema 08): en SA con quórum de 2ª convocatoria entre 25 % y 50 %, el listón sube a 2/3 de los presentes."
+    },
+    {
+      "id": "Q144",
+      "tema": "Tema 08 · Mayorías en SRL y tope estatutario",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "En relación con el sistema de mayorías legales y límites estatutarios en la Junta General de una sociedad de responsabilidad limitada, señale la afirmación correcta:",
+      "opciones": [
+        "Los acuerdos ordinarios exigen mayoría absoluta del capital presente, y los estatutos pueden exigir unanimidad para reforzar cualquier acuerdo societario.",
+        "Los acuerdos ordinarios exigen mayoría de votos que representen al menos un tercio del capital total, la modificación estatutaria más de la mitad y el cese tiene tope de dos tercios.",
+        "La modificación de estatutos exige dos tercios del capital presente y la exclusión de socios mayoría absoluta, pudiendo los estatutos exigir unanimidad para el cese.",
+        "La válida constitución de la Junta General exige un quórum mínimo del veinticinco por ciento en primera convocatoria y de un socio cualquiera en segunda convocatoria."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 179.1, 198, 199, 200 y 223.2 LSC",
+      "explicacion": "En la SRL no existe quórum mínimo legal de asistencia (basta ≥1 socio) y todas las mayorías se calculan sobre el capital social TOTAL: asuntos ordinarios = mayoría de votos válidamente emitidos que representen ≥1/3 del capital total (art. 198); modificación de estatutos o capital = >1/2 (mayoría absoluta) del total (art. 199.1); modificaciones estructurales, exclusión, supresión preferencia o dispensa competencia = ≥2/3 del total (art. 199.2). Los estatutos nunca pueden exigir unanimidad (art. 200) y para el cese de administradores el tope estatutario es de 2/3 (art. 223.2)."
+    },
+    {
+      "id": "Q145",
+      "tema": "Tema 08 · Impugnación de acuerdos abusivos y caducidad",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "En CHIRINGUITO MEDITERRÁNEO SL, el bloque mayoritario (80 %) aprueba encadenar varios aumentos de capital innecesarios para diluir al socio minoritario (20 %), sin que ello cause ningún perjuicio patrimonial a la sociedad. Al año y medio del acuerdo, el minoritario intenta impugnarlo por abusivo. ¿Qué decidirá el Juzgado de lo Mercantil?",
+      "opciones": [
+        "Desestimará la demanda únicamente porque el acuerdo no produjo daño al patrimonio social, requisito indispensable para apreciar lesión al interés social.",
+        "Estimará la demanda porque los acuerdos abusivos impuestos por la mayoría son contrarios al orden público y su acción de impugnación es imprescriptible.",
+        "Desestimará la demanda por falta de legitimación activa, ya que para impugnar acuerdos abusivos por lesión del interés social se requiere al menos el veinticinco por ciento.",
+        "Aunque el acuerdo abusivo sin daño patrimonial lesiona el interés social y es impugnable, la acción habrá caducado al haber transcurrido el plazo legal de un año."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 204.1, 205.1 y 206.1 LSC",
+      "explicacion": "El art. 204.1 párrafo 2º LSC reconoce expresamente que la lesión del interés social se produce también cuando el acuerdo, aun no causando daño al patrimonio social, se impone de manera abusiva por la mayoría en interés propio y en detrimento injustificado de los demás socios. Sin embargo, al no ser contrario al orden público, la acción caduca en el plazo de 1 año (art. 205.1 LSC), por lo que al año y medio ha caducado.",
+      "curiosidad": "Doble filtro típico de examen: que un acuerdo sea abusivo no lo convierte automáticamente en contrario al orden público; sigue sometido al plazo de caducidad de 1 año del art. 205.1 LSC."
+    },
+    {
+      "id": "Q146",
+      "tema": "Tema 09 · Estructura, duración y retribución de administradores",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "Sobre la estructura del órgano de administración, la duración del cargo y su retribución en las sociedades de capital, señale la opción jurídicamente exacta:",
+      "opciones": [
+        "El cargo se presume retribuido salvo pacto estatutario de gratuidad, su duración es indefinida en la SA y el Consejo de una SRL no tiene límite máximo de miembros.",
+        "En la SA tres administradores pueden actuar de forma mancomunada sin formar Consejo, el cargo es gratuito por defecto y la duración máxima es de cinco años.",
+        "El cargo es gratuito salvo disposición estatutaria, dura indefinidamente en SRL y hasta seis años en SA, y en SA más de dos administradores conjuntos exigen Consejo.",
+        "La Junta General puede acordar la retribución de los administradores sin previsión estatutaria y en la SRL el Consejo puede cubrir vacantes por cooptación."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 210, 217, 221, 242 y 244 LSC",
+      "explicacion": "Conforme a la LSC: (1) el cargo de administrador es gratuito a menos que los estatutos establezcan lo contrario determinando el sistema de remuneración (art. 217); (2) la duración es indefinida en la SRL salvo estatutos y de un máximo de 6 años en la SA (art. 221); (3) en la SA, cuando la administración conjunta se confía a más de dos personas, deben constituir obligatoriamente un Consejo de Administración (art. 210.2), y la cooptación (art. 244) es exclusiva de la SA."
+    },
+    {
+      "id": "Q147",
+      "tema": "Tema 09 · Business judgment rule y deber de lealtad",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "El consejero delegado de INVERSIONES DE CONFIANZA SA decide adjudicar sin concurso un jugoso contrato de suministro a una empresa propiedad de su hermano, pese a ser un 30 % más cara que el mercado, y luego invoca la 'business judgment rule' del artículo 226 LSC alegando que fue una decisión estratégica. ¿Le ampara esta protección?",
+      "opciones": [
+        "No, porque la protección de la discrecionalidad empresarial exige ausencia de interés personal y jamás ampara decisiones adoptadas infringiendo el deber de lealtad.",
+        "Sí, porque la 'business judgment rule' blinda cualquier decisión estratégica del órgano de administración si el consejero recabó un informe técnico interno previo.",
+        "Sí, siempre que el contrato se haya formalizado dentro del objeto social estatutario y no haya provocado pérdidas contables inmediatas en ese ejercicio.",
+        "No, salvo que el consejero delegado demuestre que el contrato fue ratificado tácitamente al incluirse el gasto global en el balance de las cuentas anuales."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 226, 227, 228, 229 y 230 LSC",
+      "explicacion": "La 'business judgment rule' (art. 226 LSC) protege las decisiones estratégicas y de negocio frente al deber de diligencia solo si concurren cuatro presupuestos: buena fe, SIN interés personal en el asunto, información suficiente y procedimiento adecuado. Contratar con una persona vinculada (hermano) sin dispensa vulnera el deber imperativo de lealtad (arts. 227–231 LSC), que nunca queda cubierto por el art. 226 y obliga incluso a devolver el enriquecimiento injusto.",
+      "curiosidad": "Los 4 pilares de la 'business judgment rule' (art. 226 LSC) son carne de test: buena fe + sin interés personal + información suficiente + procedimiento adecuado. Si hay conflicto de interés, salta el deber de lealtad (imperativo)."
+    },
+    {
+      "id": "Q148",
+      "tema": "Tema 09 · Poder de representación frente a terceros",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "Los estatutos inscritos en el Registro Mercantil de HOLDING DEL TURIA SL prohíben expresamente al administrador único concertar préstamos superiores a 50.000 euros sin acuerdo previo de la Junta. Pese a ello, firma una póliza de 180.000 euros con un banco de buena fe para financiar la actividad social. ¿Queda obligada la sociedad frente al banco?",
+      "opciones": [
+        "No, salvo que la Junta General ratifique expresamente la póliza en los tres meses siguientes o que el dinero se destine íntegramente a pagar deudas salariales.",
+        "No, porque al estar inscrita la limitación cuantitativa en el Registro Mercantil goza de publicidad material positiva y resulta plenamente oponible al banco.",
+        "Sí, porque cualquier limitación a las facultades representativas del administrador, aunque se halle inscrita en el Registro Mercantil, es ineficaz frente a terceros.",
+        "Sí, pero solo hasta el límite estatutario inscrito de 50.000 euros, respondiendo exclusivamente el administrador con su patrimonio por los 130.000 euros restantes."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 234.1 y 234.2 LSC",
+      "explicacion": "El art. 234.1 LSC es tajante: la representación se extiende a todos los actos comprendidos en el objeto social y cualquier limitación de las facultades representativas de los administradores, AUNQUE SE HALLE INSCRITA EN EL REGISTRO MERCANTIL, será ineficaz frente a terceros. Incluso frente a actos ajenos al objeto social la sociedad queda obligada ante terceros de buena fe y sin culpa grave (art. 234.2 LSC)."
+    },
+    {
+      "id": "Q149",
+      "tema": "Tema 09 · Acción social, acción individual y prescripción",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "En la Junta ordinaria de ASESORES EN LA SOMBRA SL, sin que figurase en el orden del día, un socio propone ejercitar la acción social de responsabilidad contra el administrador único por desviar fondos societarios hace dos años, aprobándose por mayoría ordinaria. ¿Es válido el acuerdo y qué efecto inmediato produce?",
+      "opciones": [
+        "El acuerdo es nulo porque la acción social de responsabilidad debe incluirse obligatoriamente en el orden del día y aprobarse por mayoría reforzada de dos tercios.",
+        "El acuerdo es válido aunque no conste en el orden del día, determina la destitución automática del administrador y la acción prescribe a los cuatro años.",
+        "El acuerdo es válido pero no conlleva el cese del administrador hasta que recaiga sentencia firme condenatoria, prescribiendo la acción al cabo de cinco años.",
+        "La acción social exige quórum reforzado y no procede por daños al patrimonio social, debiendo cada socio perjudicado ejercitar la acción individual del artículo 241."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 238.1, 238.3 y 241 bis LSC",
+      "explicacion": "Según el art. 238 LSC, el acuerdo de promover la acción social de responsabilidad puede adoptarse por la Junta General a solicitud de cualquier socio AUNQUE NO CONSTE EN EL ORDEN DEL DÍA, por mayoría ordinaria (sin que los estatutos puedan elevarla), y su adopción determina la DESTITUCIÓN AUTOMÁTICA de los administradores afectados. Además, tanto la acción social como la individual prescriben a los 4 años desde que pudieron ejercitarse (art. 241 bis LSC).",
+      "curiosidad": "Solo hay DOS acuerdos que la Junta puede adoptar siempre aunque no figuren en el orden del día: el cese de administradores (art. 223) y el ejercicio de la acción social de responsabilidad (art. 238, que lleva aparejado el cese)."
+    },
+    {
+      "id": "Q150",
+      "tema": "Tema 10 · Cuentas anuales: plazos y facultad de la Junta",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "Cerrado el ejercicio el 31 de diciembre en CONTRATAS TRANSPARENTES SA, el Consejo formula las cuentas anuales el 20 de marzo y propone destinar el 100 % del beneficio a reservas voluntarias. En la Junta ordinaria de 10 de junio, los socios desean corregir un apunte del balance y aprobar un reparto de dividendos del 40 %. ¿Qué puede hacer válidamente la Junta?",
+      "opciones": [
+        "Puede modificar directamente el balance contable para corregir el apunte y acordar el reparto del 40 %, depositando las cuentas en el plazo de dos meses.",
+        "No puede alterar ni el balance ni la propuesta de aplicación del resultado, debiendo aprobar o rechazar ambos en bloque dentro de los tres primeros meses.",
+        "No puede aprobar las cuentas porque el plazo de formulación vencía a los dos meses del cierre, debiendo reformularlas el auditor nombrado por el registro.",
+        "Solo puede aprobar o rechazar las cuentas formuladas sin alterar sus partidas, pero sí puede modificar la aplicación del resultado, depositando todo en un mes."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 253, 272, 273 y 279 LSC",
+      "explicacion": "La secuencia temporal de las cuentas anuales es 3 meses para formular (hasta 31 de marzo), 6 meses para aprobar en Junta ordinaria (hasta 30 de junio) y 1 mes desde la aprobación para depositar en el Registro Mercantil. Además, como subraya el Tema 10 de JLLG, la Junta General únicamente puede aprobar o rechazar las cuentas formuladas por los administradores (no reformular sus cifras), pero SÍ es soberana para modificar la propuesta de aplicación del resultado."
+    },
+    {
+      "id": "Q151",
+      "tema": "Tema 10 · Auditoría de cuentas anuales",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "En materia de auditoría de cuentas anuales conforme a la Ley de Sociedades de Capital, señale cuál de las siguientes reglas es exacta:",
+      "opciones": [
+        "Están exentas de auditoría las sociedades que durante dos ejercicios seguidos no superen dos de estos límites: 2,85 millones de activo, 5,7 millones de ventas o 50 trabajadores.",
+        "El auditor designado por la Junta General se nombra por un periodo mínimo de un año y máximo de cinco, pudiendo ser revocado libremente sin necesidad de justa causa.",
+        "En sociedades no obligadas a auditar, cualquier socio titular del uno por ciento del capital puede exigir al registrador mercantil auditoría en los seis meses tras el cierre.",
+        "El auditor dispone de un plazo máximo improrrogable de quince días desde la entrega de las cuentas formuladas para emitir su informe antes de la convocatoria."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 263, 264, 265.2 y 270 LSC",
+      "explicacion": "Quedan exceptuadas de auditoría obligatoria las sociedades que durante dos ejercicios consecutivos reúnan a la fecha de cierre al menos dos de las tres circunstancias del art. 263.2 LSC: activo ≤2,85M €, cifra anual de negocios ≤5,7M € y número medio de trabajadores ≤50. El auditor se nombra por 3 a 9 años (revocación solo por justa causa), el informe exige mínimo 1 mes y la auditoría por minoría requiere ≥5 % dentro de los 3 meses siguientes al cierre."
+    },
+    {
+      "id": "Q152",
+      "tema": "Tema 10 · Cierre registral y sanciones por falta de depósito",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "PROTOCOLOS Y SOBRES SL lleva catorce meses desde el cierre del ejercicio sin depositar sus cuentas anuales, por lo que su hoja registral ha quedado cerrada. En ese momento, el administrador único dimite y la Junta aprueba un aumento de capital. ¿Qué acto podrá inscribirse y qué organismo impone la multa por la falta de depósito?",
+      "opciones": [
+        "No podrá inscribirse ninguno de los dos actos mientras no se depositen las cuentas pendientes, y la sanción económica la impone el registrador mercantil.",
+        "Podrá inscribirse la dimisión del administrador pero no el aumento de capital, y las multas por incumplimiento del deber de depósito las impone el ICAC.",
+        "Podrá inscribirse el aumento de capital por interés de terceros pero no la dimisión del administrador, imponiendo la sanción la Agencia Tributaria estatal.",
+        "Podrán inscribirse ambos acuerdos si el administrador manifiesta en escritura que la Junta rechazó las cuentas, sin que proceda sanción administrativa alguna."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 282 y 283 LSC; art. 378 RRM",
+      "explicacion": "Transcurrido 1 año desde el cierre del ejercicio sin depósito de cuentas se produce el cierre registral (art. 282 LSC y art. 378 RRM), que impide inscribir documentos (como un aumento de capital), con excepciones tasadas: cese o dimisión de administradores, revocación o renuncia de poderes, disolución y nombramiento de liquidadores, y asientos ordenados por autoridad judicial o administrativa. Las sanciones pecuniarias corresponden al Instituto de Contabilidad y Auditoría de Cuentas (ICAC, art. 283 LSC).",
+      "curiosidad": "Truco visual para recordar las excepciones al cierre registral: el registro te cierra la puerta para 'crecer' (ampliar capital, cambiar estatutos), pero te deja abierta la puerta de 'salir' (dimitir, revocar poderes, disolver) y las órdenes judiciales."
+    },
+    {
+      "id": "Q153",
+      "tema": "Tema 11 · Modificación estatutaria, domicilio y aumento SA",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "El Consejo de Administración de BANDA ANCHA DEL JÚCAR SA, cuyos estatutos no dicen nada sobre el cambio de domicilio, acuerda por sí solo trasladar la sede social de València a Alicante y, a la vez, convoca Junta para un aumento de capital con nuevas aportaciones dinerarias cuando aún queda pendiente de desembolsar el 30 % de las acciones antiguas. ¿Qué validez tienen ambas actuaciones?",
+      "opciones": [
+        "El traslado de domicilio es nulo porque solo corresponde a la Junta General, pero el aumento dinerario es válido si la Junta lo aprueba con quórum reforzado.",
+        "Ambas actuaciones son nulas porque el cambio de municipio exige reforma estatutaria en Junta y el aumento dinerario requiere previo desembolso íntegro.",
+        "Ambas actuaciones son plenamente válidas porque los administradores cambian el domicilio en toda España y el desembolso mínimo en SA es del veinticinco por ciento.",
+        "El traslado de domicilio dentro de España es válido por competencia del órgano de administración, pero el aumento dinerario en SA exige previo desembolso total."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 285.2 y 299.1 LSC",
+      "explicacion": "El art. 285.2 LSC atribuye al órgano de administración la competencia para cambiar el domicilio social dentro de todo el territorio nacional, salvo disposición contraria expresa de los estatutos. En cambio, para todo aumento de capital en SA cuyo contravalor consista en nuevas aportaciones dinerarias, el art. 299.1 LSC exige como requisito previo el total desembolso de las acciones anteriormente emitidas (solo se tolera un resto pendiente ≤3 %)."
+    },
+    {
+      "id": "Q154",
+      "tema": "Tema 11 · Reducción obligatoria de capital por pérdidas en SA",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "CONTRATAS TRANSPARENTES SA tiene un capital social de 300.000 euros. Al cierre del ejercicio 2025 su patrimonio neto cae a 180.000 euros por pérdidas (60 % del capital) y transcurre completo el ejercicio 2026 sin haberse recuperado el patrimonio neto. ¿A qué medida legal queda obligada la sociedad?",
+      "opciones": [
+        "Queda obligada a disolverse por pérdidas graves conforme al artículo 363.1.e) LSC, porque su patrimonio neto se sitúa por debajo de los dos tercios del capital.",
+        "No tiene ninguna obligación legal societaria mientras su patrimonio neto no descienda por debajo de la mitad del capital social, es decir, de 150.000 euros.",
+        "Debe acordar obligatoriamente la reducción de capital por pérdidas conforme al artículo 327 LSC, al estar el patrimonio por debajo de dos tercios durante un ejercicio.",
+        "Debe transformarse automáticamente en sociedad de responsabilidad limitada al quedar su patrimonio por debajo del capital escriturado durante dos cierres."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 327 LSC (en contraste con art. 363.1.e LSC)",
+      "explicacion": "En la sociedad anónima, el art. 327 LSC impone la reducción obligatoria del capital cuando las pérdidas hayan disminuido su patrimonio neto por debajo de las dos terceras partes (2/3 = 200.000 €) de la cifra del capital y hubiere transcurrido un ejercicio social sin recuperarse. Con 180.000 € aún no incurre en causa de disolución (<1/2 = 150.000 €, art. 363.1.e), pero SÍ en reducción obligatoria por pérdidas (regla exclusiva de la SA, no existe en SRL).",
+      "curiosidad": "No confundas las dos fracciones mágicas de pérdidas: < 2/3 durante 1 ejercicio = reducción obligatoria (SOLO en SA, art. 327); < 1/2 en cualquier momento = causa legal de disolución (SA y SRL, art. 363.1.e)."
+    },
+    {
+      "id": "Q155",
+      "tema": "Tema 12 · Modificaciones estructurales (RDL 5/2023): procedimiento",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "En el régimen vigente de modificaciones estructurales del Real Decreto-ley 5/2023 (que deroga la Ley 3/2009), señale la afirmación correcta sobre la publicidad previa, las observaciones y la oposición de acreedores:",
+      "opciones": [
+        "La publicidad preparatoria se realiza con un mes de antelación a la Junta, caben observaciones hasta cinco días laborables antes y los acreedores disconformes no paralizan la operación.",
+        "El proyecto debe publicarse con quince días de antelación, los trabajadores pueden formular observaciones en diez días y cualquier acreedor puede paralizar la inscripción.",
+        "La modificación estructural surte plena eficacia jurídica desde la fecha del acuerdo de la Junta General, teniendo la inscripción en el Registro Mercantil mero valor declarativo.",
+        "El nuevo Real Decreto-ley 5/2023 exige siempre la publicidad previa de un mes incluso cuando el acuerdo se adopta por unanimidad en Junta General universal."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 7, 9, 13 y 14 RDL 5/2023, de 28 de junio",
+      "explicacion": "Bajo el RDL 5/2023 (Tema 12 de JLLG), la publicidad preparatoria debe realizarse al menos 1 mes antes de la Junta (art. 7), permitiéndose a socios, acreedores y trabajadores presentar observaciones hasta 5 días laborables antes de la Junta (con exención en junta universal unánime, art. 9). Además, el sistema suprime el antiguo derecho de oposición paralizante: la disconformidad de los acreedores sobre garantías no paraliza la operación (art. 13), cuya eficacia nace con la inscripción registral."
+    },
+    {
+      "id": "Q156",
+      "tema": "Tema 12 · Escisión total, escisión parcial y segregación",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "HOLDING DEL TURIA SA decide traspasar en bloque por sucesión universal su división de consultoría energética —que conforma una unidad económica autónoma— a una sociedad limitada de nueva creación, recibiendo a cambio la propia HOLDING DEL TURIA SA (y no sus accionistas) el 100 % de las participaciones de la nueva sociedad. ¿Qué operación regula el RDL 5/2023?",
+      "opciones": [
+        "Una escisión parcial del artículo 60 RDL 5/2023, puesto que la sociedad transmitente continúa existiendo tras el traspaso de una sola unidad económica.",
+        "Una segregación del artículo 61 RDL 5/2023, porque el traspaso de la unidad económica se hace recibiendo la propia sociedad segregada las participaciones.",
+        "Una cesión global de activo y pasivo del artículo 72 RDL 5/2023, al transmitirse un bloque patrimonial íntegro a cambio de participaciones del cesionario.",
+        "Una escisión total del artículo 59 RDL 5/2023, dado que la beneficiaria recibe el cien por cien de la unidad económica mediante sucesión universal."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 59, 60 y 61 RDL 5/2023",
+      "explicacion": "La diferencia esencial entre escisión parcial (art. 60 RDL 5/2023) y segregación (art. 61 RDL 5/2023) reside en quién recibe las acciones o participaciones de la sociedad beneficiaria: en la escisión parcial las reciben los SOCIOS de la escindida; en la segregación las recibe la PROPIA SOCIEDAD segregada.",
+      "curiosidad": "Regla nemotécnica infalible del RDL 5/2023: Escisión parcial → títulos para los SOCIOS; Segregación → títulos para la SOCIEDAD; Cesión global → NUNCA títulos del cesionario."
+    },
+    {
+      "id": "Q157",
+      "tema": "Tema 12 · Cesión global y modificaciones transfronterizas",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "trampa",
+      "enunciado": "LICITACIONES EXPRÉS SL proyecta transmitir en bloque todo su patrimonio por sucesión universal a un comprador externo mediante cesión global de activo y pasivo, pactando que el precio consistirá exclusivamente en participaciones de nueva emisión de la sociedad cesionaria. ¿Es admisible esa contraprestación en el RDL 5/2023?",
+      "opciones": [
+        "Sí, porque en la cesión global la ley permite libremente cualquier contraprestación patrimonial, incluidas las acciones o participaciones del propio cesionario.",
+        "Sí, siempre que la sociedad cedente acuerde su extinción inmediata y entregue las participaciones del cesionario directamente a sus socios como cuota liquidatoria.",
+        "No, salvo que el componente en dinero de la contraprestación supere el diez por ciento del valor nominal de las participaciones asignadas por el cesionario.",
+        "No, porque en la cesión global de activo y pasivo la contraprestación no puede consistir en acciones, participaciones o cuotas del propio cesionario."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 72.1 RDL 5/2023",
+      "explicacion": "El art. 72.1 RDL 5/2023 exige que en la cesión global de activo y pasivo la contraprestación que reciba la sociedad cedente (o directamente sus socios) NO pueda consistir en acciones, participaciones o cuotas de socio del cesionario (pues en ese caso habría que seguir el régimen de fusión o segregación)."
+    },
+    {
+      "id": "Q158",
+      "tema": "Tema 13 · Derecho de separación y exclusión de socios",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "La Junta General de PALCO VIP MEDITERRÁNEO SL acuerda con mayoría superior a dos tercios excluir a un socio titular del 30 % del capital por incumplir voluntariamente su prestación accesoria. El socio no fue condenado previamente a indemnizar a la sociedad y se opone frontalmente a su expulsión. ¿Basta el acuerdo de la Junta para que la exclusión sea eficaz?",
+      "opciones": [
+        "No, porque al tratarse de un socio con participación igual o superior al veinticinco por ciento que no se conforma, se requiere además resolución judicial firme.",
+        "Sí, porque el incumplimiento voluntario de prestaciones accesorias en SRL despliega eficacia automática en cuanto la Junta lo aprueba por mayoría de dos tercios.",
+        "No, porque en la sociedad de responsabilidad limitada ningún socio puede ser excluido por incumplir prestaciones accesorias sin reforma previa de los estatutos.",
+        "Sí, siempre que la sociedad le notifique por escrito el acuerdo y le conceda un plazo de un mes para impugnar la valoración fijada por experto independiente."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 350 y 352.2 LSC",
+      "explicacion": "Conforme al art. 352.2 LSC, la exclusión de un socio con participación igual o superior al 25 % del capital social que no se conforme con el acuerdo de exclusión requerirá, ADEMÁS del acuerdo de la Junta General, RESOLUCIÓN JUDICIAL FIRME (salvo que la causa sea la condena del socio administrador a indemnizar a la sociedad por sentencia firme previa).",
+      "curiosidad": "El umbral del 25 % vuelve a aparecer aquí: con ≥25 % del capital en SRL, no te pueden denegar información (art. 196.3) y no te pueden excluir solo con acuerdo de Junta si te opones (art. 352.2: exige resolución judicial firme)."
+    },
+    {
+      "id": "Q159",
+      "tema": "Tema 14 · Causas de disolución y responsabilidad art. 367 LSC",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "enunciado": "A 31 de diciembre de 2025, las pérdidas de ASESORÍA SIN HUELLA SL reducen su patrimonio neto a 10.000 euros siendo su capital social de 60.000 euros. Su administrador único deja pasar seis meses sin convocar Junta para disolver o remover la causa ni pedir concurso, y durante mayo de 2026 contrae una deuda de 45.000 euros con un proveedor. ¿Qué responsabilidad asume el administrador?",
+      "opciones": [
+        "Responde únicamente mediante la acción social de responsabilidad si la sociedad prueba que el impago causó un daño patrimonial directo por culpa grave.",
+        "Responde solidariamente con la sociedad de las obligaciones posteriores al acaecimiento de la causa legal, presumiéndose posteriores salvo prueba en contrario.",
+        "No incurre en responsabilidad solidaria porque el artículo 367 LSC concede un plazo de un año desde el cierre para convocar la Junta General de disolución.",
+        "Responde solidariamente de todas las deudas de la sociedad, tanto las anteriores como las posteriores al desbalance, al tratarse de disolución de pleno derecho."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 363.1.e), 365 y 367 LSC",
+      "explicacion": "Cuando las pérdidas reducen el patrimonio neto por debajo de la mitad del capital social (10.000 < 30.000 €), la sociedad incurre en causa legal de disolución (art. 363.1.e LSC). Los administradores tienen el plazo de 2 meses para convocar la Junta General (y otros 2 meses para pedir disolución judicial o concurso si no se celebra o rechaza); si incumplen, el art. 367 LSC impone su responsabilidad SOLIDARIA por las obligaciones sociales posteriores al acaecimiento de la causa legal (que se presumen posteriores salvo que prueben fecha anterior).",
+      "curiosidad": "Doble trampa habitual del art. 367 LSC: el plazo para convocar es de 2 meses (no 6 ni 1 año) y el administrador responde solo de las deudas POSTERIORES, pero con presunción legal en su contra (carga de prueba invertida)."
+    },
+    {
+      "id": "Q160",
+      "tema": "Tema 14 · Reactivación, liquidación y extinción societaria",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "base",
+      "enunciado": "Sobre la reactivación, la fase de liquidación y la extinción definitiva de las sociedades de capital, señale la afirmación que se ajusta a la Ley de Sociedades de Capital:",
+      "opciones": [
+        "La reactivación procede incluso en los supuestos de disolución de pleno derecho, bastando acuerdo por mayoría ordinaria antes de cancelar los asientos registrales.",
+        "La declaración judicial de concurso de acreedores provoca automáticamente la disolución de pleno derecho y la pérdida inmediata de personalidad jurídica.",
+        "Los liquidadores no pueden satisfacer la cuota de liquidación a los socios sin haber pagado o consignado antes a los acreedores, y la extinción opera al cancelar asientos en el RM.",
+        "La cuota de liquidación se entrega siempre en especie según el valor contable y el liquidador solo puede ser separado por acuerdo unánime de todos los socios."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 361, 370, 371, 389, 391.2, 393 y 395 LSC",
+      "explicacion": "Durante la liquidación la sociedad conserva su personalidad jurídica añadiendo 'en liquidación' (art. 371), los liquidadores no pueden abonar la cuota a los socios sin la previa satisfacción o consignación a los acreedores (art. 391.2), y la extinción definitiva se produce con la inscripción de la escritura de extinción y la cancelación de asientos en el Registro Mercantil (art. 395). Además, la reactivación está prohibida en la disolución de pleno derecho (art. 370.2), el mero concurso no disuelve (solo la apertura de liquidación concursal, art. 361.2), la cuota es en dinero salvo unanimidad/estatutos y el liquidador es separable por LAJ/RM tras 3 años sin balance final (art. 389)."
+    }
+  ],
+  "extras": [
+    {
+      "id": "E401",
+      "tipo": "vf",
+      "titulo": "Pactos reservados vs. acuerdos de Junta",
+      "afirmacion": "La mera infracción de un pacto parasocial firmado por la mayoría de los socios basta por sí sola para declarar judicialmente la nulidad del acuerdo adoptado en la Junta General.",
+      "respuesta": false,
+      "explicacion": "Falso. Según el art. 29 LSC y la STS 103/2016, los pactos reservados son inoponibles a la sociedad y su mera infracción no anula el acuerdo social salvo que además infrinja la ley, los estatutos o lesione el interés social.",
+      "baseLegal": "Art. 29 LSC; STS 103/2016, de 25 de febrero"
+    },
+    {
+      "id": "E402",
+      "tipo": "vf",
+      "titulo": "Concurso de acreedores y disolución de pleno derecho",
+      "afirmacion": "La mera declaración judicial de concurso de acreedores no disuelve la sociedad por sí sola: la disolución de pleno derecho solo se produce con la apertura de la fase de liquidación concursal.",
+      "respuesta": true,
+      "explicacion": "Verdadero. Conforme al art. 361 LSC, la declaración de concurso no constituye por sí sola causa de disolución; únicamente la apertura de la fase de liquidación en el concurso de acreedores produce la disolución de pleno derecho.",
+      "baseLegal": "Art. 361.1 y 361.2 LSC"
+    },
+    {
+      "id": "E403",
+      "tipo": "vf",
+      "titulo": "Limitaciones inscritas al administrador",
+      "afirmacion": "Si los estatutos inscritos en el Registro Mercantil limitan el poder del administrador único a operaciones inferiores a 100.000 euros, el contrato de 250.000 euros firmado con un tercero de buena fe es ineficaz frente a la sociedad.",
+      "respuesta": false,
+      "explicacion": "Falso. El art. 234.1 LSC dispone que cualquier limitación de las facultades representativas de los administradores, aunque se halle inscrita en el Registro Mercantil, será ineficaz frente a terceros.",
+      "baseLegal": "Art. 234.1 LSC"
+    },
+    {
+      "id": "E404",
+      "tipo": "vf",
+      "titulo": "Límite estatutario al cese de administradores en SRL",
+      "afirmacion": "En una sociedad de responsabilidad limitada los estatutos pueden reforzar la mayoría exigida para cesar a los administradores, pero nunca por encima de los dos tercios de los votos del capital social.",
+      "respuesta": true,
+      "explicacion": "Verdadero. En la SRL nunca cabe exigir unanimidad (art. 200 LSC) y, para el acuerdo de separación de administradores, el art. 223.2 LSC prohíbe exigir una mayoría superior a los dos tercios de los votos correspondientes a las participaciones en que se divida el capital social.",
+      "baseLegal": "Arts. 200 y 223.2 LSC"
+    },
+    {
+      "id": "E405",
+      "tipo": "plazo",
+      "titulo": "Radar SA vs. SRL: Modificación de estatutos",
+      "pregunta": "¿Qué quórum y mayoría se exigen para modificar estatutos en una SA (en 2ª convocatoria con un 35 % de asistencia) frente a una SRL?",
+      "opciones": [
+        "SA: quórum ≥25 % y mayoría de 2/3 del capital presente; SRL: sin quórum mínimo y mayoría absoluta (>1/2) del capital total.",
+        "SA: quórum ≥50 % y mayoría absoluta del capital presente; SRL: quórum ≥25 % y mayoría reforzada de 2/3 del capital presente.",
+        "SA: cualquier quórum y mayoría simple del capital presente; SRL: sin quórum mínimo y mayoría ordinaria de 1/3 del capital total.",
+        "SA: quórum ≥25 % y mayoría absoluta del capital presente; SRL: sin quórum mínimo y mayoría reforzada de 2/3 del capital total."
+      ],
+      "correcta": 0,
+      "explicacion": "En SA (arts. 194 y 201.2 LSC), la 2ª convocatoria exige quórum ≥25 % y, si asiste menos del 50 % (como ese 35 %), mayoría reforzada de 2/3 de los presentes. En SRL (arts. 179.1 y 199.1 LSC), no hay quórum mínimo y la modificación estatutaria requiere >1/2 (mayoría absoluta) de los votos correspondientes al capital social total.",
+      "baseLegal": "Arts. 179.1, 194, 199.1 y 201.2 LSC"
+    },
+    {
+      "id": "E406",
+      "tipo": "plazo",
+      "titulo": "Radar de minorías: la escalera 1 % · 5 % · 25 %",
+      "pregunta": "¿Qué emparejamiento de porcentajes de capital social y derechos de la minoría es completamente exacto conforme a la LSC?",
+      "opciones": [
+        "1 %: convocar junta y acta notarial SRL; 5 %: impugnar acuerdos y orden público; 25 %: complemento de convocatoria en SA y auditoría.",
+        "1 %: impugnar acuerdos y acta notarial SA; 5 %: convocar junta, complemento SA, cuentas SRL y auditoría; 25 %: información y exclusión judicial.",
+        "1 %: auditoría de minoría y examen cuentas SRL; 5 %: impugnar acuerdos de junta y consejo; 25 %: solicitar acta notarial en SA y en SRL.",
+        "1 %: impugnar acuerdos y examen cuentas SRL; 5 %: bloquear denegación de información y convocar junta; 25 %: ejercer separación de socio."
+      ],
+      "correcta": 1,
+      "explicacion": "La escalera exacta de porcentajes de minoría en la LSC es: 1 % (impugnación de acuerdos de JG y Consejo + acta notarial en SA), 5 % (convocatoria de JG, complemento de convocatoria en SA, examen soporte cuentas en SRL, acta notarial en SRL, auditoría por minoría y oposición a transacción en acción social) y 25 % (impide denegar información por interés social y exige resolución judicial firme para excluir al socio disconforme).",
+      "baseLegal": "Arts. 168, 172, 196.3, 203, 206, 238, 251, 265.2, 272.3 y 352.2 LSC"
+    },
+    {
+      "id": "E407",
+      "tipo": "caso_expres",
+      "titulo": "Desmontando la sociedad pantalla ('de las cenizas')",
+      "caso": "CONTRATAS TRANSPARENTES SL acumula sentencias impagadas por 320.000 €. Sin liquidarla formalmente, su socio mayoritario crea NUEVAS CONTRATAS DEL TURIA SL a nombre de un testaferro, trasladando sede, plantilla, marca comercial y clientes para dejar vacía a la primera.",
+      "pregunta": "¿Qué doctrina invocará el acreedor para cobrar de la nueva sociedad y qué dos reglas clave deberá acreditar ante el juez?",
+      "solucion": "Deberá ejercitar la acción invocando la doctrina jurisprudencial del levantamiento del velo (STS 28/05/1984; sucesión abusiva o 'sociedad de las cenizas', STS 20/12/2017), basada en el fraude de ley y abuso de derecho (arts. 6 y 7 CC). Las dos reglas maestras son: (1) carácter excepcional y restrictivo, y (2) objetivación de la prueba del fraude desde la perspectiva de los resultados (confusión patrimonial/identidad de negocio y vaciamiento), sin necesidad de probar dolo subjetivo.",
+      "claveExamen": "Recuerda las dos palabras de oro del Tema 05: aplicación EXCEPCIONAL + OBJETIVACIÓN de la prueba del fraude (no hace falta probar intención dolosa interna).",
+      "baseLegal": "Arts. 6.4 y 7.2 CC; STS 28/05/1984; STS 20/12/2017"
+    },
+    {
+      "id": "E408",
+      "tipo": "caso_expres",
+      "titulo": "Responsabilidad exprés de administradores: triple trampa",
+      "caso": "El administrador único de CHIRINGUITO MEDITERRÁNEO SL sabe desde febrero que las pérdidas han dejado el patrimonio neto por debajo de la mitad del capital social, pero no convoca Junta hasta noviembre y sigue firmando contratos con proveedores en verano. En la Junta de noviembre, sin estar en el orden del día, los socios deciden además promover acción social contra él.",
+      "pregunta": "¿Qué dos responsabilidades distintas confluyen, qué efecto inmediato tiene el acuerdo fuera del orden del día y cuál es el plazo de prescripción?",
+      "solucion": "Confluyen: (1) la responsabilidad solidaria por deudas sociales del art. 367 LSC por no convocar Junta de disolución en el plazo de 2 meses, respondiendo de las obligaciones posteriores al desbalance (que se presumen posteriores salvo prueba en contrario); y (2) la acción social de responsabilidad por daño al patrimonio social (art. 238 LSC), que es plenamente válida aunque no figure en el orden del día por mayoría ordinaria y provoca la destitución automática del administrador. La prescripción de las acciones de responsabilidad es de 4 años (art. 241 bis LSC).",
+      "claveExamen": "Memoriza la tríada de oro del administrador: 2 meses para convocar disolución (art. 367), acción social fuera del orden del día = cese automático (art. 238), y 4 años de prescripción (art. 241 bis).",
+      "baseLegal": "Arts. 238, 241 bis, 363.1.e) y 367 LSC"
+    }
+  ]
+}

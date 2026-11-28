@@ -1,0 +1,793 @@
+{
+  "vagon": 3,
+  "titulo": "Vagón 3 · Primera Clase",
+  "subtitulo": "Derecho de Familia, Gananciales y Partición de la Herencia",
+  "profesorPrincipal": "M.ª Jesús Romero Bella, Palmira Trelis y Guillermo Duyos",
+  "preguntas": [
+    {
+      "id": "Q081",
+      "tema": "Derecho de Familia · Custodia compartida y alimentos",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Nuria y Sergi, residentes en Patraix (València), se divorcian con dos hijos de 7 y 10 años y pactan una custodia compartida por semanas alternas. Sergi ingresa 4.200 € netos mensuales como ingeniero, mientras que Nuria percibe 1.150 € netos a media jornada tras haber reducido su horario durante el matrimonio. Sergi sostiene que, al existir custodia compartida, queda totalmente excluida cualquier pensión de alimentos a favor de Nuria. ¿Qué procede jurídicamente?",
+      "opciones": [
+        "No cabe fijar pensión de alimentos en custodia compartida, debiendo cada progenitor asumir los gastos en su semana y los comunes al 50%.",
+        "Solo cabe fijar pensión de alimentos en custodia compartida si uno de los progenitores carece por completo de ingresos laborales o rentas.",
+        "Sí puede fijarse una pensión de alimentos en custodia compartida cuando existe una notable desigualdad económica entre los ingresos de ambos.",
+        "Únicamente procede compensar la diferencia de ingresos mediante una pensión compensatoria temporal, pero nunca por vía de alimentos a los hijos."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 146 CC; art. 92 y art. 93 CC; doctrina reiterada del Tribunal Supremo",
+      "explicacion": "La custodia compartida NO excluye el establecimiento de una pensión de alimentos cuando existe una desproporción relevante entre los ingresos de ambos progenitores, en aplicación del principio de proporcionalidad del art. 146 CC. Incluso cuando un progenitor carece de ingresos, se fija habitualmente el mínimo vital (en torno a 150–180 € por hijo) salvo pobreza absoluta acreditada.",
+      "curiosidad": "¡AVISO 'EXAMEN SEGURO' en los apuntes de Romero Bella! Es uno de los mitos más frecuentes de clientes en despacho creer que la custodia compartida elimina siempre la pensión de alimentos."
+    },
+    {
+      "id": "Q082",
+      "tema": "Derecho de Familia · Hipoteca y cargas del matrimonio",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Elena y Marcos adquirieron al 50% una vivienda familiar en Alzira gravada con un préstamo hipotecario de 900 € mensuales. En el procedimiento contencioso de divorcio, Elena solicita que el juez fije la cuota hipotecaria como carga del matrimonio y condene a Marcos a pagar el 80% de la misma porque percibe un salario muy superior al suyo. ¿Cómo califica el Tribunal Supremo el pago de la hipoteca familiar?",
+      "opciones": [
+        "La hipoteca no es una carga del matrimonio sino una deuda del pasivo, que debe abonarse al 50% o conforme a la cuota de propiedad de cada titular.",
+        "La hipoteca es una carga del matrimonio ex art. 90 CC y el juez de familia debe repartir su cuota en proporción directa a los ingresos de cada cónyuge.",
+        "La hipoteca se califica como gasto ordinario de uso de la vivienda y corresponde pagarla íntegramente al progenitor al que se atribuya el domicilio.",
+        "La hipoteca constituye un gasto extraordinario de los hijos menores y debe prorratearse judicialmente según la capacidad económica de cada progenitor."
+      ],
+      "correcta": 0,
+      "baseLegal": "STS 28/03/2011; arts. 90 y 1362 CC",
+      "explicacion": "Según doctrina consolidada del Tribunal Supremo (STS 28/03/2011), las cuotas del préstamo hipotecario contratado para adquirir la vivienda familiar NO son una carga del matrimonio, sino una deuda o pasivo de la sociedad de gananciales o del condominio. En consecuencia, su pago corresponde al 50% (en gananciales) o conforme al porcentaje de propiedad de cada prestatario, sin que el juez de familia pueda alterarlo según los ingresos.",
+      "curiosidad": "Marcado como 'PREGUNTA EXAMEN' literal en clase: recuerda siempre la fórmula breve 'hipoteca = pasivo, nunca carga del matrimonio'."
+    },
+    {
+      "id": "Q083",
+      "tema": "Derecho de Familia · Pensión compensatoria y parejas de hecho",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Beatriz y Joaquín llevan 14 años casados en Valencia bajo el régimen de absoluta separación de bienes pactado en capitulaciones matrimoniales. Durante el matrimonio, Beatriz abandonó su carrera en banca para ocuparse del hogar y los dos hijos comunes, generando la ruptura un acusado desequilibrio económico respecto a su situación constante el matrimonio. Al divorciarse, Joaquín alega que la separación de bienes impide reclamar pensión compensatoria. ¿Tiene razón?",
+      "opciones": [
+        "Sí, porque la pensión compensatoria del art. 97 CC está reservada a matrimonios en gananciales y en separación de bienes solo cabe el art. 1438 CC.",
+        "Sí, salvo que Beatriz acredite además una situación de necesidad económica absoluta y que el juez la acuerde de oficio en interés de la familia.",
+        "No, pero el juez solo podrá concederla si no existen hijos menores comunes y siempre que se tramite por el procedimiento de mutuo acuerdo del art. 777.",
+        "No, porque la pensión compensatoria del art. 97 CC es independiente del régimen económico matrimonial y procede en separación de bienes a instancia de parte."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 97 CC; principio de justicia rogada",
+      "explicacion": "La pensión compensatoria (art. 97 CC) es independiente del régimen económico matrimonial: procede tanto en gananciales como en la más estricta separación de bienes, siempre que exista desequilibrio económico respecto a la situación constante el matrimonio y se pida expresamente (justicia rogada, nunca de oficio). En cambio, las parejas de hecho no casadas carecen de derecho a pensión compensatoria del art. 97 CC.",
+      "curiosidad": "Aviso literal de 'PREGUNTA EXAMEN' en los apuntes: la compensatoria NO depende del régimen económico; la que SÍ depende del régimen económico es la indemnización del art. 1438 CC."
+    },
+    {
+      "id": "Q084",
+      "tema": "Derecho de Familia · Indemnización del art. 1438 CC",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Lucía y Vicente estuvieron casados 11 años en Ontinyent bajo régimen de separación de bienes, sin hijos. Lucía se dedicó en exclusiva a las tareas domésticas, salvo unas horas semanales en que ayudaba sin salario ni alta en la Seguridad Social en la gestoría de Vicente. Al divorciarse, Lucía reclama tanto la indemnización por trabajo para la casa del art. 1438 CC como una pensión compensatoria del art. 97 CC. ¿Qué debe resolverse?",
+      "opciones": [
+        "No procede el art. 1438 CC porque exige obligatoriamente la existencia de hijos comunes y haber acreditado un enriquecimiento patrimonial neto del cónyuge.",
+        "Sí procede el art. 1438 CC —compatible con el art. 97 CC—, pues rige separación de bienes y ayudar sin salario en el negocio conyugal no excluye la dedicación.",
+        "No procede acumular ambas pretensiones porque la indemnización del art. 1438 CC y la pensión compensatoria del art. 97 CC resultan legalmente incompatibles.",
+        "No procede el art. 1438 CC porque cualquier colaboración en el negocio del otro cónyuge, aunque sea gratuita y precaria, rompe el requisito de dedicación exclusiva."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 1438 CC; art. 97 CC; STS 252/2017; SAP León 385/2020",
+      "explicacion": "La indemnización del art. 1438 CC solo cabe en régimen de separación de bienes (nunca en gananciales), no exige hijos ni probar enriquecimiento del otro cónyuge, y es plenamente compatible con la pensión compensatoria del art. 97 CC. Además, aunque exige dedicación exclusiva al hogar, la jurisprudencia (STS 252/2017) admite como excepción la colaboración no retribuida o precaria en el negocio familiar del cónyuge.",
+      "curiosidad": "Para cuantificar el art. 1438 CC en la práctica de juzgado se utiliza frecuentemente el módulo del Salario Mínimo Interprofesional (SMI) multiplicado por los años de dedicación."
+    },
+    {
+      "id": "Q085",
+      "tema": "Derecho de Familia · Medidas provisionales previas (art. 771 LEC)",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "base",
+      "tipo": "caso",
+      "enunciado": "Carla obtiene un auto de medidas provisionales previas a la demanda de divorcio (art. 771 LEC) dictado por el Juzgado de Primera Instancia de Denia, en el que se le atribuye provisionalmente la custodia de su hija y una pensión de alimentos. Su letrado duda sobre cuánto tiempo mantienen vigencia dichas medidas antes de presentar la demanda principal de divorcio. ¿Cuál es el plazo legal exacto?",
+      "opciones": [
+        "Subsisten durante 30 días hábiles desde que se adoptaron y caducan automáticamente si dentro de ese plazo no se presenta la demanda principal.",
+        "Subsisten durante 20 días hábiles desde su notificación y solo caducan si el otro cónyuge solicita expresamente su alzamiento mediante escrito.",
+        "Subsisten durante 30 días naturales desde la celebración de la comparecencia y se prorrogan automáticamente si las partes inician un MASC.",
+        "Subsisten durante 3 meses desde la fecha del auto, coincidiendo con el plazo máximo legal de tramitación de una negociación previa al divorcio."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 771.5 LEC",
+      "explicacion": "Conforme al art. 771.5 LEC, los efectos y medidas acordados en las medidas provisionales previas solo subsisten si, dentro de los 30 días hábiles siguientes a su adopción, se presenta la demanda de nulidad, separación o divorcio ante el tribunal competente; en caso contrario, quedan sin efecto."
+    },
+    {
+      "id": "Q086",
+      "tema": "Derecho de Familia · Tramitación de medidas provisionales (arts. 771 y 773)",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "David recibe la notificación de una demanda contenciosa de divorcio en Castellón junto con un otrosí solicitando medidas provisionales coetáneas (art. 773 LEC). Su abogado recién colegiado prepara un escrito formal de contestación y oposición a la pieza separada de medidas provisionales para presentarlo antes de la comparecencia. ¿Es procesalmente correcto presentar contestación escrita a unas medidas provisionales?",
+      "opciones": [
+        "No, porque ninguna solicitud de medidas provisionales (ni previas del 771 ni coetáneas del 773) se contesta por escrito: todo se sustancia verbalmente en la vista.",
+        "Sí, porque las medidas provisionales coetáneas del art. 773 LEC deben contestarse siempre por escrito en el plazo de 10 días hábiles previos a la comparecencia.",
+        "Sí, porque aunque las medidas previas del art. 771 se contestan oralmente en la vista, las coetáneas del art. 773 exigen oposición escrita junto con la demanda.",
+        "No, salvo que en las medidas provisionales se solicite además una pensión compensatoria, supuesto en el cual la LEC impone obligatoriamente traslado escrito."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 771 y 773 LEC",
+      "explicacion": "Regla de oro repetida dos veces como 'EXAMEN' en los apuntes: NINGUNA solicitud de medidas provisionales (ni previas del art. 771 ni coetáneas del art. 773) se contesta por escrito; la oposición, alegaciones y proposición de prueba se realizan íntegramente de forma verbal en la comparecencia (vista). Además, en provisionales no se pide pensión compensatoria y el auto que las resuelve es irrecurrible.",
+      "curiosidad": "En los apuntes de Romero Bella aparece subrayado DOS veces con 'EXAMEN': ¡jamás presentes escrito de contestación a unas medidas provisionales, todo es verbal en sala!"
+    },
+    {
+      "id": "Q087",
+      "tema": "Derecho de Familia · Carácter dispositivo de los alimentos",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "tecnica",
+      "enunciado": "¿Tienen carácter dispositivo las medidas relativas a los alimentos de hijos menores de edad en los procedimientos matrimoniales y paternofiliales regulados en la Ley de Enjuiciamiento Civil?",
+      "opciones": [
+        "No en ningún procedimiento, pues el carácter de orden público impide a los progenitores pactar la cuantía de alimentos incluso en un convenio regulador de mutuo acuerdo.",
+        "Sí en el procedimiento de mutuo acuerdo —sujetos al informe del Ministerio Fiscal y homologación judicial—, pero no en el contencioso por afectar al orden público.",
+        "Sí en ambos procedimientos, pudiendo los progenitores renunciar válidamente a los alimentos de los menores mediante pacto privado o allanamiento en la contestación.",
+        "Solo en el procedimiento contencioso cuando ambos progenitores acuerdan una custodia compartida, pero nunca en el procedimiento de mutuo acuerdo del art. 777 LEC."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 751, 752 y 777 LEC; art. 90 CC",
+      "explicacion": "En el proceso de mutuo acuerdo (art. 777 LEC), los progenitores sí pueden disponer y pactar la contribución a alimentos en el convenio regulador, aunque siempre bajo el filtro del Ministerio Fiscal y la aprobación judicial en interés del menor. En el proceso contencioso (art. 770 LEC), en cambio, la materia relativa a menores es de orden público e indisponible (art. 751 LEC), por lo que el juez no queda vinculado por la renuncia o el allanamiento."
+    },
+    {
+      "id": "Q088",
+      "tema": "Derecho de Familia · Legitimación y exclusividad en provisionales",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Sonia presenta demanda contenciosa de divorcio en Elche pidiendo por otrosí medidas provisionales coetáneas (art. 773 LEC). Al contestar la demanda dentro del plazo de 20 días, su marido Tomás solicita a su vez, mediante otro otrosí de su contestación, la apertura de unas nuevas medidas provisionales coetáneas con medidas opuestas a las de Sonia. ¿Es admisible la solicitud de Tomás?",
+      "opciones": [
+        "Sí, porque ambos cónyuges tienen igual legitimación procesal y el Juzgado debe abrir dos piezas separadas acumulables para tramitar ambas peticiones a la vez.",
+        "Sí, siempre que Tomás formule reconvención en el mismo escrito de contestación e incluya pretensiones distintas de las solicitadas por la parte actora.",
+        "No, porque la parte demandada carece en todo caso de legitimación para pedir medidas provisionales coetáneas, reservadas exclusivamente a quien interpone la demanda.",
+        "No, porque solo una de las dos partes puede solicitar medidas provisionales y el demandado únicamente está legitimado si la parte actora no las pidió previamente."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 773.4 LEC",
+      "explicacion": "Conforme al art. 773.4 LEC, el cónyuge demandado solo puede solicitar medidas provisionales coetáneas en su contestación si el actor NO las hubiera pedido ya (ni se hubieran adoptado con anterioridad). Existe exclusividad: solo una de las dos partes puede instar la pieza separada de medidas provisionales; la contraparte formulará sus peticiones oralmente en la vista."
+    },
+    {
+      "id": "Q089",
+      "tema": "Derecho de Familia · Revisión de previas tras demanda (art. 772 LEC)",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Antes de interponer el divorcio en Gandia, Laura obtuvo un auto firme de medidas provisionales previas (art. 771 LEC). Veinte días después presenta su demanda contenciosa de divorcio y, descontenta con el régimen de visitas fijado en el auto previo, vuelve a pedir mediante otrosí unas nuevas medidas provisionales coetáneas del art. 773 LEC para modificarlas. ¿Qué establece el art. 772 LEC en esta situación?",
+      "opciones": [
+        "El Juzgado debe admitir las nuevas medidas coetáneas del art. 773 LEC y celebrar una segunda comparecencia porque las previas del art. 771 caducan al presentarse la demanda.",
+        "La parte actora puede sustituir libremente las medidas previas por unas coetáneas siempre que acredite que han transcurrido más de 15 días desde el primer auto.",
+        "No procede conceder nuevas medidas provisionales a instancia de parte, ya que el art. 772 LEC solo permite que el tribunal complete o modifique de oficio las previas si procede.",
+        "El Juzgado solo puede abrir una nueva pieza de medidas provisionales si quien las solicita ahora es la parte demandada en su escrito de contestación a la demanda."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 772 LEC",
+      "explicacion": "Una vez dictadas medidas provisionales previas del art. 771 LEC, NO cabe solicitar ni conceder unas segundas medidas provisionales coetáneas al interponer la demanda principal. Conforme al art. 772 LEC (subrayado como 'OTRA PREGUNTA' en clase), lo acordado se une a los autos del proceso principal y únicamente el tribunal, si lo considera procedente, puede decidir de oficio completar o modificar dichas medidas."
+    },
+    {
+      "id": "Q090",
+      "tema": "Derecho de Familia · Declinatoria de competencia territorial",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Alejandro recibe en Sagunt el emplazamiento de una demanda contenciosa de divorcio interpuesta por su esposa en Madrid, pese a que el último domicilio conyugal común y el domicilio de Alejandro radican en Sagunt. Al sexto día hábil del plazo de 20 días para contestar, su abogada presenta declinatoria por falta de competencia territorial. ¿Qué efecto inmediato produce su presentación sobre el plazo para contestar?",
+      "opciones": [
+        "No suspende el plazo para contestar a la demanda, por lo que Alejandro debe presentar simultáneamente contestación cautelar 'ad cautelam' antes del día 20.",
+        "Solo suspende el plazo para contestar si el Juzgado de Madrid aprecia de oficio indicios manifiestos de incompetencia y dicta auto expreso acordando la suspensión.",
+        "Suspende siempre el plazo para contestar a la demanda hasta que se resuelva la declinatoria, debiendo presentarse dentro de los 10 primeros días de dicho plazo.",
+        "Interrumpe por completo el plazo de contestación, reiniciándose un nuevo cómputo íntegro de 20 días hábiles con independencia de si la declinatoria se estima o no."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 64.1 y 769 LEC",
+      "explicacion": "En los procesos de familia rige competencia territorial imperativa (art. 769 LEC). La declinatoria debe proponerse dentro de los 10 primeros días del plazo de 20 para contestar a la demanda y su sola presentación SUSPENDE SIEMPRE el plazo de contestación (art. 64.1 LEC), reanudándose el tiempo restante si se desestima (no se reinicia desde cero)."
+    },
+    {
+      "id": "Q091",
+      "tema": "Derecho de Familia · Irrecurribilidad de la declinatoria territorial",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "trampa",
+      "tipo": "tecnica",
+      "enunciado": "Conforme al art. 67.1 LEC y al criterio expresamente destacado en las clases de Derecho de Familia del Máster, ¿qué recurso ordinario cabe interponer contra el auto que resuelve una declinatoria de competencia territorial en un proceso de divorcio?",
+      "opciones": [
+        "Recurso de reposición ante el mismo Juzgado en el plazo de 5 días hábiles y, en caso de desestimación, recurso de queja ante la Audiencia Provincial.",
+        "Recurso de apelación directo ante la Audiencia Provincial en el plazo de 20 días, pero únicamente cuando el auto estima la declinatoria e inhibe el conocimiento.",
+        "Recurso de apelación en un solo efecto sin suspensión del procedimiento, siempre que existan hijos menores afectados por el cambio de partido judicial.",
+        "Ningún recurso por ninguna de las partes, sin perjuicio de poder alegar la falta de competencia territorial imperativa en la apelación contra la sentencia definitiva."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 67.1 y art. 67.2 LEC",
+      "explicacion": "El art. 67.1 LEC dispone tajantemente que contra los autos que resuelvan sobre la competencia territorial NO se dará recurso alguno (ni reposición ni apelación), regla que la profesora Romero Bella remarca expresamente como 'PREGUNTA EXAMEN'. Solo en la apelación contra la sentencia definitiva podrá reproducirse la infracción de normas imperativas de competencia territorial (art. 67.2 LEC)."
+    },
+    {
+      "id": "Q092",
+      "tema": "Derecho de Familia · Reconvención en divorcio contencioso",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "En una demanda contenciosa de divorcio en Torrent, el esposo únicamente solicita el divorcio y la custodia compartida de la hija común, omitiendo cualquier mención a pensión compensatoria. La esposa contesta a la demanda y desea reclamar una pensión compensatoria del art. 97 CC; por su parte, el esposo pretende luego formular una nueva pretensión reconvencional frente a ella. ¿Cómo regula la reconvención el art. 770.2ª LEC?",
+      "opciones": [
+        "Ambas partes pueden formular reconvención recíproca durante el trámite escrito antes de la vista siempre que se refiera a medidas económicas derivadas de la crisis.",
+        "Solo reconviene el demandado en la propia contestación —en otrosí— sobre medidas no introducidas por el actor, pero nunca puede reconvenir la parte actora.",
+        "No es necesaria la reconvención para reclamar la pensión compensatoria porque el juez de familia puede concederla de oficio o tras simple petición oral en el acto de la vista.",
+        "La esposa debe interponer una demanda independiente tras intentar un segundo MASC, pues el art. 770.2ª LEC prohíbe la reconvención por cuestiones puramente patrimoniales."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 770.2ª LEC",
+      "explicacion": "Según el art. 770.2ª LEC, la reconvención SOLO puede formularla la parte demandada junto con el escrito de contestación (nunca la parte actora), y únicamente cuando pretenda la nulidad, separación o divorcio —si el actor pidió otra— o la adopción de medidas definitivas sobre las que el actor no se haya pronunciado y el tribunal no pueda apreciar de oficio (caso típico: la pensión compensatoria).",
+      "curiosidad": "Aviso 'EXAMEN' en clase: la parte actora NUNCA puede reconvenir; el demandado SÍ, en el mismo escrito de contestación (en otrosí) para meter, por ejemplo, la compensatoria."
+    },
+    {
+      "id": "Q093",
+      "tema": "Derecho de Familia · Caducidad de la instancia",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "base",
+      "tipo": "caso",
+      "enunciado": "Un procedimiento contencioso de medidas paternofiliales tramitado ante el Juzgado de Primera Instancia n.º 3 de Carlet queda completamente paralizado sin impulso procesal alguno por inactividad de las partes tras suspenderse a petición conjunta. ¿Cuál es el plazo de caducidad de la instancia en primera instancia y cuál sería si el pleito se hallara pendiente en apelación ante la Audiencia Provincial?",
+      "opciones": [
+        "1 año en primera instancia y 6 meses en segunda instancia o recursos extraordinarios, contados desde la última notificación a las partes.",
+        "3 años en primera instancia y 2 años en segunda instancia, interrumpiéndose automáticamente si existen hijos menores de edad en el litigio.",
+        "2 años en primera instancia y 1 año en segunda instancia, computados desde la última notificación practicada a los litigantes.",
+        "4 años en primera instancia y 2 años en segunda instancia, salvo que alguna de las partes solicite medidas provisionales coetáneas."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 237.1 LEC",
+      "explicacion": "Conforme al art. 237.1 LEC, se tendrán por abandonadas las instancias y recursos en toda clase de pleitos si, pese al impulso de oficio, no se produce actividad procesal alguna en el plazo de 2 años en primera instancia y 1 año en segunda instancia (o recurso extraordinario/casación), contados desde la última notificación a las partes.",
+      "curiosidad": "¡Guiño directo a los apuntes de Romero Bella! En clase puso precisamente el ejemplo del Juzgado n.º 3 de Carlet para memorizar los 2 años en 1ª instancia y 1 año en 2ª instancia."
+    },
+    {
+      "id": "Q094",
+      "tema": "Derecho de Familia · Medidas provisionales en modificación de medidas",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Raúl, divorciado hace tres años en Paterna por sentencia firme que fijó 650 € mensuales de alimentos, sufre un despido objetivo imprevisto y pasa a cobrar el subsidio por desempleo. Ante la urgencia económica, consulta a su abogada si puede solicitar primero unas medidas provisionales previas del art. 771 LEC antes de interponer la demanda de modificación de medidas definitivas. ¿Qué respuesta es correcta?",
+      "opciones": [
+        "Nunca caben medidas provisionales previas del art. 771 LEC existiendo medidas definitivas; solo cabe pedir provisionales coetáneas con la demanda de modificación ex arts. 775.3 y 773 LEC.",
+        "Sí caben medidas provisionales previas del art. 771 LEC siempre que Raúl acredite la urgencia económica y presente la demanda de modificación en los 30 días hábiles siguientes.",
+        "En un procedimiento de modificación de medidas definitivas no cabe ningún tipo de medida provisional, ni previa del art. 771 ni coetánea del art. 773 LEC, hasta la sentencia.",
+        "Cabe indistintamente solicitar previas del art. 771 o coetáneas del art. 773 LEC, pero únicamente cuando la modificación afecte al régimen de custodia y nunca a pensiones dinerarias."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 775.3 y art. 773 LEC",
+      "explicacion": "Cuando ya existen medidas definitivas dictadas en sentencia anterior, NUNCA caben medidas provisionales previas del art. 771 LEC (pensadas solo para quien aún no tiene medidas). El art. 775.3 LEC permite exclusivamente solicitar la modificación provisional de las medidas definitivas de forma coetánea con la demanda de modificación, con arreglo al art. 773 LEC.",
+      "curiosidad": "Marcado en los apuntes como 'PREGUNTA EXAMEN': una vez dictadas medidas definitivas, el art. 771 muere para siempre; en modificación solo existe el art. 773 (vía 775.3)."
+    },
+    {
+      "id": "Q095",
+      "tema": "Derecho de Familia · Ejecución de atrasos IPC y competencia",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "En 2019 el Juzgado de Primera Instancia n.º 8 de València dictó sentencia de divorcio condenando a Javier a pagar 400 € mensuales de alimentos actualizables anualmente conforme al IPC. Desde entonces, Javier ha pagado puntualmente los 400 € cada mes, pero jamás ha aplicado las subidas del IPC. Actualmente la madre y el hijo residen en Alicante y desean reclamar únicamente esas diferencias de IPC. ¿Es posible y ante qué juzgado?",
+      "opciones": [
+        "No cabe ejecución solo por atrasos de IPC si la cuota base se abonó puntualmente, debiendo acudirse a un juicio verbal ordinario en Alicante con plazo de prescripción de 3 años.",
+        "Sí cabe ejecución ex art. 776 LEC solo por atrasos de IPC, con prescripción de 5 años (art. 1966 CC), ante el mismo Juzgado n.º 8 de València que dictó las medidas.",
+        "Sí cabe ejecución vía art. 776 LEC por atrasos de IPC, pero la acción prescribe a los 15 años y resulta competente el Juzgado del actual domicilio del menor en Alicante.",
+        "Sí cabe reclamar los atrasos de IPC ante el Juzgado n.º 8 de València, pero previamente debe tramitarse un incidente declarativo del art. 776.4ª LEC porque las subidas no son líquidas."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 776 y art. 545.1 LEC; art. 1966.1ª CC",
+      "explicacion": "Reúne dos avisos literales de 'PREGUNTA EXAMEN': (1) SÍ es plenamente admisible despachar ejecución del art. 776 LEC únicamente por los atrasos derivados de la falta de actualización del IPC, con límite de prescripción de 5 años (art. 1966 CC); y (2) la competencia funcional en ejecución corresponde SIEMPRE al mismo juzgado que dictó las medidas, aunque las partes cambien de domicilio."
+    },
+    {
+      "id": "Q096",
+      "tema": "Derecho de Familia · Art. 156 CC frente a art. 158 CC",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Marta y Sergio, divorciados en Burjassot y con patria potestad compartida sobre su hija de 8 años, mantienen un desacuerdo irreconciliable: Marta quiere apuntar a la niña a catequesis para hacer la Primera Comunión y cambiarla a un colegio concertado del barrio, mientras que Sergio se opone rotundamente. No existe ningún riesgo para la integridad ni seguridad de la menor. ¿Cuál es el precepto sustantivo adecuado para resolver esta discrepancia?",
+      "opciones": [
+        "El art. 158 CC mediante solicitud urgente de medidas cautelares de protección de menores, exenta además de intentar previamente un MASC.",
+        "El art. 775 LEC interponiendo demanda contenciosa de modificación de medidas definitivas, al alterarse las circunstancias educativas pactadas.",
+        "El art. 776.4ª LEC promoviendo un incidente declarativo de ejecución de gastos extraordinarios para que el juez apruebe el coste del colegio.",
+        "El art. 156 CC mediante expediente de jurisdicción voluntaria por desacuerdo en patria potestad, para atribuir la decisión a un progenitor."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 156 CC; art. 86 LJV; frente a art. 158 CC",
+      "explicacion": "Es la distinción estrella marcada como 'PREGUNTA DE EXAMEN': el art. 156 CC canaliza los desacuerdos ordinarios en el ejercicio de la patria potestad (educación, cambio de colegio, catequesis/Primera Comunión, viajes al extranjero, tratamientos no urgentes), mientras que el art. 158 CC se reserva exclusivamente a situaciones de riesgo o peligro urgente para el menor (por ejemplo, riesgo real de sustracción o perjuicio grave e inminente).",
+      "curiosidad": "Regla mnemotécnica infalible de clase: 156 = 'colegio, comunión y avión' (desacuerdo de patria potestad); 158 = 'sirena de emergencia' (peligro o riesgo urgente para el menor)."
+    },
+    {
+      "id": "Q097",
+      "tema": "Derecho de Familia · Recursos en mutuo acuerdo con hijos",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Óscar y Patricia tramitaron un divorcio de mutuo acuerdo (art. 777 LEC) en Benidorm con dos hijos menores. Tras la ratificación y el informe favorable del Ministerio Fiscal, el Juzgado dicta sentencia aprobando íntegramente el convenio regulador. Al mes siguiente, Óscar se arrepiente de la pensión pactada y encarga a un nuevo abogado recurrir la sentencia en apelación. ¿Cabe recurso de apelación por parte de Óscar?",
+      "opciones": [
+        "No cabe apelación por las partes contra la sentencia que aprueba el convenio; solo apela el Ministerio Fiscal en interés de menores, quedando a Óscar la modificación.",
+        "Sí cabe recurso de apelación por cualquiera de los cónyuges en el plazo de 20 días hábiles, aunque únicamente si alega vicio del consentimiento o error de cálculo aritmético.",
+        "No cabe recurso de apelación contra ninguna sentencia de divorcio de mutuo acuerdo, ni siquiera por el Ministerio Fiscal, al quedar convalidada por la ratificación judicial previa.",
+        "Sí cabe recurso de apelación por Óscar ante la Audiencia Provincial, pero su interposición carece de efecto suspensivo respecto de los alimentos pactados en el convenio."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 777.8 LEC",
+      "explicacion": "El art. 777.8 LEC establece que la sentencia que apruebe en su totalidad la propuesta de convenio regulador solo podrá ser recurrida en apelación por el Ministerio Fiscal en interés de los hijos menores o con discapacidad. Los cónyuges carecen de recurso de apelación frente a la sentencia aprobatoria; si sobreviene un cambio sustancial, deberán acudir a una modificación de medidas (art. 775 LEC).",
+      "curiosidad": "Aviso literal 'PREGUNTA DE EXAMEN': si el juez aprueba TODO el convenio de mutuo acuerdo, las partes NO pueden apelar (solo el Fiscal); si deniega algún pacto, entonces sí pueden apelar las partes."
+    },
+    {
+      "id": "Q098",
+      "tema": "Derecho de Familia · Ejecutabilidad inmediata de medidas recurridas",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "base",
+      "tipo": "caso",
+      "enunciado": "El Juzgado de Familia de València dicta sentencia de divorcio contencioso fijando una custodia monoparental materna y 500 € de pensión de alimentos a cargo de Arturo. Arturo interpone recurso de apelación dentro de los 20 días solicitando custodia compartida y deja de pagar los 500 € alegando que la sentencia aún no es firme. ¿Puede la madre despachar ejecución de inmediato?",
+      "opciones": [
+        "No, porque al haberse interpuesto apelación la sentencia carece de firmeza y solo puede solicitarse la ejecución provisional previa prestación de caución suficiente.",
+        "No, porque el recurso de apelación en procedimientos de familia produce efecto suspensivo automático sobre las medidas económicas hasta que resuelva la Audiencia Provincial.",
+        "Sí, porque conforme al art. 774.5 LEC los recursos contra la sentencia de familia no suspenden la eficacia de las medidas definitivas acordadas, siendo ejecutables de inmediato.",
+        "Sí respecto al régimen de visitas y guarda por interés del menor, pero no respecto a la pensión de alimentos, que queda en suspenso hasta la firmeza de la sentencia."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 774.5 LEC",
+      "explicacion": "Conforme al art. 774.5 LEC, los recursos que se interpongan contra la sentencia en procesos matrimoniales y de menores NO suspenden la eficacia de las medidas acordadas en ella. En consecuencia, las medidas definitivas (tanto personales como alimenticias) son inmediatamente eficaces y ejecutables desde su dictado, aunque la sentencia esté recurrida en apelación."
+    },
+    {
+      "id": "Q099",
+      "tema": "Derecho de Familia · MASC obligatorio y excepciones (LO 1/2025)",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "tecnica",
+      "enunciado": "Conforme a la Ley Orgánica 1/2025 de medidas en materia de eficiencia del Servicio Público de Justicia y los apuntes de Derecho de Familia, ¿en cuál de los siguientes procedimientos es legalmente OBLIGATORIO intentar un MASC como requisito de procedibilidad antes de presentar la demanda?",
+      "opciones": [
+        "En una demanda de divorcio contencioso en la que existe un procedimiento penal abierto por violencia de género contra uno de los cónyuges.",
+        "En una demanda contenciosa de modificación de medidas definitivas o de divorcio contencioso sin violencia de género ni riesgo urgente del art. 158 CC.",
+        "En un procedimiento de divorcio de mutuo acuerdo del art. 777 LEC con hijos menores y en un expediente de adopción de medidas urgentes del art. 158 CC.",
+        "En una demanda de reclamación de filiación no matrimonial y en un expediente de jurisdicción voluntaria sobre provisión de medidas de apoyo a personas con discapacidad."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 5 y 6 LO 1/2025; art. 264.4º LEC",
+      "explicacion": "En el ámbito de familia, la LO 1/2025 exige intentar un MASC con carácter previo a las demandas contenciosas (art. 770 y art. 775 LEC, así como desacuerdos de patria potestad del art. 156 CC). Quedan expresamente excluidos del MASC obligatorio: el mutuo acuerdo (art. 777), los asuntos con violencia de género, la filiación/paternidad, las medidas urgentes del art. 158 CC y los expedientes de discapacidad."
+    },
+    {
+      "id": "Q100",
+      "tema": "Derecho de Familia · Confidencialidad absoluta del MASC",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Durante una negociación previa de MASC en un divorcio en Alcoy, la abogada del marido envió por escrito una oferta vinculante confidencial proponiendo pagar 550 € de alimentos si le cedían el uso del garaje. Fracasada la negociación tras 30 días, la abogada de la esposa adjunta íntegramente a su demanda contenciosa esa carta de oferta para demostrar al juez la alta capacidad económica del marido. ¿Qué consecuencias acarrea esta actuación?",
+      "opciones": [
+        "Es lícita porque la oferta emanó del propio demandado y constituye un documento esencial para fijar los alimentos en materia indisponible de menores ex art. 752 LEC.",
+        "Solo produce la inadmisión del documento si la contraparte lo impugna en la vista, pero no genera ninguna consecuencia disciplinaria ni responsabilidad para la letrada.",
+        "Resulta válida exclusivamente a efectos de valorar la mala fe procesal en la condena en costas, aunque el juez no pueda emplearla para cuantificar la pensión de alimentos.",
+        "Vulnera la confidencialidad absoluta del MASC, acarreando la inadmisión del documento y exponiendo a la infractora a responsabilidad civil y falta deontológica grave."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 9 LO 1/2025; Código Deontológico de la Abogacía",
+      "explicacion": "La LO 1/2025 consagra la confidencialidad absoluta del proceso negociador y de la documentación y ofertas intercambiadas en un MASC (salvo a los estrictos efectos de tasación de costas en los supuestos tasados tras sentencia, o dispensa expresa de todas las partes). Aportar al pleito el contenido de ofertas negociadoras conlleva su inadmisión/expulsión, posible responsabilidad civil y sanción deontológica grave ante el ICAV.",
+      "curiosidad": "En el trámite de admisión de la demanda solo se acredita el INTENTO y el objeto genérico del MASC (que se negoció y no hubo acuerdo), ¡jamás las cifras ni correos de negociación!"
+    },
+    {
+      "id": "Q101",
+      "tema": "Derecho de Familia · Divorcio notarial y reconciliación tras separación",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Pilar y Ernesto, casados en gananciales en Alzira y padres de un único hijo de 24 años económicamente independiente y sin discapacidad, se separaron judicialmente en 2023. En 2025 se reconciliaron y lo comunicaron debidamente al Juzgado sin otorgar nuevas capitulaciones. Ahora, en 2026, deciden divorciarse de mutuo acuerdo ante Notario. ¿Es válida la vía notarial y qué régimen económico regía tras su reconciliación?",
+      "opciones": [
+        "Sí cabe divorcio notarial con intervención preceptiva de abogado, y tras la reconciliación judicial el matrimonio quedó sometido al régimen de separación de bienes.",
+        "No cabe divorcio notarial por haber existido una separación judicial previa, aunque tras la reconciliación volvió a regir automáticamente la sociedad de gananciales.",
+        "Sí cabe divorcio notarial sin necesidad de abogado por ser mayor de edad el hijo, rigiendo desde la reconciliación nuevamente la sociedad de gananciales originaria.",
+        "No cabe divorcio notarial mientras exista algún hijo común aunque sea mayor de edad e independiente, pasando el régimen económico a participación tras la reconciliación."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 82, 87 y 1443 CC; art. 54 Ley del Notariado; art. 777 LEC",
+      "explicacion": "Al no existir hijos menores no emancipados ni hijos mayores con discapacidad con medidas de apoyo, el divorcio de mutuo acuerdo SÍ puede otorgarse ante Notario (o ante el LAJ), siendo preceptiva la asistencia de abogado (art. 82 CC). Además, la reconciliación judicial tras separación legal NO restaura la sociedad de gananciales: el matrimonio continúa en separación de bienes salvo que otorguen nuevas capitulaciones matrimoniales (art. 1443 CC)."
+    },
+    {
+      "id": "Q102",
+      "tema": "Derecho de Familia · Vivienda familiar, nueva pareja y gastos",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "A Inés se le atribuyó temporalmente por dos años el uso de la vivienda familiar en Denia (copropiedad al 50% con su exmarido Jorge) bajo custodia compartida. Seis meses después, Inés comienza a convivir de forma estable en dicho piso con su nueva pareja sentimental; además, llega un recibo extraordinario de derrama de fachada y el IBI anual. ¿Qué consecuencias jurídicas tienen ambos hechos?",
+      "opciones": [
+        "La nueva pareja no afecta al uso atribuido al ser custodia compartida, y tanto la derrama como el IBI corresponden íntegramente a Inés por ser la usuaria del inmueble.",
+        "La convivencia con nueva pareja extingue automáticamente el uso sin necesidad de acudir al Juzgado, y los suministros de luz y agua deben abonarse al 50% por ambos propietarios.",
+        "La convivencia con nueva pareja permite extinguir el uso vía modificación de medidas, y tanto el IBI como la derrama ('gastos puertas afuera') corresponden a ambos propietarios al 50%.",
+        "La nueva pareja obliga a reducir a la mitad el plazo de uso judicial, debiendo Jorge pagar el IBI como propietario no usuario e Inés la derrama como ocupante exclusiva."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 96 CC (Ley 8/2021); STS Pleno 641/2018",
+      "explicacion": "Conforme a la STS de Pleno 641/2018, la convivencia estable de una nueva pareja en la vivienda familiar hace perder a esta su naturaleza familiar y constituye causa de extinción del derecho de uso (que debe declararse judicialmente vía modificación de medidas del art. 775 LEC). Respecto a gastos: 'puertas adentro' (suministros, comunidad ordinaria, pequeñas reparaciones) corresponden al usuario; 'puertas afuera' (IBI, seguro del continente, derramas extraordinarias) corresponden al propietario según cuota."
+    },
+    {
+      "id": "Q103",
+      "tema": "Derecho de Familia · Modificación de medidas y nacimiento de nuevo hijo",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Hugo, divorciado en Ontinyent y obligado a pagar 450 € de alimentos a su hijo de 11 años, forma una nueva familia y tiene un bebé con su actual pareja, quien percibe un salario estable de 2.200 € netos mensuales mientras Hugo mantiene intacto su sueldo de 2.600 €. Hugo interpone demanda de modificación de medidas (art. 775 LEC) pidiendo rebajar automáticamente la pensión del primer hijo a 225 €. ¿Cuál es el criterio jurisprudencial vigente (STS 11/04/2024)?",
+      "opciones": [
+        "El nacimiento de un nuevo hijo conlleva automáticamente la división proporcional de la pensión anterior al existir igualdad constitucional entre todos los hijos.",
+        "El nacimiento de un nuevo hijo nunca puede fundamentar una modificación de medidas del art. 775 LEC porque constituye un hecho voluntariamente provocado por el obligado.",
+        "El nacimiento de un nuevo hijo puede motivar una modificación, pero nunca automáticamente: exige valorar los ingresos globales de la nueva unidad familiar.",
+        "El nacimiento de un nuevo hijo solo permite rebajar la pensión anterior cuando el primer hijo haya alcanzado los 16 años y perciba becas públicas de estudios."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 775 LEC; STS 11/04/2024",
+      "explicacion": "La modificación de medidas definitivas (art. 775 LEC) exige un cambio cierto, sustancial, permanente y no provocado voluntariamente para eludir obligaciones. Respecto al nacimiento de un nuevo hijo, el Tribunal Supremo (STS 11/04/2024) reitera que puede ser causa de modificación, pero NUNCA de forma automática: debe analizarse la capacidad económica conjunta de la nueva unidad familiar (incluidos los ingresos de la nueva pareja) para comprobar si realmente ha mermado la solvencia del alimentante."
+    },
+    {
+      "id": "Q104",
+      "tema": "Derecho de Familia · Ejecución de gastos extraordinarios (art. 776.4ª LEC)",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "La sentencia de divorcio dictada en Elche establece que los gastos extraordinarios se abonarán al 50%, pero sin enumerarlos expresamente. La madre coloca una ortodoncia de 2.400 € a la hija menor sin previo acuerdo del padre, y además este lleva tres meses sin cumplir el régimen de visitas ni pagar la pensión ordinaria. La madre quiere acumular en una sola demanda ejecutiva las tres pretensiones. ¿Qué impone el art. 776 LEC?",
+      "opciones": [
+        "Puede acumular en una única demanda ejecutiva tanto los atrasos ordinarios como la ortodoncia y el incumplimiento de visitas por economía procesal y unidad de título.",
+        "Puede despachar ejecución directa de la ortodoncia sin trámite previo porque todo tratamiento dental tiene legalmente la condición automática de gasto extraordinario líquido.",
+        "Solo puede reclamar la ortodoncia mediante demanda de modificación de medidas del art. 775 LEC, reservándose el art. 776 exclusivamente para pensiones mensuales.",
+        "Los tres cauces del art. 776 LEC no son acumulables entre sí y, al no estar prevista expresamente la ortodoncia en la sentencia, exige incidente declarativo previo del art. 776.4ª LEC."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 776 LEC (especialmente regla 4ª)",
+      "explicacion": "En el art. 776 LEC existen tres cauces ejecutivos NO acumulables entre sí: (1) ejecución dineraria de alimentos/atrasos; (2) ejecución de obligaciones de hacer/régimen de visitas; y (3) incidente previo de declaración de gasto extraordinario no previsto expresamente en el título (art. 776.4ª LEC), que se sustancia con traslado de 5 días para oposición, vista y auto resolutorio antes de poder despachar ejecución dineraria."
+    },
+    {
+      "id": "Q105",
+      "tema": "Liquidación de Gananciales · Disolución por separación de hecho",
+      "profesor": "Palmira Trelis Martín",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Emilio y Rosa, casados en gananciales en València desde 2010, cesaron su convivencia de mutuo acuerdo en enero de 2021 sin iniciar ningún trámite judicial ni otorgar capitulaciones. En 2024 Emilio adquiere un apartamento en Cullera y, al tramitarse el divorcio en 2026, alega que la sociedad de gananciales quedó disuelta automáticamente de pleno derecho en enero de 2022 al cumplirse un año de separación de hecho. ¿Es correcta su tesis?",
+      "opciones": [
+        "Sí, porque la separación de hecho continuada superior a un año disuelve automáticamente de pleno derecho la sociedad de gananciales conforme al art. 1392 CC.",
+        "No, porque la separación de hecho superior a un año no disuelve por sí sola el régimen, sino que faculta a pedir su disolución judicial (art. 1393.3º CC).",
+        "Sí, siempre que Emilio acredite mediante certificado histórico de empadronamiento que ambos cónyuges figuraron inscritos en domicilios distintos durante doce meses.",
+        "No, porque la separación de hecho solo permite solicitar la disolución judicial de la sociedad de gananciales cuando supere ininterrumpidamente el plazo de tres años."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1392 y 1393.3º CC; STS 14/02/2000",
+      "explicacion": "Es crucial distinguir entre disolución de pleno derecho (art. 1392 CC: muerte, divorcio, nulidad, separación legal o capitulaciones) y disolución por decisión judicial a petición de un cónyuge (art. 1393 CC). Llevar separado de hecho más de un año por acuerdo mutuo o abandono NO disuelve automáticamente la sociedad de gananciales (STS 14/02/2000), sin perjuicio de la doctrina jurisprudencial sobre cese efectivo de la vida en común respecto a bienes concretos adquiridos tras larga ruptura."
+    },
+    {
+      "id": "Q106",
+      "tema": "Liquidación de Gananciales · Comunidad posganancial",
+      "profesor": "Palmira Trelis Martín",
+      "dificultad": "base",
+      "tipo": "tecnica",
+      "enunciado": "Desde la disolución de la sociedad de gananciales hasta su efectiva liquidación surge la denominada comunidad posganancial. ¿Cuál de las siguientes afirmaciones describe con exactitud su régimen jurídico?",
+      "opciones": [
+        "Es una comunidad de tipo germánico en la que desaparece la presunción de ganancialidad del art. 1361 CC y rige la preferencia absoluta de las deudas alimenticias del art. 1399 CC.",
+        "Es una comunidad romana por cuotas indivisas disponibles libremente por cada cónyuge, en la que se mantiene vigente la presunción de ganancialidad sobre los nuevos ingresos.",
+        "Es una sociedad civil irregular administrada unilateralmente por quien tenga mayores rentas, cuyos créditos se pagan por orden estricto de antigüedad sin preferencia alimentaria.",
+        "Es un patrimonio separado sin personalidad jurídica en el que todos los bienes adquiridos posteriormente por trabajo de cualquiera de los excónyuges ingresan en la masa común."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 1361, 1396 y 1399 CC; jurisprudencia TS",
+      "explicacion": "La comunidad posganancial es una comunidad germánica o en mano común sobre una masa patrimonial en liquidación. Al disolverse los gananciales desaparece la presunción de ganancialidad (los salarios o bienes nuevos son ya privativos de quien los genera) y, en la fase de pago de deudas del pasivo, las deudas alimenticias gozan de preferencia absoluta (art. 1399 CC)."
+    },
+    {
+      "id": "Q107",
+      "tema": "Liquidación de Gananciales · Momento para solicitar inventario (art. 808 LEC)",
+      "profesor": "Palmira Trelis Martín",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "El Juzgado de Primera Instancia de Xàtiva admite a trámite la demanda contenciosa de divorcio entre Carmen y Felipe, casados en gananciales. Carmen teme que Felipe vacíe varias cuentas bancarias y oculte bienes muebles antes de que se dicte sentencia firme o se resuelva una eventual apelación. ¿Cuándo puede solicitar Carmen judicialmente la formación de inventario de gananciales conforme al art. 808 LEC?",
+      "opciones": [
+        "Únicamente cuando la sentencia de divorcio haya adquirido firmeza definitiva tras resolverse todos los recursos ordinarios y extraordinarios interpuestos.",
+        "Solamente después de dictarse sentencia en primera instancia, pero no mientras el procedimiento principal de divorcio se encuentre en fase declarativa inicial.",
+        "Únicamente si solicita simultáneamente la liquidación completa y adjudicación de lotes, pues la LEC prohíbe separar la fase de inventario de la fase de adjudicación.",
+        "Desde el mismo momento en que resulte admitida la demanda de nulidad, separación o divorcio, sin necesidad de esperar a que exista sentencia firme."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 808.1 LEC",
+      "explicacion": "El art. 808.1 LEC permite expresamente a cualquiera de los cónyuges solicitar la formación de inventario UNA VEZ ADMITIDA la demanda de nulidad, separación o divorcio (o iniciado el proceso en que se haya demandado la disolución del régimen económico). Lo que sí exige resolución firme que declare disuelto el régimen es la fase posterior de liquidación y adjudicación (art. 810.1 LEC).",
+      "curiosidad": "Truco práctico de Palmira Trelis: 'Inventario (808) = desde admitida la demanda; Liquidación (810) = con disolución firme'."
+    },
+    {
+      "id": "Q108",
+      "tema": "Liquidación de Gananciales · Bienes privativos y reembolso",
+      "profesor": "Palmira Trelis Martín",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Constante su matrimonio en gananciales en Elche, Pablo sufre un accidente de circulación con el coche ganancial: la aseguradora abona 12.000 € por las secuelas físicas personales de Pablo y 4.500 € por la reparación del vehículo. Además, años antes, Pablo destinó 20.000 € heredados de su madre a reformar íntegramente la vivienda ganancial. En el inventario de liquidación, ¿cómo deben calificarse estas partidas?",
+      "opciones": [
+        "Las dos indemnizaciones del seguro son gananciales al haberse producido el accidente durante el matrimonio, y los 20.000 € heredados se presumen donados a la sociedad.",
+        "Los 12.000 € por secuelas son privativos de Pablo, los 4.500 € del coche son gananciales y nace un crédito de reembolso a favor de Pablo por 20.000 € actualizados.",
+        "Los 12.000 € por secuelas son privativos de Pablo, los 4.500 € por el coche son también privativos por conducir él, y los 20.000 € se reintegran exactamente por su valor nominal sin actualizar.",
+        "Las secuelas físicas son gananciales porque compensan incapacidad laboral futura, los 4.500 € son gananciales y el reembolso de 20.000 € solo procede si consta pacto en escritura pública."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1346.6º, 1347, 1358 y 1398.3ª CC",
+      "explicacion": "Conforme al art. 1346.6º CC, el resarcimiento por daños inferidos a la persona de uno de los cónyuges (secuelas físicas: 12.000 €) es estrictamente PRIVATIVO. En cambio, la indemnización por daños materiales del coche ganancial (4.500 €) tiene carácter ganancial por subrogación real. Por último, el dinero privativo (herencia) invertido en beneficio de un bien ganancial genera un derecho de reembolso en el pasivo de la sociedad a favor del cónyuge aportante por su importe ACTUALIZADO al momento de la liquidación (arts. 1358 y 1398.3ª CC)."
+    },
+    {
+      "id": "Q109",
+      "tema": "Liquidación de Gananciales · Momento de valoración de los bienes",
+      "profesor": "Palmira Trelis Martín",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Marina y Vicente compraron un piso ganancial en Ruzafa (València) en 2012 por 140.000 €. Se divorciaron por sentencia firme en 2021, cuando el inmueble valía 230.000 €, pero no inician la liquidación de gananciales hasta 2026, fecha en que su valor de mercado asciende a 340.000 €. En el cuaderno liquidatorio, ¿a qué fecha debe referirse la valoración del inmueble?",
+      "opciones": [
+        "Al momento de adquisición en 2012 (140.000 €), incrementado exclusivamente con la variación porcentual acumulada del IPC hasta la sentencia de divorcio.",
+        "Al momento de disolución de la sociedad de gananciales por la sentencia firme de divorcio en 2021 (230.000 €), pues ese día quedó cristalizado el patrimonio.",
+        "Al momento de efectuarse la liquidación en 2026 (340.000 €), conforme a la doctrina jurisprudencial consolidada del Tribunal Supremo.",
+        "Al valor catastral de referencia vigente en el ejercicio fiscal de 2021, salvo que ambos excónyuges opten por el valor de escritura de 2012."
+      ],
+      "correcta": 2,
+      "baseLegal": "STS 23/12/1993; arts. 1396 ss. y 1410 CC",
+      "explicacion": "Conforme a doctrina reiterada del Tribunal Supremo (STS 23/12/1993), aunque la composición del activo y pasivo (qué bienes entran) se determina al momento de la disolución, la VALORACIÓN económica de los bienes y créditos de la comunidad posganancial debe realizarse al momento efectivo de la LIQUIDACIÓN, para evitar enriquecimientos injustos derivados de plusvalías o depreciaciones intermedias."
+    },
+    {
+      "id": "Q110",
+      "tema": "Liquidación de Gananciales · Fiscalidad (no sujeción vs. exención)",
+      "profesor": "Palmira Trelis Martín",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Tras divorciarse en Alicante, Alberto y Sandra liquidan ante Notario su sociedad de gananciales adjudicándose lotes estrictamente equivalentes al 50% sin excesos de adjudicación. Un asesor les asegura que, al no haber cuota a pagar en ningún impuesto, tampoco tienen obligación formal de presentar autoliquidación tributaria alguna. ¿Es correcta esa afirmación?",
+      "opciones": [
+        "No, porque aunque IRPF, ISD y Plusvalía resultan no sujetos sin obligación de declarar, la operación está exenta en ITPAJD y sí exige presentar autoliquidación.",
+        "Sí, porque la liquidación equilibrada de gananciales está no sujeta en todos los impuestos estatales, autonómicos y locales, excluyendo cualquier autoliquidación formal.",
+        "No, porque la operación está exenta en IRPF y Plusvalía municipal pero plenamente sujeta y gravada al tipo general en la modalidad de Actos Jurídicos Documentados del ITPAJD.",
+        "No, porque aunque el ITPAJD está no sujeto y no requiere presentación, el Impuesto sobre Sucesiones y Donaciones obliga siempre a autoliquidar los bienes inmuebles adjudicados."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 45.I.B.3 TRLITPAJD; art. 33.2 LIRPF; art. 104.3 TRLRHL",
+      "explicacion": "Distinción fiscal clave de los apuntes de Palmira Trelis: en una liquidación de gananciales equilibrada (sin excesos de adjudicación), IRPF, ISD y Plusvalía municipal son operaciones NO SUJETAS (no generan obligación de declarar salvo excesos); en cambio, en el ITPAJD la operación está sujeta pero EXENTA, lo que implica que SÍ existe obligación formal de presentar autoliquidación (a cuota cero) ante la Administración autonómica (ATV en la Comunitat Valenciana).",
+      "curiosidad": "Trampa práctica de despacho: sin la carta de pago/autoliquidación exenta de ITPAJD presentada ante la ATV, el Registro de la Propiedad cierra la inscripción de las adjudicaciones."
+    },
+    {
+      "id": "Q111",
+      "tema": "Liquidación de Gananciales · Impugnación y rescisión por lesión",
+      "profesor": "Palmira Trelis Martín",
+      "dificultad": "base",
+      "tipo": "tecnica",
+      "enunciado": "Por remisión del art. 1410 CC a las normas de la partición de la herencia, además de la nulidad, anulabilidad y acción por fraude de acreedores, ¿en qué umbral cuantitativo permite el Código Civil ejercitar la acción de rescisión por lesión frente a una liquidación de gananciales?",
+      "opciones": [
+        "Cuando la lesión sufrida por cualquiera de los excónyuges supere la mitad (más de 1/2) del valor total del activo ganancial inventariado.",
+        "Cuando la lesión sufrida por cualquiera de los excónyuges exceda de la cuarta parte (más de 1/4), atendido el valor de las cosas al tiempo de ser adjudicadas.",
+        "Cuando la lesión sufrida supere la tercera parte (más de 1/3) del valor de los bienes inmuebles adjudicados, con exclusión del patrimonio mobiliario.",
+        "Cuando exista cualquier desequilibrio económico superior al 10% entre los lotes formados, independientemente del momento en que se valoren los bienes."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 1410 CC en relación con arts. 1073 y 1074 CC",
+      "explicacion": "El art. 1410 CC remite supletoriamente para la partición y liquidación de gananciales a las reglas de la partición hereditaria (arts. 1073–1081 CC). Conforme al art. 1074 CC, cabe la rescisión por causa de lesión cuando el perjuicio exceda de la cuarta parte (> 1/4), atendido el valor de las cosas cuando fueron adjudicadas."
+    },
+    {
+      "id": "Q112",
+      "tema": "Partición de la Herencia · Comunidad hereditaria germánica",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "tipo": "tecnica",
+      "enunciado": "¿Cuál de las siguientes afirmaciones refleja correctamente el régimen jurídico de la comunidad hereditaria antes de practicarse la partición?",
+      "opciones": [
+        "Es una comunidad romana ordinaria integrada por herederos y legatarios de cosa cierta, cuyos actos de administración requieren siempre unanimidad de cuotas.",
+        "Es una comunidad germánica en la que ningún coheredero puede enajenar su cuota abstracta a un extraño, ni siquiera reconociendo un derecho de retracto legal.",
+        "Es una comunidad germánica integrada exclusivamente por herederos forzosos, donde los actos de alteración del patrimonio se aprueban por mayoría simple de cuotas.",
+        "Es una comunidad germánica integrada por herederos y legatarios de parte alícuota —no de cosa cierta—, con retracto de coherederos y administración por mayoría de intereses."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 397, 398 y 1067 CC; STS 19/06/1995",
+      "explicacion": "La comunidad hereditaria es una comunidad germánica (*universitas iuris*, STS 19/06/1995), universal, forzosa y transitoria. La integran los herederos y los legatarios de parte alícuota (NUNCA los legatarios de cosa específica y determinada). Se administra por mayoría de intereses económicos (art. 398 CC), las alteraciones exigen unanimidad (art. 397 CC) y cabe enajenar la cuota abstracta con derecho de retracto de los coherederos (art. 1067 CC), sin transmitir la cualidad personalísima de heredero."
+    },
+    {
+      "id": "Q113",
+      "tema": "Partición de la Herencia · Heredero único e inscripción registral",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "base",
+      "tipo": "caso",
+      "enunciado": "Don Anselmo Fuster, legendario presidente de una comisión fallera de Xàtiva, fallece soltero y sin descendientes ni ascendientes, instituyendo en testamento abierto como única heredera universal a su sobrina Clara. La herencia comprende un piso en Gandia y un trastero en Xàtiva. Clara acude a despacho preguntando si está obligada a otorgar escritura pública de cuaderno particional para inscribir ambos inmuebles. ¿Qué debe aconsejarle su abogado?",
+      "opciones": [
+        "No existe comunidad hereditaria ni partición al haber heredero único; para inscribir los inmuebles basta una instancia o documento privado con firma legitimada ex art. 14 LH.",
+        "Debe otorgar obligatoriamente escritura pública de partición ante Notario porque existen dos bienes inmuebles situados en distintos registros de la propiedad.",
+        "No necesita escritura pública notarial, pero debe tramitar previamente un expediente de jurisdicción voluntaria ante el LAJ para que apruebe la adjudicación unipersonal.",
+        "Debe otorgar cuaderno particional en escritura pública únicamente si el valor catastral conjunto de los inmuebles heredados supera los 100.000 euros."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 14.3 Ley Hipotecaria; STS 02/10/2014",
+      "explicacion": "Cuando concurre un HEREDERO ÚNICO (y no existen legitimarios ni personas con derecho a intervenir en la liquidación), no nace comunidad hereditaria ni existe partición propiamente dicha (STS 02/10/2014). Para inscribir los inmuebles a su nombre basta el título sucesorio acompañado de una instancia o documento privado de manifestación de herencia con firma legitimada notarialmente o ante el Registrador (art. 14.3 LH), ahorrando costes de escritura pública.",
+      "curiosidad": "Uno de los casos favoritos de Guillermo Duyos en clase: saber evitar una escritura innecesaria cuando hay heredero único te hace ganar al cliente al instante."
+    },
+    {
+      "id": "Q114",
+      "tema": "Partición de la Herencia · Contador-partidor testamentario",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "tipo": "tecnica",
+      "enunciado": "Respecto a la figura del contador-partidor testamentario regulada en el art. 1057.1 CC, ¿cuál de los siguientes enunciados delimita correctamente sus características y facultades legales?",
+      "opciones": [
+        "Es un cargo retribuido por ley y delegable en otro profesional, facultado para pagar las deudas hereditarias y enajenar inmuebles sin consentimiento de los herederos.",
+        "Es un cargo obligatorio que puede recaer válidamente en cualquiera de los coherederos designados en el testamento, con facultad para liquidar deudas con acreedores.",
+        "Es un cargo personalísimo, voluntario, temporal y gratuito que interpreta el testamento, liquida gananciales, fija legítimas y adjudica, pero no paga deudas.",
+        "Es un cargo permanente cuya partición carece de validez hasta que sea ratificada unánimemente por todos los herederos forzosos o aprobada por el Juzgado."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 1057.1 CC",
+      "explicacion": "El contador-partidor testamentario (que NO puede ser uno de los coherederos) desempeña un cargo personalísimo, voluntario, temporal y gratuito (salvo retribución dispuesta por el testador). Puede realizar todas las operaciones estrictamente particionales —interpretar el testamento, liquidar gananciales junto con el cónyuge viudo, computar/fijar legítimas y adjudicar lotes—, pero NO tiene facultad para pagar deudas hereditarias ni realizar actos dispositivos ajenos a la partición."
+    },
+    {
+      "id": "Q115",
+      "tema": "Partición de la Herencia · Contador-partidor dativo (art. 1057.2 CC)",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Fallece sin testamento don Mariano en Orihuela dejando cuatro hijos que no logran ponerse de acuerdo para partir una finca de limoneros y dos pisos. Tres de los hijos, que representan conjuntamente el 75% del haber hereditario, desean desbloquear la situación sin acudir a un largo juicio divisorio de herencia. ¿Pueden solicitar el nombramiento de un contador-partidor dativo?",
+      "opciones": [
+        "No, porque el contador-partidor dativo del art. 1057.2 CC solo procede en sucesiones testadas y requiere el acuerdo previo de al menos dos tercios de los coherederos.",
+        "Sí, pueden solicitarlo ante Notario o LAJ al representar al menos el 50% del haber hereditario, y su partición exigirá aprobación notarial o del LAJ salvo confirmación expresa unánime.",
+        "Sí, pueden solicitarlo ante Notario o LAJ al superar el 50% del haber hereditario, y la partición que practique será vinculante sin requerir aprobación alguna de nadie.",
+        "No, porque cuando falta acuerdo unánime entre todos los coherederos en una sucesión intestada el único cauce legal disponible es la división judicial de los arts. 782 ss. LEC."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 1057.2 CC; art. 92 LJV; art. 66 Ley del Notariado",
+      "explicacion": "El contador-partidor dativo (art. 1057.2 CC) es una vía ágil de jurisdicción voluntaria (ante Notario o LAJ) que procede tanto en sucesión testada como intestada, siempre que lo soliciten herederos y legatarios que representen al menos el 50% del haber hereditario. La partición realizada por el dativo requiere aprobación del Notario o del LAJ, salvo confirmación expresa de TODOS los herederos y legatarios.",
+      "curiosidad": "Gran herramienta práctica contra el 'heredero bloqueador' minoritario: con solo alcanzar el 50% del haber hereditario se evita el pleito contencioso de división judicial."
+    },
+    {
+      "id": "Q116",
+      "tema": "Partición de la Herencia · Oposición de acreedores y capacidad",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "En la partición de la herencia de don Vicente en València concurren dos acreedores: «Reformas Gotelé SL», cuyo crédito de 18.000 € fue reconocido expresamente por el causante en su testamento, y un vecino que reclama 6.000 € por un supuesto préstamo verbal negado por todos los herederos. Ambos pretenden paralizar la partición hasta cobrar. ¿Quién tiene derecho a oponerse a que se lleve a efecto la partición?",
+      "opciones": [
+        "Ambos acreedores pueden paralizar la partición hasta el pago o afianzamiento de sus créditos, porque la regla 'primero pagar, luego heredar' protege a cualquier reclamante.",
+        "Ninguno de los dos puede oponerse a la partición, pues los acreedores hereditarios solo pueden reclamar sus créditos después de adjudicados los bienes a los herederos.",
+        "Solo el vecino puede suspender la partición mediante anotación preventiva de demanda, mientras que el acreedor testamentario debe esperar a la fase de adjudicación.",
+        "Solo «Reformas Gotelé SL», como acreedor reconocido en testamento, puede oponerse a la partición hasta el pago o afianzamiento; el no reconocido no la suspende."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 1082 CC; arts. 782.3 y 782.4 LEC",
+      "explicacion": "Conforme a los arts. 1082 CC y 782.4 LEC, los acreedores reconocidos como tales en el testamento o por los coherederos (y los que tengan título ejecutivo) pueden OPONERSE a que se lleve a efecto la partición hasta que se les pague o afiance el importe de sus créditos. Por el contrario, los acreedores no reconocidos carecen de facultad para suspender o impedir la partición (art. 782.3 LEC), sin perjuicio de ejercitar las acciones declarativas oportunas."
+    },
+    {
+      "id": "Q117",
+      "tema": "Partición de la Herencia · Bienes excluidos y seguro de vida",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Al redactar el inventario del cuaderno particional de doña Amparo en Carlet, sus tres hijos discuten si deben incluir en el caudal relicto una indemnización de 90.000 € procedente de un seguro de vida contratado por la causante en el que designó como único beneficiario a su hijo pequeño, así como la pensión de viudedad de su esposo. ¿Cómo deben tratarse estas partidas en el cuaderno particional?",
+      "opciones": [
+        "Deben incluirse ambas en el activo del inventario hereditario por derivar económicamente del fallecimiento de la causante y constituir derechos transmisibles *mortis causa*.",
+        "La pensión de viudedad queda excluida del inventario por ser derecho de Seguridad Social, pero el capital de 90.000 € del seguro de vida debe integrarse íntegramente en el caudal relicto.",
+        "El capital del seguro de vida se incluye en el inventario por su valor íntegro a efectos de pago de deudas hereditarias, aunque no compute luego para el cálculo de las legítimas.",
+        "Tanto la indemnización del seguro de vida a favor de beneficiario designado como la pensión de viudedad quedan excluidas del caudal hereditario al ser derechos que nacen *ex novo*."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 88 Ley de Contrato de Seguro; art. 659 CC",
+      "explicacion": "No forman parte del caudal relicto (bienes excluidos de la herencia) aquellos derechos que nacen *ex novo* con ocasión del fallecimiento a favor de terceros y no estaban en el patrimonio del causante: indemnizaciones de seguros de vida con beneficiario designado (art. 88 LCS —sin perjuicio de colacionar/computar las primas satisfechas si hubo fraude o exceso—), pensiones de viudedad u orfandad, subrogaciones arrendaticias o indemnizaciones por muerte en accidente."
+    },
+    {
+      "id": "Q118",
+      "tema": "Partición de la Herencia · Cómputo de la legítima y colación",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "trampa",
+      "tipo": "caso",
+      "enunciado": "Doña Teresa fallece viuda en Benicàssim dejando dos hijos. Al morir posee bienes por 250.000 € (`relictum`) y deudas hereditarias por 40.000 €. Cinco años antes donó a su hija mayor un apartamento (con dispensa expresa de colación) que entonces valía 70.000 €, pero cuyo valor al momento de la partición es de 90.000 €. ¿Cuál es la base de cómputo de la legítima (art. 818 CC) y a cuánto asciende la legítima global de los descendientes?",
+      "opciones": [
+        "La base de cómputo es 210.000 € (al estar dispensada de colación la donación no se suma) y la legítima global de los descendientes asciende a 140.000 €.",
+        "La base de cómputo es 280.000 € (sumando el valor histórico de 70.000 € de la donación) y la legítima global de los descendientes asciende a 186.666,67 €.",
+        "La base de cómputo es 300.000 € (250.000 € − 40.000 € + 90.000 € valorados al momento de la partición) y la legítima global (2/3) asciende a 200.000 €.",
+        "La base de cómputo es 340.000 € (sumando los 90.000 € sin descontar las deudas previas) y la legítima global de los descendientes asciende a 226.666,67 €."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 808, 818 y 1045 CC",
+      "explicacion": "Conforme al art. 818 CC, para fijar la legítima se aplica la fórmula `Relictum − Deudas + Donatum`: se suman TODAS las donaciones efectuadas por el causante (tanto las colacionables como las no colacionables, pues la dispensa de colación nunca evita la computación legitimaria). Y conforme al art. 1045 CC, lo donado se valora al momento de la partición (90.000 €). Así: 250.000 − 40.000 + 90.000 = 300.000 €; la legítima global de descendientes (2/3 = estricta + mejora) es 200.000 €.",
+      "curiosidad": "¡Ojo a la trampa estrella de Sucesiones! La dispensa de colación afecta al reparto entre herederos forzosos, pero JAMÁS saca la donación de la fórmula del art. 818 CC."
+    },
+    {
+      "id": "Q119",
+      "tema": "Partición de la Herencia · Responsabilidad por deudas tras la partición",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "tipo": "caso",
+      "enunciado": "Los tres hermanos Morera aceptan pura y simplemente la herencia de su padre en Sueca y firman la escritura de partición repartiéndose los bienes a partes iguales. Seis meses después aparece un acreedor hipotecario impagado con un crédito hereditario remanente de 30.000 € y dirige demanda ejecutiva reclamando la totalidad de los 30.000 € únicamente al hermano menor. ¿Puede exigirle el pago íntegro?",
+      "opciones": [
+        "Sí, porque hecha la partición los acreedores pueden exigir el pago de las deudas hereditarias por entero (solidariamente) a cualquiera de los herederos que no aceptó a beneficio de inventario.",
+        "No, porque una vez consumada la partición la responsabilidad de los coherederos pasa a ser estrictamente mancomunada, debiendo reclamar 10.000 € a cada hermano por separado.",
+        "No, porque el acreedor que no se opuso previamente a la partición conforme al art. 1082 CC pierde su acción personal frente a los herederos y solo conserva acción real sobre los bienes.",
+        "Sí, pero el hermano menor únicamente responderá hasta el límite exacto del valor de los bienes heredados ('intra vires'), sin que el acreedor pueda embargar nunca su patrimonio personal."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 1003, 1084 y 1085 CC",
+      "explicacion": "El art. 1084 CC consagra la responsabilidad SOLIDARIA de los coherederos tras la partición: el acreedor puede exigir el pago por entero a cualquiera de los herederos que no haya aceptado a beneficio de inventario (respondiendo incluso con sus propios bienes, *ultra vires*, ex art. 1003 CC). El coheredero que paga tiene derecho a citar a los demás y a reclamarles luego su parte proporcional (art. 1085 CC), rigiendo además entre coherederos la obligación recíproca de saneamiento y evicción (arts. 1069–1072 CC)."
+    },
+    {
+      "id": "Q120",
+      "tema": "Partición de la Herencia · Favor partitionis y Cuaderno Particional",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "base",
+      "tipo": "tecnica",
+      "enunciado": "En la práctica sucesoria española y en la redacción del cuaderno particional, ¿qué significa el principio jurisprudencial *favor partitionis* y cómo se estructuran los bloques esenciales del cuaderno?",
+      "opciones": [
+        "Implica que cualquier omisión de un bien provoca la nulidad radical automática de toda la partición, estructurándose el cuaderno en tres bloques encabezados por la adjudicación.",
+        "Implica que la nulidad particional es subsidiaria y residual —primando su conservación—, y el cuaderno sigue 4 bloques: títulos, inventario/cuotas, adjudicaciones y gastos/inscripción.",
+        "Implica que el cuaderno particional solo puede ser aprobado judicialmente para evitar impugnaciones futuras, comenzando siempre por la liquidación fiscal antes de fijar las cuotas hereditarias.",
+        "Implica que prevalece siempre la partición judicial sobre la convencional por ofrecer mayores garantías, omitiendo en el cuaderno la liquidación previa de la sociedad de gananciales."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 1079 CC; SSTS 2006 y 2008; Sesión 9 (Cuaderno Particional)",
+      "explicacion": "El principio *favor partitionis* (SSTS 2006 y 2008) establece que la nulidad de la partición es un remedio excepcional y subsidiario: se favorece su conservación mediante adición o complemento si se omitió algún bien (art. 1079 CC) o indemnización antes que destruirla. Por su parte, el Cuaderno Particional se ordena en 4 bloques lógicos: (1) comparecientes, causante y títulos sucesorios; (2) inventario, avalúo, liquidación de gananciales, masa neta y cuotas; (3) aceptación, aprobación y adjudicaciones; y (4) gastos, seguros, plusvalía, inscripción registral y firmas.",
+      "curiosidad": "Regla de oro de Duyos en la Sesión 9: las 8 operaciones clásicas siguen orden lógico estricto —Inventario → Avalúo → Deudas ('primero pagar, luego heredar') → Computación → Colación → Reducción → División → Adjudicación."
+    }
+  ],
+  "extras": [
+    {
+      "id": "EX301",
+      "tipo": "vf",
+      "titulo": "Trampa de reconciliación tras separación judicial",
+      "enunciado": "Si un matrimonio casado en gananciales se separa judicialmente y dos años después se reconcilia comunicándolo al Juzgado, la sociedad de gananciales se reactiva automáticamente sin necesidad de otorgar nuevas capitulaciones matrimoniales.",
+      "respuesta": false,
+      "baseLegal": "Art. 1443 CC",
+      "explicacion": "FALSO. La separación judicial disuelve de pleno derecho la sociedad de gananciales (art. 1392.3º CC). Si posteriormente existe reconciliación judicial, el matrimonio pasa a regirse por separación de bienes y NUNCA vuelve automáticamente a gananciales salvo otorgamiento expreso de nuevas capitulaciones matrimoniales."
+    },
+    {
+      "id": "EX302",
+      "tipo": "vf",
+      "titulo": "Divorcio exprés antes de los 3 meses",
+      "enunciado": "Aunque los cónyuges lleven casados menos de tres meses, es legalmente posible presentar demanda de divorcio al día siguiente si se acredita riesgo para la vida, integridad física, libertad o indemnidad sexual del cónyuge demandante o de los hijos.",
+      "respuesta": true,
+      "baseLegal": "Arts. 81.2º y 86 CC",
+      "explicacion": "VERDADERO. La regla general exige que hayan transcurrido al menos 3 meses desde la celebración del matrimonio, pero los arts. 81.2º y 86 CC exceptúan expresamente ese plazo cuando se acredite la existencia de riesgo o violencia contra el cónyuge demandante o los hijos de ambos o cualquiera de ellos."
+    },
+    {
+      "id": "EX303",
+      "tipo": "vf",
+      "titulo": "Prohibición de custodia compartida con violencia",
+      "enunciado": "El juez de familia puede acordar la custodia compartida aunque exista un proceso penal iniciado contra uno de los progenitores por violencia de género, siempre que el equipo psicosocial emita un informe favorable.",
+      "respuesta": false,
+      "baseLegal": "Art. 92.7 CC",
+      "explicacion": "FALSO. El art. 92.7 CC prohíbe taxativamente acordar la guarda conjunta cuando cualquiera de los progenitores esté incurso en un proceso penal iniciado por atentar contra la vida, integridad física, libertad, integridad moral o libertad e indemnidad sexual del otro cónyuge o de los hijos, o existan indicios fundados de violencia doméstica o de género."
+    },
+    {
+      "id": "EX304",
+      "tipo": "vf",
+      "titulo": "Intangibilidad y excepciones de gravamen de la legítima",
+      "enunciado": "La legítima estricta de los descendientes no admite ningún tipo de gravamen en el Código Civil bajo ninguna circunstancia.",
+      "respuesta": false,
+      "baseLegal": "Arts. 808.3º y 813.2 CC",
+      "explicacion": "FALSO. Aunque la regla general es la intangibilidad cualitativa de la legítima (art. 813 CC), existen excepciones legales y prácticas fundamentales: la sustitución fideicomisaria sobre el tercio de legítima estricta en favor de hijo o descendiente con discapacidad (art. 808.3º CC) y el usufructo universal del cónyuge viudo articulado con *cautela socini*."
+    },
+    {
+      "id": "EX305",
+      "tipo": "plazo",
+      "titulo": "Radar de Plazos de Familia",
+      "enunciado": "Señala la combinación EXACTA de plazos en Derecho de Familia para: (1) presentar la demanda principal tras medidas provisionales previas del art. 771 LEC, (2) pedir complemento de sentencia por omisión de pronunciamiento (art. 215 LEC), (3) prescripción de atrasos de alimentos/IPC (art. 1966 CC) y (4) caducidad de la instancia en primera instancia (art. 237 LEC).",
+      "opciones": [
+        "20 días hábiles · 2 días · 3 años · 1 año",
+        "30 días hábiles · 5 días · 5 años · 2 años",
+        "30 días naturales · 5 días · 4 años · 2 años",
+        "30 días hábiles · 2 días · 5 años · 3 años"
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 771.5, 215 y 237 LEC; art. 1966 CC",
+      "explicacion": "Los 4 números de oro en Familia: 30 días hábiles de vigencia de previas (771.5 LEC), 5 días para complemento de omisiones (215 LEC; frente a 2 días para mera aclaración del art. 214 LEC), 5 años de prescripción para alimentos/atrasos IPC (1966 CC) y 2 años de caducidad en 1ª instancia (1 año en 2ª instancia)."
+    },
+    {
+      "id": "EX306",
+      "tipo": "plazo",
+      "titulo": "Radar de Artículos: Mapa Procesal de Familia",
+      "enunciado": "Empareja en orden exacto el artículo correcto para: (1) desacuerdo sobre el colegio del hijo, (2) riesgo urgente para el menor exento de MASC, (3) medidas provisionales durante una modificación de medidas y (4) incidente previo para declarar un gasto extraordinario no previsto en sentencia.",
+      "opciones": [
+        "Art. 158 CC · Art. 156 CC · Art. 771 LEC · Art. 775 LEC",
+        "Art. 156 CC · Art. 158 CC · Art. 771 LEC · Art. 776.4ª LEC",
+        "Art. 156 CC · Art. 158 CC · Art. 773 LEC (vía 775.3) · Art. 776.4ª LEC",
+        "Art. 770 LEC · Art. 158 CC · Art. 773 LEC (vía 775.3) · Art. 777 LEC"
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 156 y 158 CC; arts. 773, 775.3 y 776.4ª LEC",
+      "explicacion": "Art. 156 CC = desacuerdo de patria potestad (colegio, comunión, viaje); Art. 158 CC = peligro/riesgo urgente del menor (exento de MASC); Art. 773 LEC (por remisión del 775.3) = únicas provisionales posibles en modificación (nunca 771); Art. 776.4ª LEC = incidente declarativo previo (oposición 5 días + vista + auto) para gastos extraordinarios no previstos expresamente."
+    },
+    {
+      "id": "EX307",
+      "tipo": "caso_expres",
+      "titulo": "Flashcard «Cauce + Causa» en Familia",
+      "enunciado": "Pareja no casada en València con un hijo de 9 años. Ruptura conflictiva sin violencia de género. La madre quiere fijar custodia, alimentos y uso de la vivienda con urgencia porque el padre amenaza con matricular al niño mañana en otro colegio y llevárselo a vivir a otra provincia, y además pregunta si puede pedir pensión compensatoria por haberse dedicado a la casa.",
+      "pista": "Separa el procedimiento principal paternofilial (¿MASC? ¿770 + 773?), la vía urgente de protección (¿156 o 158 CC?) y si existe pensión compensatoria sin matrimonio.",
+      "solucion": "1) Principal: MASC obligatorio (LO 1/2025) + Demanda contenciosa de medidas paternofiliales (Cauce: art. 770 + coetáneas art. 773 LEC; Causa: arts. 92, 93, 96 y 146 CC). 2) Urgencia por riesgo inminente de traslado ilícito: medidas urgentes del art. 158 CC (exentas de MASC); si fuera un mero desacuerdo escolar sin peligro, art. 156 CC. 3) Pensión compensatoria (art. 97 CC): NO procede porque no están casados (tampoco art. 1438 CC).",
+      "baseLegal": "Arts. 770 y 773 LEC; arts. 92, 93, 96, 97, 156 y 158 CC; LO 1/2025",
+      "explicacion": "La estrategia profesional clásica de Romero Bella combina '770 + 773' en contenciosos con hijos. Al no existir matrimonio, se excluye la pensión compensatoria del art. 97 CC (pero sí se regulan todas las medidas de hijos por el mismo cauce 770/777). Si hay peligro inminente para el menor, el art. 158 CC actúa como botón de emergencia exento de MASC."
+    },
+    {
+      "id": "EX308",
+      "tipo": "caso_expres",
+      "titulo": "Cálculo Exprés de Legítima (art. 818 CC)",
+      "enunciado": "Don Ernesto fallece viudo en Elche dejando 3 hijos (Ana, Borja y Carlos). Deja bienes por 420.000 € (`relictum`), deudas bancarias y gastos de última enfermedad por 60.000 €, un seguro de vida de 100.000 € a favor de Ana, y en vida donó un piso a Borja que valía 90.000 € al donarlo pero vale 120.000 € al tiempo de la partición. Calcula: (1) base legitimaria, (2) legítima global, (3) legítima estricta por hijo y (4) tercio de libre disposición.",
+      "pista": "Aplica `Relictum − Deudas + Donatum`, decide si entra el seguro de vida y elige la fecha de valoración de la donación (art. 1045 CC).",
+      "solucion": "1) Base legitimaria = 420.000 − 60.000 + 120.000 = 480.000 € (el seguro de vida de 100.000 € queda EXCLUIDO del caudal por nacer *ex novo* ex art. 88 LCS; el piso donado se valora al momento de la partición = 120.000 € ex art. 1045 CC). 2) Legítima global (2/3) = 320.000 €. 3) Legítima estricta (1/3 = 160.000 €) → 53.333,33 € para cada uno de los 3 hijos. 4) Tercio de mejora = 160.000 €; Tercio de libre disposición = 160.000 €.",
+      "baseLegal": "Arts. 808, 818 y 1045 CC; art. 88 LCS",
+      "explicacion": "Fórmula infalible de Duyos: (1) excluye el seguro de vida (nace *ex novo*), (2) resta las deudas al *relictum*, (3) suma el *donatum* valorado al momento de la partición (art. 1045 CC) y (4) divide el resultado entre 3 tercios iguales (estricta, mejora y libre disposición)."
+    }
+  ]
+}

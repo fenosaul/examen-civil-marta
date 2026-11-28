@@ -1,0 +1,751 @@
+{
+  "vagon": 5,
+  "titulo": "Vagón 5 · Cabina del Maquinista",
+  "subtitulo": "Litigación Civil: MASC, Cautelares, Demanda, Audiencia Previa y Juicio",
+  "profesorPrincipal": "Guillermo Duyos Lledó, Rosa Sendra Morera y Pilar Colomer",
+  "preguntas": [
+    {
+      "id": "Q161",
+      "tema": "MASC (LO 1/2025) — Ámbito y excepciones",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Trampa",
+      "enunciado": "Beatriz y Sergio, divorciados en Torrent, discrepan sobre el cambio de colegio de su hija de nueve años y Beatriz pretende promover un expediente de jurisdicción voluntaria por desacuerdo en la patria potestad. Su primo le asegura que ningún expediente de jurisdicción voluntaria exige acudir antes a un MASC. ¿Qué establece la LO 1/2025?",
+      "opciones": [
+        "Su primo acierta por completo, pues todos los expedientes de jurisdicción voluntaria están exentos de MASC sin salvedad alguna.",
+        "Solo se exige MASC previo si el desacuerdo afecta a un riesgo urgente del art. 158 CC, pero nunca en los expedientes de patria potestad.",
+        "Aunque la jurisdicción voluntaria suele estar exceptuada, los desacuerdos en patria potestad y los conyugales sí exigen MASC previo.",
+        "El MASC previo solo sería obligatorio si ambos progenitores estuvieran todavía casados, pero decae una vez dictado el divorcio firme."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 5.2 LO 1/2025 y arts. 85-86 LJV",
+      "explicacion": "La LO 1/2025 exceptúa con carácter general los expedientes de jurisdicción voluntaria del requisito de procedibilidad de MASC, pero introduce dos contraexcepciones clave donde el MASC SÍ es obligatorio: los desacuerdos conyugales/gananciales y los desacuerdos en el ejercicio de la patria potestad. En cambio, las medidas urgentes de protección de menores del art. 158 CC sí están exceptuadas.",
+      "curiosidad": "Trampa predilecta de la LO 1/2025: recuerda la regla del 'sí dentro del no' en jurisdicción voluntaria —exenta en general, pero OBLIGATORIA en desacuerdos conyugales y de patria potestad."
+    },
+    {
+      "id": "Q162",
+      "tema": "MASC (LO 1/2025) — Exclusiones y supuestos exceptuados",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "La mercantil CONSTRUCCIONES CHAPUZA SL consulta en un despacho de Paterna cuatro acciones judiciales distintas que planea presentar la próxima semana en el orden civil. ¿En cuál de los siguientes supuestos resulta jurídicamente obligatorio acreditar el intento previo de MASC bajo la LO 1/2025?",
+      "opciones": [
+        "En una demanda de juicio verbal reclamando 6.400 € por defectos de obra frente a una subcontratista privada domiciliada en Valencia.",
+        "En una demanda de juicio cambiario por impago de un pagaré de 14.000 € aceptado por un promotor privado de la localidad de Alzira.",
+        "En una demanda de tutela sumaria de la posesión frente a un vecino que ha levantado un muro invadiendo una parcela de la sociedad.",
+        "En una demanda civil de reclamación de cantidad por 18.000 € dirigida frente a una empresa municipal perteneciente al sector público."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 4 y 5 LO 1/2025",
+      "explicacion": "La reclamación declarativa civil entre sujetos privados está plenamente sujeta al requisito de procedibilidad MASC. Por el contrario, quedan excluidos del ámbito de la LO 1/2025 los asuntos donde una parte pertenezca al sector público, y están expresamente exceptuados en civil el juicio cambiario, la tutela sumaria de la posesión, la demanda ejecutiva, las cautelares previas y las diligencias preliminares."
+    },
+    {
+      "id": "Q163",
+      "tema": "MASC (LO 1/2025) — Oferta vinculante confidencial",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "REFORMAS TÍO PEPE SL decide remitir directamente por burofax una oferta vinculante confidencial a un cliente de Burjassot para intentar cobrar una factura impagada de 3.800 €, redactándola el propio administrador sin firma ni asistencia de letrado. Rechazada la oferta, ¿cumple correctamente el requisito de procedibilidad?",
+      "opciones": [
+        "Sí, porque en todas las modalidades de MASC reguladas por la LO 1/2025 la intervención de abogado tiene carácter meramente potestativo.",
+        "Sí, ya que el umbral económico a partir del cual resulta preceptiva la asistencia letrada en la oferta vinculante confidencial es 6.000 €.",
+        "No, porque la oferta vinculante confidencial únicamente puede cursarse a través de notario o mediador inscrito en el registro oficial.",
+        "No, porque en la oferta vinculante confidencial la asistencia de abogado resulta preceptiva siempre que la cuantía supere los 2.000 €."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 17 LO 1/2025",
+      "explicacion": "En la modalidad de oferta vinculante confidencial regulada por la LO 1/2025, la asistencia de abogado es preceptiva cuando la cuantía del asunto supera los 2.000 euros (mismo umbral que la postulación del juicio verbal en los arts. 23 y 31 LEC). Al reclamarse 3.800 € sin asistencia letrada, la oferta no cumple válidamente los requisitos legales.",
+      "curiosidad": "Regla mnemotécnica rápida de Duyos: el '2.000 €' manda por partida doble —postulación en Juicio Verbal y abogado obligatorio en oferta vinculante confidencial MASC."
+    },
+    {
+      "id": "Q164",
+      "tema": "MASC (LO 1/2025) — Plazos de terminación y demanda",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "Clara inicia una negociación directa como MASC frente a INSTALACIONES CHISPAZO SL por una instalación fotovoltaica defectuosa en Sagunto. Ambas partes celebran su primera reunión el 10 de mayo, pero los intercambios se estancan sin lograr ningún pacto. ¿Cuándo puede darse por terminado sin acuerdo y qué plazo existe para demandar?",
+      "opciones": [
+        "Al transcurrir 30 días naturales desde la primera reunión celebrada, disponiendo luego de un plazo máximo de seis meses para demandar.",
+        "Al transcurrir 3 meses desde la fecha de la primera reunión mantenida, disponiendo tras la terminación de un plazo de 1 año para demandar.",
+        "Al transcurrir 2 meses desde el envío de la invitación inicial, disponiendo luego de un plazo improrrogable de 20 días hábiles para demandar.",
+        "Al transcurrir 3 meses desde la primera reunión celebrada, disponiendo luego de un plazo máximo de 3 meses para interponer la demanda."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 7 y 10.4 LO 1/2025",
+      "explicacion": "Según la LO 1/2025, el MASC se entiende terminado sin acuerdo: (a) a los 30 días naturales sin reunión, contacto o respuesta a una propuesta concreta; o (b) a los 3 meses desde la fecha de la primera reunión sin alcanzar acuerdo. Una vez finalizado sin acuerdo, la parte dispone de un plazo de 1 año para presentar la demanda cumpliendo el requisito de procedibilidad."
+    },
+    {
+      "id": "Q165",
+      "tema": "MASC (LO 1/2025) — Efectos y fuerza ejecutiva del acuerdo",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Base",
+      "enunciado": "En relación con los efectos sustantivos y ejecutivos de la actividad negociadora previa regulada en la LO 1/2025, señale cuál de las siguientes afirmaciones refleja con exactitud el régimen vigente:",
+      "opciones": [
+        "El acuerdo privado firmado por las partes en cualquier MASC lleva aparejada ejecución directa sin requerir escritura pública ni homologación.",
+        "El inicio de un MASC interrumpe la prescripción, pero exige identidad absoluta de cuantía y peticiones literales en la posterior demanda.",
+        "El inicio del MASC afecta a prescripción y caducidad, exige identidad de objeto y su acuerdo adquiere fuerza ejecutiva vía escritura u homologación.",
+        "El intento previo de MASC nunca suspende plazos sustantivos de caducidad, aunque sí permite despachar ejecución directa con el acta privada."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 5, 7 y 12 LO 1/2025; art. 517 LEC",
+      "explicacion": "El MASC interrumpe la prescripción y suspende la caducidad de acciones, exige identidad de objeto (aunque varíen las pretensiones concretas en la demanda posterior) y, si culmina con acuerdo, este adquiere fuerza ejecutiva mediante su elevación a escritura pública, homologación judicial o certificación registral en los supuestos previstos por la Ley Hipotecaria."
+    },
+    {
+      "id": "Q166",
+      "tema": "Diligencias Preliminares — Finalidad y supuestos",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "Una comunidad de propietarios de València quiere demandar a CONSTRUCCIONES CHAPUZA SL y su abogado plantea dos peticiones como diligencias preliminares del art. 256 LEC: exigir la exhibición de la póliza de seguro de responsabilidad civil de la promotora y tomar declaración testifical al jefe de obra porque emigra definitivamente a Australia. ¿Qué procede?",
+      "opciones": [
+        "Ambas peticiones encajan plenamente en el art. 256 LEC, ya que las diligencias preliminares permiten tanto exhibir pólizas como anticipar testigos.",
+        "Solo procede como diligencia preliminar la exhibición de la póliza de seguro RC, pues estas diligencias no sirven para anticipar pruebas.",
+        "Solo procede la declaración del jefe de obra por urgencia manifiesta, ya que las pólizas de seguro privado únicamente se piden con la demanda.",
+        "Ninguna de las dos peticiones es admisible como diligencia preliminar, debiendo acudirse en ambos casos al trámite de aseguramiento de prueba."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 256.1.5º y 293 LEC",
+      "explicacion": "Las diligencias preliminares tienen por finalidad preparar el juicio averiguando legitimación, capacidad o documentos taxativos —entre ellos, la exhibición del contrato de seguro de responsabilidad civil (art. 256.1.5º LEC)—, pero NUNCA sirven para practicar pruebas anticipadamente. Para el testigo que se marcha al extranjero debe solicitarse prueba anticipada (arts. 293-296 LEC).",
+      "curiosidad": "Duyos insiste siempre en el ejemplo del testigo que se muda definitivamente al Himalaya: eso es prueba anticipada (art. 293), jamás diligencia preliminar."
+    },
+    {
+      "id": "Q167",
+      "tema": "Diligencias Preliminares — Competencia territorial",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Trampa",
+      "enunciado": "Una firma valenciana titular de una patente registrada pretende solicitar diligencias preliminares de averiguación de origen y redes de distribución por infracción de propiedad industrial (art. 256.1.7º LEC) frente a un distribuidor domiciliado en Castellón, siendo competente para la futura demanda el Juzgado de lo Mercantil de València. ¿Qué órgano es competente?",
+      "opciones": [
+        "El Juzgado competente para conocer de la futura demanda, al operar la excepción legal prevista para los números 6º a 9º del art. 256.1 LEC.",
+        "El Juzgado del domicilio del requerido en Castellón, al regir sin excepción alguna la regla general de fuero del requerido del art. 257 LEC.",
+        "Cualquiera de los dos órganos a libre elección del solicitante, porque el art. 257 LEC establece un fuero electivo concurrente en propiedad industrial.",
+        "El Juzgado del domicilio del solicitante en València únicamente si presta una caución doble a la ordinaria y se somete antes a mediación."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 257.1 LEC",
+      "explicacion": "La regla general del art. 257.1 LEC atribuye competencia para las diligencias preliminares al tribunal del domicilio de la persona requerida. Sin embargo, para los supuestos de los números 6º a 9º del art. 256.1 (intereses colectivos, propiedad intelectual e industrial y leyes especiales), la competencia corresponde excepcionalmente al tribunal competente para conocer de la demanda determinada."
+    },
+    {
+      "id": "Q168",
+      "tema": "Diligencias Preliminares — Caución, plazos y recursos",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "El Juzgado estima mediante auto la solicitud de diligencias preliminares presentada por un socio minoritario de Alzira para exhibición de cuentas (art. 256.1.4º LEC) y fija una caución de 1.500 €. ¿En qué plazo debe prestar la caución, de qué plazo dispone para demandar tras practicarlas y qué recurso cabe contra dicho auto?",
+      "opciones": [
+        "Caución en 5 días, demanda en 20 días desde el auto acordándolas, y recurso de apelación directa contra el auto que las estima.",
+        "Caución en 10 días, demanda en 2 meses desde su finalización, y recurso de reposición previo contra el auto que acuerda su práctica.",
+        "Caución en 3 días, demanda en 20 días desde su práctica, y recurso de apelación sin efectos suspensivos frente al auto concesorio.",
+        "Caución en 3 días, demanda en 1 mes desde su finalización, siendo irrecurrible el auto que las acuerda y apelable solo el denegatorio."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 256.3 y 258.2-3 LEC",
+      "explicacion": "Acordadas las diligencias preliminares, el solicitante debe prestar la caución en 3 días (si no, se archivan las actuaciones) y presentar la demanda en el plazo de 1 mes desde la terminación de las diligencias (si no, pierde la caución en favor del requerido). Además, conforme al art. 258.2 LEC, el auto que las acuerda es irrecurrible (el requerido podrá oponerse en 5 días), mientras que contra el auto denegatorio cabe apelación."
+    },
+    {
+      "id": "Q169",
+      "tema": "Diligencias Preliminares — Oposición y negativa del requerido",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Base",
+      "enunciado": "En el régimen de las diligencias preliminares de los arts. 260 y 261 LEC, ¿qué plazo tiene el requerido para oponerse y qué medidas coercitivas puede adoptar el tribunal ante su negativa injustificada a cumplir lo acordado?",
+      "opciones": [
+        "Oposición en 10 días hábiles; ante su negativa, el juez únicamente puede imponer una multa coercitiva sin extraer consecuencias probatorias.",
+        "Oposición en 5 días desde la citación; ante su negativa, cabe tener por ciertas cuentas o hechos y acordar entrada y registro por documentos.",
+        "Oposición en 3 días desde el requerimiento; ante su negativa, el procedimiento queda sobreseído y el actor debe acudir al juicio ordinario.",
+        "Oposición en 5 días sin traslado al solicitante; ante su negativa, el tribunal dicta directamente sentencia condenatoria sobre el fondo civil."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 260 y 261 LEC",
+      "explicacion": "El requerido dispone de 5 días para formular oposición (con 5 días de impugnación para el solicitante, art. 260 LEC). Si el requerido no atiende injustificadamente el requerimiento, el art. 261 LEC prevé medidas severas y proporcionadas: tener por respondidas afirmativamente las preguntas, acordar la entrada y registro para ocupar títulos/documentos o cosas, o tener por ciertos los datos y cuentas presentados por el solicitante."
+    },
+    {
+      "id": "Q170",
+      "tema": "Prueba Anticipada (arts. 293-296 LEC)",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "Antes de interponer una demanda de responsabilidad civil en Gandia, el letrado de la actora solicita prueba anticipada para interrogar a un perito testigo octogenario en estado de salud muy delicado. El futuro demandado intenta frenar la práctica planteando declinatoria de competencia territorial. ¿Qué dispone la LEC sobre competencia y vigencia de la prueba?",
+      "opciones": [
+        "La declinatoria suspende la prueba anticipada durante 10 días y, una vez practicada, la demanda debe presentarse en el plazo de 1 mes.",
+        "Cabe declinatoria en el plazo de 5 días, y la prueba anticipada conservará su valor probatorio siempre que se demande en 20 días hábiles.",
+        "El tribunal controla de oficio su competencia sin que quepa declinatoria, y la demanda debe presentarse en 2 meses o perderá su valor.",
+        "El tribunal no controla su competencia hasta la contestación, y la prueba anticipada mantiene eficacia indefinida sin límite temporal alguno."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 293.2, 294 y 295.3 LEC",
+      "explicacion": "En la prueba anticipada solicitada antes de la iniciación del proceso, el tribunal vigila de oficio su jurisdicción y competencia objetiva y territorial, sin que resulte admisible la declinatoria (art. 293.2 LEC). Además, la prueba practicada perderá su valor probatorio si no se interpone la demanda en el plazo de 2 meses desde su práctica, salvo fuerza mayor o causa análoga (art. 295.3 LEC).",
+      "curiosidad": "Trío de oro para no fallar plazos preparatorios: Diligencias Preliminares = 1 mes · Prueba Anticipada = 2 meses · Aseguramiento y Cautelares previas = 20 días."
+    },
+    {
+      "id": "Q171",
+      "tema": "Aseguramiento de la Prueba (arts. 297-298 LEC)",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "Un propietario de Xàtiva descubre que PROMOCIONES GOTERA Y HUMEDAD SL va a demoler en 48 horas el forjado defectuoso de la terraza donde radica la causa de las filtraciones, antes de que pueda interponerse la demanda. Solicita una medida de aseguramiento de prueba del art. 297 LEC. ¿Cómo se tramita y en qué plazo debe demandar?",
+      "opciones": [
+        "No practica la prueba sino que preserva su fuente; puede acordarse sin audiencia por providencia si hay riesgo, exigiendo demanda en 20 días.",
+        "Practica el reconocimiento judicial completo antes del juicio; exige siempre vista contradictoria previa y obliga a demandar en 2 meses.",
+        "Preserva la fuente probatoria mediante auto siempre apelable; permite acordar la medida sin caución y exige presentar demanda en 1 mes.",
+        "Equivale a una diligencia preliminar urgente de exhibición; exige caución en 3 días y su inacción únicamente conlleva la pérdida del depósito."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 297 y 298 LEC",
+      "explicacion": "A diferencia de la prueba anticipada (donde la prueba se practica), el aseguramiento de prueba (arts. 297-298 LEC) se limita a conservar y preservar el objeto o fuente de prueba. Aunque la regla general es la audiencia previa (resolviendo por auto irrecurrible), ante riesgo de destrucción puede acordarse sin audiencia mediante providencia. Si se adopta antes del proceso, la demanda debe presentarse en 20 días, o se alzará de oficio con condena en costas y daños y perjuicios."
+    },
+    {
+      "id": "Q172",
+      "tema": "Medidas Cautelares — Principio dispositivo, legitimación y catálogo",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "En un pleito ordinario en Alzira, la actora reclama 95.000 € a REFORMAS TÍO PEPE SL y a su aparejador. Ningún demandado reconviene. Al ver indicios de vaciamiento patrimonial, el juez valora embargar de oficio una nave, mientras el aparejador codemandado solicita una anotación preventiva de inicio de MASC. Conforme a los arts. 721 y 727 LEC, ¿qué es correcto?",
+      "opciones": [
+        "El juez puede acordar el embargo de oficio ante fraude acreditado, pero el aparejador carece de legitimación al no ser actor reconvencional.",
+        "El juez no puede actuar de oficio, aunque cualquier codemandado sí puede pedir medidas cautelares frente a otro codemandado sin reconvenir.",
+        "Tanto el juez de oficio como el aparejador están habilitados, si bien el art. 727 LEC contiene un catálogo cerrado que excluye el MASC.",
+        "El juez nunca puede acordar cautelares de oficio ni el aparejador pedirlas sin reconvenir; el catálogo abierto del art. 727 sí incluye el MASC."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 721 y 727 LEC (reformas RDL 6/2023 y LO 1/2025)",
+      "explicacion": "El art. 721 LEC consagra el principio dispositivo estricto: las medidas cautelares NUNCA pueden acordarse de oficio y solo pueden solicitarlas el actor principal o el actor reconvencional. Por su parte, el art. 727 LEC recoge un catálogo abierto de medidas específicas que, tras la LO 1/2025, incluye expresamente la anotación preventiva de inicio de un MASC (además de arbitrajes y litigios extranjeros).",
+      "curiosidad": "El RDL 6/2023 remachó en el art. 721 LEC el principio dispositivo absoluto, y la LO 1/2025 añadió al art. 727 la anotación preventiva de inicio de MASC."
+    },
+    {
+      "id": "Q173",
+      "tema": "Medidas Cautelares — Presupuestos y proposición de prueba",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Base",
+      "enunciado": "Respecto a los presupuestos materiales exigidos por el art. 728 LEC para adoptar medidas cautelares y al momento procesal de proposición probatoria del solicitante del art. 732.2 LEC, señale la opción jurídicamente exacta:",
+      "opciones": [
+        "Exigen periculum in mora y fumus boni iuris, siendo la caución facultativa si se acredita insolvencia; la prueba puede proponerse en la vista.",
+        "El requisito más decisivo es la prueba plena del derecho sustantivo, y la caución se presta únicamente después de ejecutarse el embargo.",
+        "Requieren periculum in mora, fumus boni iuris y caución previa, pero el solicitante puede reservar nuevos medios de prueba para la vista oral.",
+        "Exigen periculum in mora, fumus boni iuris y caución previa efectiva, precluyendo en el escrito de solicitud la proposición de prueba del actor."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 728, 732.2 y 737 LEC",
+      "explicacion": "Los tres presupuestos acumulativos del art. 728 LEC son: (1) peligro por la mora procesal (periculum in mora, el más determinante para el éxito de la medida); (2) apariencia de buen derecho (fumus boni iuris); y (3) ofrecimiento y prestación previa y efectiva de caución (art. 737 LEC). Además, ex art. 732.2 LEC, para el solicitante precluye en el propio escrito de solicitud la proposición de todos los medios de prueba."
+    },
+    {
+      "id": "Q174",
+      "tema": "Medidas Cautelares previas — Coordinación con MASC",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Trampa",
+      "enunciado": "Una empresa suministradora de Elche teme que su deudor venda mañana su única nave industrial, por lo que solicita embargo preventivo como medida cautelar previa antes incluso de iniciar el MASC obligatorio. Concedida la medida, inicia el MASC al quinto día. ¿Qué exige la LO 1/2025 y cómo opera el plazo de 20 días del art. 730 LEC?",
+      "opciones": [
+        "Las cautelares previas exigen acreditar MASC ya concluido, por lo que el Juzgado debe inadmitir la solicitud hasta transcurrir los 30 días.",
+        "Las cautelares previas no exigen MASC previo; al iniciarse el MASC después, el plazo de 20 días se suspende y se reanuda al concluir sin acuerdo.",
+        "Las cautelares previas están exentas de MASC, pero el plazo de 20 días para demandar es de caducidad absoluta y jamás se suspende por el MASC.",
+        "Si se piden antes del MASC, el plazo de 20 días para presentar la demanda queda sustituido automáticamente por el plazo general de 1 año."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 730.2 LEC y arts. 5.3 y 7 LO 1/2025",
+      "explicacion": "Las medidas cautelares previas a la demanda están expresamente exceptuadas del requisito de procedibilidad MASC (art. 5.3 LO 1/2025). Para evitar que el trámite obligatorio del MASC haga caducar la medida del art. 730.2 LEC, el art. 7 LO 1/2025 coordina ambos plazos: si la medida se adopta antes de iniciar el MASC, el plazo de 20 días se suspende durante la negociación y se reanuda tras finalizar sin acuerdo (y si se adopta durante el MASC, los 20 días corren desde su terminación sin acuerdo).",
+      "curiosidad": "Pregunta estrella 2026/2027: Duyos dedicó diapositiva específica a la coordinación entre los 20 días de cautelares previas (art. 730) y la suspensión del art. 7 LO 1/2025."
+    },
+    {
+      "id": "Q175",
+      "tema": "Medidas Cautelares — Tramitación inaudita parte y oposición",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "Acreditando razones de urgencia extrema y riesgo cierto de frustrar el buen fin del embargo, un Juzgado de València acuerda inaudita parte la intervención judicial de ingresos de EXCLUSIVAS DEL LADRILLO LEVANTINO SL. Recibida la notificación del auto, el letrado de la mercantil quiere impugnarlo. ¿Qué vía procesal corresponde?",
+      "opciones": [
+        "Formular escrito de oposición a la medida cautelar dentro del plazo de 20 días desde la notificación del auto, pues no cabe recurso directo.",
+        "Interponer recurso de apelación directo ante la Audiencia Provincial en el plazo de 20 días con efectos suspensivos de la intervención.",
+        "Interponer recurso de reposición en el plazo de 5 días ante el mismo juez denunciando vulneración de su derecho de audiencia previa.",
+        "Formular oposición en el plazo de 10 días hábiles junto con una declinatoria de jurisdicción para provocar la suspensión inmediata."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 733.2 y 739 LEC",
+      "explicacion": "Cuando concurren razones de urgencia o la audiencia previa puede comprometer el buen fin de la medida, el tribunal puede acordarla sin oír al demandado (art. 733.2 LEC). Contra dicho auto NO cabe recurso alguno, abriéndose exclusivamente la vía de la oposición del demandado en el plazo de 20 días contados desde la notificación del auto (art. 739 LEC)."
+    },
+    {
+      "id": "Q176",
+      "tema": "Medidas Cautelares — Recurso tras vista y ejecución",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "Celebrada la vista contradictoria de medidas cautelares en un Juzgado de Alicante, el tribunal dicta auto acordando el embargo preventivo de dos locales comerciales previa prestación de una caución de 10.000 €. La parte demandada pretende recurrir el auto para paralizar la traba. ¿Qué efectos tiene el recurso y cómo se ejecuta la medida?",
+      "opciones": [
+        "Cabe recurso de apelación con efectos suspensivos automáticos, y el actor deberá presentar demanda ejecutiva aparte tras prestar caución.",
+        "El auto adoptado tras la vista es irrecurrible por razones de urgencia, ejecutándose la traba a instancia de parte mediante escrito separado.",
+        "Cabe recurso de apelación sin efectos suspensivos, y una vez prestada y aceptada la caución, el tribunal procede a su ejecución de oficio.",
+        "Cabe recurso de reposición previo con suspensión cautelar, y la ejecución corresponde siempre al LAJ una vez firme la resolución judicial."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 735.2 y 738.1 LEC",
+      "explicacion": "Contra el auto que acuerda medidas cautelares tras la audiencia previa del demandado cabe recurso de apelación, pero SIN efectos suspensivos (art. 735.2 LEC), precisamente para no vaciar de eficacia la tutela cautelar. Además, una vez prestada la caución fijada, el art. 738.1 LEC ordena proceder de oficio a su inmediato cumplimiento sin necesidad de demanda ejecutiva."
+    },
+    {
+      "id": "Q177",
+      "tema": "Medidas Cautelares — Caución sustitutoria",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Base",
+      "enunciado": "En relación con la caución sustitutoria prevista en los arts. 746 y 747 LEC para alzar o impedir una medida cautelar que restringe gravemente la actividad patrimonial del afectado, ¿quién está legitimado para solicitarla y qué recurso cabe contra el auto que la resuelve?",
+      "opciones": [
+        "Puede solicitarla el demandado o el juez de oficio, y contra el auto resolutorio cabe recurso de apelación sin efectos suspensivos.",
+        "Puede solicitarla únicamente aquel frente a quien se pidió o acordó la medida, y la resolución judicial que decida sobre ella es irrecurrible.",
+        "Puede solicitarla indistintamente el actor o el demandado, y contra el auto que la deniega cabe únicamente recurso de reposición en 5 días.",
+        "Puede solicitarla solo el demandado antes de la vista cautelar, y el auto denegatorio resulta apelable en un solo efecto ante la Audiencia."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 746 y 747.2 LEC",
+      "explicacion": "La caución sustitutoria solo puede solicitarla el sujeto pasivo frente a quien se hubiera solicitado o acordado la medida cautelar (art. 746 LEC), ofreciendo garantía suficiente que asegure el efectivo cumplimiento de la eventual sentencia estimatoria. Conforme al art. 747.2 LEC, contra el auto que resuelva sobre la caución sustitutoria NO cabe recurso alguno."
+    },
+    {
+      "id": "Q178",
+      "tema": "Demanda — Órgano judicial, mayores de 70 años y hecho MASC",
+      "profesor": "Rosa Sendra Morera",
+      "dificultad": "Examen",
+      "enunciado": "Doña Amparo, de 74 años y vecina de Xàtiva, interpone en 2026 una demanda de juicio ordinario reclamando 26.000 € por incumplimiento de un contrato de rehabilitación. Conforme a las reformas del RDL 6/2023 y la LO 1/2025, ¿qué particularidades deben reflejarse en su demanda y tramitación?",
+      "opciones": [
+        "Se encabeza ante la Sección Civil del Tribunal de Instancia, incluye hecho previo MASC y conlleva preferencia, lenguaje claro y facilitador.",
+        "Se encabeza ante el Juzgado de Primera Instancia tradicional, exime del hecho previo MASC por edad y solo permite ayuda de un procurador.",
+        "Se encabeza ante la Sección Civil del Tribunal de Instancia, sustituye los fundamentos jurídicos y exime de aportar documentos con la demanda.",
+        "Se encabeza ante el Juzgado Decano en turno especial, exige edad superior a 75 años para tramitación preferente e impide persona de confianza."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 7 bis / 7 LEC (RDL 6/2023), art. 399.3 p. 2º LEC y LO 1/2025",
+      "explicacion": "Tras la LO 1/2025, el encabezamiento se dirige a la 'Sección Civil del Tribunal de Instancia' y los hechos deben incorporar obligatoriamente un hecho previo describiendo la actividad negociadora MASC (art. 399.3 p. 2º LEC). Además, la reforma del RDL 6/2023 refuerza la protección procesal de las personas mayores —con tramitación preferente a partir de los 70 años (o 80 en ciertos supuestos, destacando los apuntes de Sendra los mayores de 70 años con preferencia, lenguaje claro, facilitador y persona de confianza)—.",
+      "curiosidad": "Rosa Sendra remarca en sus modelos 2026/2027 el nuevo encabezamiento ('A LA SECCIÓN CIVIL DEL TRIBUNAL DE INSTANCIA') y el 'HECHO PREVIO' obligatorio sobre el MASC."
+    },
+    {
+      "id": "Q179",
+      "tema": "Demanda — Preclusión de hechos y títulos (art. 400 LEC)",
+      "profesor": "Rosa Sendra Morera",
+      "dificultad": "Examen",
+      "enunciado": "Una sociedad de Vila-real demandó la resolución de un contrato de suministro alegando incumplimiento esencial y su demanda fue desestimada por sentencia firme. Meses después, presenta nueva demanda pidiendo la anulabilidad del mismo contrato por dolo basándose en correos electrónicos que ya obraban en su poder antes del primer pleito. ¿Es viable esta segunda demanda?",
+      "opciones": [
+        "Sí, porque la acción de resolución por incumplimiento y la de anulabilidad por dolo tienen distinta causa jurídica y jamás se solapan.",
+        "Sí, siempre que la sociedad actora acredite que no mencionó aquellos correos en el primer procedimiento para simplificar la estrategia procesal.",
+        "No, pero únicamente si el primer pleito se hubiera tramitado como juicio verbal, ya que en el juicio ordinario cabe reservar títulos jurídicos.",
+        "No, porque la regla de eventualidad del art. 400 LEC obliga a alegar todos los hechos y títulos conocidos, cubriéndolos la cosa juzgada."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 400 LEC",
+      "explicacion": "El art. 400 LEC impone la carga de alegar en la demanda cuantos hechos y fundamentos o títulos jurídicos resulten conocidos o puedan invocarse al interponerla, prohibiendo reservarlos para un proceso ulterior. A efectos de litispendencia y cosa juzgada, los hechos y títulos aducidos en el segundo pleito se consideran los mismos que los alegados en el primero si hubiesen podido invocarse en este.",
+      "curiosidad": "El art. 400 LEC es el 'dispara toda la munición a la vez': por eso en el suplico de la demanda se acumulan peticiones subsidiarias debidamente separadas."
+    },
+    {
+      "id": "Q180",
+      "tema": "Demanda — Admisión, inadmisión y subsanabilidad",
+      "profesor": "Rosa Sendra Morera",
+      "dificultad": "Base",
+      "enunciado": "Respecto al control de admisión de la demanda civil tras la LO 1/2025, la aportación de la acreditación del MASC (art. 264.4º LEC) y el principio de subsanabilidad del art. 231 LEC, indique cuál de las siguientes afirmaciones es correcta:",
+      "opciones": [
+        "El LAJ puede inadmitir directamente por decreto toda demanda que carezca de acreditación MASC o que presente falta de legitimación de fondo.",
+        "Tanto la falta de jurisdicción como la falta de poder del procurador son siempre defectos subsanables por el juez en el plazo de diez días.",
+        "Admite el LAJ por decreto, pero solo el juez puede inadmitir por auto en causas tasadas como falta de MASC; poder y firma son subsanables.",
+        "El juez puede inadmitir a limine por auto la demanda siempre que aprecie a primera vista que la pretensión sustantiva carece de viabilidad."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 231, 264.4º, 266, 403.2, 404 y 439.8 LEC",
+      "explicacion": "La admisión de la demanda corresponde al LAJ mediante Decreto, mientras que la inadmisión es competencia exclusiva del Juez por Auto (arts. 404 y 403 LEC) y únicamente por causas legalmente tasadas —como la omisión de acreditación/declaración responsable de MASC (arts. 264.4º, 403.2 y 439.8) o documentos especiales del art. 266—, nunca a limine por razones de fondo. Defectos como poder, firma, litisconsorcio o cuantificación son subsanables (art. 231); capacidad, jurisdicción y competencia imperativa son insubsanables."
+    },
+    {
+      "id": "Q181",
+      "tema": "Demanda — Anuncio y aportación de dictámenes periciales",
+      "profesor": "Rosa Sendra Morera",
+      "dificultad": "Examen",
+      "enunciado": "En un procedimiento por humedades en un edificio de Sagunto, la comunidad demandante no logra tener listo el informe de su arquitecto al redactar la demanda, por lo que lo anuncia expresamente conforme al art. 337.1 LEC. ¿Cuál es el plazo límite legal para aportarlo según se trate de juicio ordinario o de juicio verbal?",
+      "opciones": [
+        "Hasta el mismo día del acto del juicio en ordinario, y hasta 5 días antes de la vista en el juicio verbal.",
+        "Al menos 5 días antes de iniciarse la Audiencia Previa en juicio ordinario, y en el plazo de 30 días en el juicio verbal.",
+        "Al menos 10 días antes de la Audiencia Previa en juicio ordinario, y dentro de los 15 días siguientes a la demanda en el verbal.",
+        "Dentro de los 20 días siguientes a la contestación en juicio ordinario, y en el plazo de 5 días tras la contestación en el verbal."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 265 y 337.1 LEC",
+      "explicacion": "Los documentos y dictámenes periciales de fondo deben aportarse con la demanda o contestación (art. 265 LEC). Si no es posible, el art. 337.1 LEC permite anunciarlos y aportarlos en cuanto se disponga de ellos y, en todo caso, cinco días antes de iniciarse la Audiencia Previa en el juicio ordinario o en el plazo de treinta días desde la presentación de la demanda o contestación en el juicio verbal."
+    },
+    {
+      "id": "Q182",
+      "tema": "Demanda — Documentos tardíos, resoluciones decisivas y multas",
+      "profesor": "Rosa Sendra Morera",
+      "dificultad": "Trampa",
+      "enunciado": "Finalizado el acto del juicio ordinario en València y encontrándose los autos en plazo para dictar sentencia, la actora aporta una sentencia firme recién notificada por la Audiencia Provincial que es decisiva para el pleito; simultáneamente, la demandada intenta aportar un albarán antiguo conocido desde el inicio simulando desconocimiento. ¿Cómo procede el tribunal?",
+      "opciones": [
+        "Inadmite ambos documentos por haber concluido la fase probatoria, imponiendo a las dos partes una multa idéntica de 120 a 600 €.",
+        "Admite ambos documentos en aras de la tutela judicial efectiva, concediendo traslado común de 5 días para alegaciones antes de sentenciar.",
+        "Admite la sentencia firme pero solo si es anterior al juicio, e inadmite el albarán imponiendo a la demandada una multa de 180 a 300 €.",
+        "Admite la resolución judicial decisiva incluso en plazo para sentencia, e inadmite el albarán con multa por mala fe de 180 a 1.200 €."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 270.2 y 271.2 LEC",
+      "explicacion": "El art. 271.2 LEC excepciona la regla preclusiva permitiendo aportar sentencias o resoluciones judiciales o administrativas dictadas o notificadas en fecha no anterior al momento de formular conclusiones, siempre que puedan resultar condicionantes o decisivas, incluso dentro del plazo para dictar sentencia. En cambio, aportar documentos tardíos con ánimo dilatorio o mala fe procesal conlleva su inadmisión y multa de 180 a 1.200 € (art. 270.2 LEC).",
+      "curiosidad": "Escala de multas LEC para memorizar de menor a mayor: interrogatorio incomparecencia (180–300 €) · hechos nuevos mala fe (120–600 €) · documentos tardíos mala fe (180–1.200 €)."
+    },
+    {
+      "id": "Q183",
+      "tema": "Demanda — Litispendencia y ampliación (mutatio libelli)",
+      "profesor": "Rosa Sendra Morera",
+      "dificultad": "Examen",
+      "enunciado": "Presentada y admitida a trámite una demanda de juicio ordinario frente a REFORMAS TÍO PEPE SL por defectos de obra en Paterna, el abogado de la actora descubre, cinco días antes de que venza el plazo de contestación y sin que la mercantil haya contestado aún, que también debe demandar al arquitecto técnico. ¿Puede ampliar la demanda?",
+      "opciones": [
+        "Sí, porque el art. 401 LEC permite ampliar la demanda para acumular nuevas acciones o dirigirla contra nuevos demandados antes de contestar.",
+        "No, porque desde la interposición de la demanda admitida rige sin excepción alguna la prohibición absoluta de mutatio libelli del art. 412 LEC.",
+        "Sí, pero únicamente si REFORMAS TÍO PEPE SL presta consentimiento expreso por escrito y el actor desiste parcialmente de la primera acción.",
+        "No, debiendo esperar obligatoriamente a la Audiencia Previa para introducir nuevos codemandados mediante las alegaciones complementarias."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 401, 410 y 412 LEC",
+      "explicacion": "Aunque la litispendencia (desde la interposición si resulta admitida, art. 410) prohíbe alterar lo que sea objeto principal del pleito (prohibición de mutatio libelli, art. 412), la LEC prevé excepciones tasadas: entre ellas, la ampliación de la demanda antes de la contestación para acumular nuevas acciones o dirigirla contra nuevos demandados (art. 401.2 LEC), reiniciándose entonces el plazo para contestar."
+    },
+    {
+      "id": "Q184",
+      "tema": "Demanda — Hechos nuevos o de nueva noticia (art. 286 LEC)",
+      "profesor": "Rosa Sendra Morera",
+      "dificultad": "Examen",
+      "enunciado": "Ya celebrada la Audiencia Previa en un pleito de construcción en Dénia, se produce el desprendimiento del balcón objeto del litigio (hecho posterior decisivo); en respuesta, el demandado presenta otro escrito invocando como 'hecho nuevo' una reunión que conocía desde hacía dos años solo para retrasar la vista. ¿Qué establece el art. 286 LEC?",
+      "opciones": [
+        "Impide alegar hechos posteriores una vez cerrada la Audiencia Previa, debiendo promoverse un segundo juicio por los daños sobrevenidos.",
+        "Admite el hecho nuevo sobrevenido, pero la alegación maliciosa del demandado carece de sanción económica y solo conlleva imposición de costas.",
+        "Admite el escrito de hechos nuevos relevantes antes del plazo para sentenciar, y castiga la mala fe o ánimo dilatorio con multa de 120 a 600 €.",
+        "Admite únicamente hechos desconocidos de fecha anterior a la demanda, castigando el ánimo dilatorio con una multa fija de 180 a 1.200 €."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 286 LEC",
+      "explicacion": "El escrito de ampliación de hechos (art. 286 LEC) constituye una excepción legal a la mutatio libelli que permite alegar hechos de relevancia para la decisión del pleito ocurridos o conocidos tras los actos de alegación y antes de comenzar el plazo para dictar sentencia. Si el tribunal aprecia ánimo dilatorio o mala fe procesal al invocarlo, podrá imponer al responsable una multa de 120 a 600 euros (art. 286.4 LEC)."
+    },
+    {
+      "id": "Q185",
+      "tema": "Contestación y Rebeldía (arts. 496-501 LEC)",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Examen",
+      "enunciado": "Emplazada en un juicio ordinario en València, CONSTRUCCIONES CHAPUZA SL deja transcurrir los 20 días sin personarse y es declarada en rebeldía. Dos meses después, cuando ya se ha celebrado la Audiencia Previa y señalado el juicio, se persona con abogado y procurador exigiendo que le notifiquen las resoluciones dictadas entretanto y se le abra plazo para contestar. ¿Qué procede?",
+      "opciones": [
+        "Se le tiene por personada sin retrotraer actuaciones, pues tras la rebeldía solo se notifica dicha resolución y la sentencia final del proceso.",
+        "Al haberse personado antes del acto del juicio, se retrotraen las actuaciones al trámite de contestación previa imposición de las costas causadas.",
+        "Se rechaza su personación porque la rebeldía es irreversible y equivale en todo proceso ordinario a un allanamiento tácito a la demanda.",
+        "Se le notifican de nuevo todas las resoluciones intermedias y se le concede un plazo extraordinario de 10 días para proponer nueva prueba."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 496.2, 497 y 499 LEC",
+      "explicacion": "La declaración de rebeldía no equivale a allanamiento ni admisión de hechos salvo casos legalmente tasados (como tercerías o ciertos desahucios). Una vez notificada la resolución que declara la rebeldía, no se lleva a cabo ninguna otra notificación salvo la de la resolución que ponga fin al proceso (art. 497 LEC). El rebelde puede personarse en cualquier momento, pero sin que puedan retrotraerse las actuaciones (art. 499 LEC).",
+      "curiosidad": "Matiz clásico de examen de Colomer y Sendra: el rebelde que comparece tarde 'sube al tren en marcha' (art. 499 LEC), pero nunca hace dar marcha atrás al tren."
+    },
+    {
+      "id": "Q186",
+      "tema": "Declinatoria — Plazo, suspensión y efectos (arts. 63-65 LEC)",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Examen",
+      "enunciado": "Una sociedad de Castellón es emplazada en un juicio ordinario (plazo de 20 días) el día 3 de noviembre. Su abogada comprueba que el contrato litigioso incluye una cláusula válida de sumisión a arbitraje ante el Tribunal Arbitral de Valencia (TAV). ¿Cómo debe denunciarlo, suspende el plazo para contestar y qué efecto tiene su estimación?",
+      "opciones": [
+        "Debe proponer declinatoria dentro de los 20 días de contestación sin efecto suspensivo, acordándose la remisión del expediente al TAV.",
+        "Debe denunciarlo como excepción procesal en la contestación a la demanda, acordándose en la Audiencia Previa un emplazamiento por 10 días.",
+        "Debe proponer declinatoria en los 10 primeros días del plazo, que suspende la contestación, y su estimación acuerda el sobreseimiento.",
+        "Debe proponer declinatoria en los 5 primeros días del plazo, con traslado de 10 días al actor, remitiendo los autos al Juzgado de lo Mercantil."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 63, 64 y 65.2 LEC",
+      "explicacion": "La declinatoria (arts. 63-65 LEC) es el cauce obligatorio para denunciar falta de jurisdicción, competencia o sometimiento a arbitraje o mediación. Debe proponerse dentro de los 10 primeros días del plazo para contestar (tanto en ordinario como en verbal), suspende el plazo para contestar, da traslado de 5 días y se resuelve por auto en 5 días. Si se estima por arbitraje o falta de jurisdicción, el tribunal se abstiene y acuerda el sobreseimiento (mientras que en competencia territorial remite los autos con emplazamiento de 10 días).",
+      "curiosidad": "Regla fácil para la declinatoria (art. 65 LEC): falta de jurisdicción/arbitraje/mediación = fin del camino (sobreseimiento); incompetencia territorial = cambio de vía (remisión con emplazamiento en 10 días)."
+    },
+    {
+      "id": "Q187",
+      "tema": "Intervención provocada (art. 14 LEC)",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Trampa",
+      "enunciado": "Demandada una promotora de Alicante por filtraciones en la cubierta, solicita dentro del plazo para contestar la llamada al proceso de la subcontratista de impermeabilización al amparo de la DA 7ª LOE y el art. 14 LEC. El tercero comparece y finalmente la sentencia le absuelve por completo. ¿Cómo operó el plazo y quién asume las costas del tercero?",
+      "opciones": [
+        "La solicitud no suspendió el plazo para contestar, dio audiencia al actor por 5 días y las costas del tercero absuelto las paga el demandante.",
+        "La solicitud suspendió el plazo para contestar, dio audiencia al actor por 5 días y nunca cabe condena en costas respecto del tercero llamado.",
+        "La solicitud debió formularse en los 10 primeros días igual que la declinatoria, y las costas del tercero absuelto se reparten por mitad.",
+        "La solicitud suspendió el plazo para contestar con audiencia al actor por 10 días, y al absolverse al tercero sus costas recaen sobre el solicitante."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 14.2 LEC y DA 7ª LOE",
+      "explicacion": "En la intervención provocada a instancia del demandado (art. 14.2 LEC), la solicitud se presenta dentro del plazo para contestar a la demanda, suspende dicho plazo y da audiencia al demandante por 10 días. Si la sentencia acaba absolviendo al tercero llamado al proceso, las costas generadas por su intervención se impondrán al demandado que solicitó su llamamiento (art. 14.2.5ª LEC)."
+    },
+    {
+      "id": "Q188",
+      "tema": "Contestación — Excepciones materiales excluyentes",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Base",
+      "enunciado": "Dentro de la clasificación de las excepciones materiales que puede oponer el demandado en su contestación a la demanda (art. 405 LEC), ¿qué categoría de hechos debe ser alegada necesariamente de forma expresa por el demandado para que el juez pueda estimarla, sin que quepa apreciación de oficio aunque resulte acreditada en autos?",
+      "opciones": [
+        "Los hechos impeditivos, como la falta de causa o la nulidad radical del negocio jurídico del que nace la obligación reclamada.",
+        "Los hechos excluyentes, como la prescripción de la acción o el beneficio de excusión, que otorgan un contraderecho al demandado.",
+        "Los hechos extintivos, como el pago íntegro acreditado documentalmente o la condonación de la deuda por el acreedor.",
+        "Los hechos constitutivos de la relación procesal, como la falta de capacidad procesal o la litispendencia entre procesos idénticos."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 405 LEC y arts. 1935 y 1830 CC",
+      "explicacion": "Frente a los hechos impeditivos (impiden nacer la obligación) y extintivos (la extinguen, como el pago), que el juez puede apreciar si resultan probados en autos, los hechos excluyentes (prescripción, beneficio de excusión, pacto de no pedir) confieren un contraderecho disponible que el demandado TIENE que alegar expresamente en la contestación; el juez jamás puede estimar la prescripción de oficio."
+    },
+    {
+      "id": "Q189",
+      "tema": "Contestación — Excepciones reconvencionales (art. 408 LEC)",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Examen",
+      "enunciado": "Frente a una demanda reclamando 29.000 € por un suministro cerámico en Vila-real, la sociedad demandada no formula reconvención formal, pero en su contestación opone la compensación de un crédito líquido de 22.000 € y, subsidiariamente, la nulidad absoluta del contrato. ¿Cuál es el régimen procesal aplicable según el art. 408 LEC?",
+      "opciones": [
+        "Se permite dar traslado al actor para contestarlas en la forma prevista para la reconvención, y lo resuelto sobre ellas produce cosa juzgada.",
+        "La compensación y la nulidad absoluta son meras defensas ordinarias que nunca generan trámite de contestación ni producen cosa juzgada.",
+        "El juez debe inadmitir ambas alegaciones de plano porque tanto la compensación como la nulidad absoluta exigen siempre reconvención explícita.",
+        "Solo la nulidad absoluta genera traslado al actor por 10 días, mientras que la compensación exige necesariamente abrir un pleito separado."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 408 LEC",
+      "explicacion": "El art. 408 LEC regula las denominadas excepciones reconvencionales: la alegación de existencia de crédito compensable y la nulidad absoluta del negocio en que se funde la pretensión del actor. Aunque se planteen como excepción en la contestación, permiten al actor contestarlas en la forma prevenida para la reconvención y la sentencia que en definitiva se dicte produce fuerza de cosa juzgada sobre tales puntos.",
+      "curiosidad": "Ojo a la diferencia que conecta el Bloque 1 (Cardós) con el Bloque 5 (Sendra): la nulidad absoluta entra por el art. 408 LEC como excepción reconvencional, mientras que la anulabilidad exige siempre reconvención expresa."
+    },
+    {
+      "id": "Q190",
+      "tema": "Reconvención — Conexión, cuantía y terceros (arts. 406-407 y 438 LEC)",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Trampa",
+      "enunciado": "En un juicio verbal por cuantía de 9.000 € seguido en Gandia, el demandado formula reconvención reclamando 24.000 € por incumplimiento conexo y dirige la reconvención también contra un tercero fiador litisconsorte. Además, pregunta si podría reconvenir en un desahucio sumario por precario. ¿Qué es correcto conforme a los arts. 406, 407 y 438 LEC?",
+      "opciones": [
+        "Es admisible la reconvención de 24.000 € en el verbal, pero nunca cabe dirigir una reconvención contra terceros que no fueron demandantes.",
+        "Cabe reconvenir contra terceros litisconsortes, pero no cabe reconvención de ordinario en un verbal ni en verbales sin fuerza de cosa juzgada.",
+        "Cabe reconvenir por cuantía de ordinario dentro de un verbal siempre que haya conexión objetiva, e incluso en juicios verbales sumarios.",
+        "En el juicio ordinario tampoco cabe una reconvención de cuantía propia de juicio verbal, ni puede dirigirse nunca contra terceros ajenos."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 406, 407 y 438.2 LEC",
+      "explicacion": "La reconvención exige conexión objetiva y puede dirigirse también contra sujetos no demandantes si son litisconsortes voluntarios o necesarios del actor reconvenido (art. 407 LEC). Por razón de la cuantía, cabe reconvención de verbal dentro de un juicio ordinario, pero NO a la inversa (una pretensión de 24.000 €, propia del ordinario tras el umbral de 15.000 € del RDL 6/2023, no cabe en un verbal). Además, la reconvención está prohibida en juicios verbales cuya sentencia carezca de efectos de cosa juzgada (art. 438.2 LEC)."
+    },
+    {
+      "id": "Q191",
+      "tema": "Audiencia Previa — Poder especial e incomparecencia (art. 414 LEC)",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Examen",
+      "enunciado": "El día señalado para la Audiencia Previa en un juicio ordinario en València, el demandante no acude personalmente; comparecen su abogado y su procurador, quien solo exhibe un poder general para pleitos sin facultad especial para renunciar, allanarse o transigir. La demandada asiste en regla y no solicita continuar para sentencia de fondo. ¿Qué ocurre?",
+      "opciones": [
+        "La Audiencia Previa se celebra válidamente con normalidad, pues el poder general para pleitos basta para cualquier actuación de la vista.",
+        "Se suspende la Audiencia Previa durante 10 días obligatoriamente para que el demandante subsane el defecto otorgando poder apud acta.",
+        "Se tiene por comparecido al demandante únicamente para la fase probatoria, quedando excluida solo la fase inicial de intento de acuerdo.",
+        "Se tiene por no comparecido al demandante y el tribunal dicta auto de sobreseimiento del proceso, al no alegar la demandada interés legítimo."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 414.2 y 414.3 LEC",
+      "explicacion": "Si la parte no concurre personalmente a la Audiencia Previa, su procurador necesita inexcusablemente poder especial para renunciar, allanarse o transigir; si carece de él, se la tiene por no comparecida (art. 414.2 LEC). Cuando no comparece el demandante (o se le tiene por incomparecido), el tribunal dicta auto de sobreseimiento, salvo que el demandado alegue interés legítimo en que continúe el procedimiento para que se dicte sentencia sobre el fondo (art. 414.3 LEC)."
+    },
+    {
+      "id": "Q192",
+      "tema": "Audiencia Previa — Función saneadora y litisconsorcio",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Examen",
+      "enunciado": "Durante la función saneadora de la Audiencia Previa en un Juzgado de Alzira, el demandado denuncia por primera vez falta de competencia territorial y, además, sostiene la excepción de falta del debido litisconsorcio pasivo necesario ya alegada en su contestación. ¿Cómo debe actuar el juez conforme a los arts. 416 y 420 LEC?",
+      "opciones": [
+        "Resuelve ambas cuestiones en la Audiencia Previa y, si estima el litisconsorcio, concede al actor un plazo improrrogable de 5 días para demandar.",
+        "Rechaza la falta de competencia por no proponerse vía declinatoria y, si estima el litisconsorcio, dicta directamente sentencia absolutoria.",
+        "No admite impugnar competencia aquí y, si estima el litisconsorcio por auto en 5 días, otorga al actor plazo no inferior a 10 días para demandar.",
+        "Estima la falta de competencia si resulta manifiesta en la Audiencia Previa y remite los autos sin entrar a valorar el litisconsorcio pasivo."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 416.2 y 420.3 LEC",
+      "explicacion": "En la Audiencia Previa el demandado NO puede impugnar la falta de jurisdicción o de competencia del tribunal, que hubo de proponer en forma de declinatoria (art. 416.2 LEC). En cuanto al litisconsorcio pasivo necesario (art. 420.3 LEC), si el tribunal lo aprecia procedente (pudiendo resolver por auto en 5 días si hay complejidad), concederá al actor un plazo no inferior a 10 días para constituirlo dirigiendo la demanda frente a los nuevos litisconsortes, quedando en suspenso el curso del proceso."
+    },
+    {
+      "id": "Q193",
+      "tema": "Audiencia Previa — Sentencia sin juicio (art. 429.8 LEC)",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Base",
+      "enunciado": "En la fase probatoria de la Audiencia Previa de un juicio ordinario, ¿en qué supuesto exacto prevé el art. 429.8 LEC que el tribunal dé por concluido el acto y dicte sentencia sin celebrar el acto del juicio, y en qué plazo debe dictarla?",
+      "opciones": [
+        "Cuando existan solo pruebas testificales de testigos ya declarados en diligencias preliminares, dictando sentencia en el plazo de 10 días.",
+        "Cuando la única prueba admitida sea documental ya aportada sin impugnar o periciales sin citar a los peritos, dictando sentencia en 20 días.",
+        "Cuando ambas partes renuncien a la prueba de interrogatorio de parte aunque haya testigos citados, dictando sentencia en el plazo de 15 días.",
+        "Cuando el tribunal advierta insuficiencia probatoria conforme al art. 429.1 LEC y las partes no la completen, sentenciando en 5 días."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 429.8 LEC",
+      "explicacion": "Conforme al art. 429.8 LEC, cuando la única prueba que resulte admitida sea la de documentos, y estos ya se hubieran aportado al proceso sin resultar impugnados, o cuando se hayan presentado informes periciales y ni las partes ni el tribunal soliciten la presencia de los peritos en el juicio para la ratificación de su informe, el tribunal procederá a dictar sentencia, sin previa celebración del juicio, dentro de los 20 días siguientes a aquel en que termine la audiencia."
+    },
+    {
+      "id": "Q194",
+      "tema": "Audiencia Previa — Instructa, reposición in voce y protesta",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Examen",
+      "enunciado": "Tras entregar su nota escrita (instructa) y proponer prueba verbalmente en la Audiencia Previa en València, el abogado demandado ve inadmitido un testigo esencial. Para no irritar al magistrado, omite recurrir en el acto y se limita a decir: «Conste en acta mi protesta a efectos de apelación». ¿Ha preservado válidamente su derecho a pedir esa prueba en segunda instancia?",
+      "opciones": [
+        "No, porque frente a la inadmisión de prueba en la Audiencia Previa debe interponer primero reposición in voce y, si se desestima, protesta en el acto.",
+        "Sí, porque la protesta directa en la Audiencia Previa sustituye válidamente al recurso de reposición oral y habilita la prueba en apelación.",
+        "Sí, siempre que en los 5 días siguientes a la Audiencia Previa presente un escrito formal de recurso de reposición ante el mismo juzgado.",
+        "No, porque la protesta únicamente debe formularse al comienzo del acto del juicio ordinario antes de practicarse las demás pruebas admitidas."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 285.2 y 429.1 LEC",
+      "explicacion": "El art. 285.2 LEC exige una doble carga ineludible y consecutiva en el mismo acto de la Audiencia Previa: primero, interponer recurso de reposición in voce contra la inadmisión de prueba (que se sustancia y resuelve oralmente en el acto tras oír a la contraparte); segundo, únicamente si se desestima dicha reposición, formular protesta en ese mismo momento a efectos de poder reproducir la petición en la segunda instancia. Protestar sin haber recurrido previamente en reposición hace decaer el derecho.",
+      "curiosidad": "Truco de sala infalible (art. 285.2 LEC): 'Sin reposición oral no hay protesta que valga'. Primero reposición in voce → luego desestimación → inmediatamente protesta."
+    },
+    {
+      "id": "Q195",
+      "tema": "Juicio Verbal reformado LO 1/2025 (art. 438.8 LEC)",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "Trampa",
+      "enunciado": "En un juicio verbal de 12.000 € tramitado en Elche en 2026, el demandado presenta su contestación dentro de los 10 días planteando falta de litisconsorcio y aportando nuevos documentos. Según el trámite escrito previo a la vista introducido en el art. 438.8 LEC por la LO 1/2025, ¿qué plazos concede la diligencia de ordenación del LAJ?",
+      "opciones": [
+        "Concede 10 días comunes para proponer prueba y alegaciones, más 5 días para impugnar, resolviendo el LAJ por decreto si se celebra vista.",
+        "Cita directamente a ambas partes a una Audiencia Previa oral dentro de los 20 días siguientes para depurar excepciones y proponer la prueba.",
+        "Concede 5 días comunes para proponer prueba y al actor 5 días sobre excepciones procesales, más 3 días para impugnar antes del auto judicial.",
+        "Concede 3 días comunes para proponer únicamente citaciones de testigos y 5 días al demandado para replicar, sin resolver sobre excepciones."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 438.8 LEC (redacción LO 1/2025)",
+      "explicacion": "La reforma del Juicio Verbal por la LO 1/2025 (art. 438.8 LEC) anticipa por escrito la fase probatoria y saneadora: contestada la demanda, el LAJ dicta diligencia de ordenación dando 5 días comunes a ambas partes para proponer prueba (y citaciones o art. 381) y 5 días al actor para formular alegaciones sobre las excepciones procesales planteadas, abriendo después un plazo de 3 días para impugnar. Acto seguido, el juez dicta auto resolviendo excepciones, admisión de prueba y pertinencia de celebrar vista.",
+      "curiosidad": "Novedad estrella 2025/2026 de Sendra: el nuevo art. 438.8 LEC convierte el viejo verbal 'a ciegas' en un mini-trámite escrito 5 + 3 días antes del auto judicial."
+    },
+    {
+      "id": "Q196",
+      "tema": "Acto del Juicio — Incomparecencia en Verbal vs. Ordinario",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Trampa",
+      "enunciado": "El día de la vista de un juicio verbal de 7.200 € en Alcoy, el demandante no comparece (ni su procurador), mientras que sí comparece debidamente el demandado, quien manifiesta que no tiene interés legítimo en la continuación del pleito y reclama las costas causadas. ¿Qué resolución debe adoptar el tribunal conforme al art. 442 LEC?",
+      "opciones": [
+        "Declara el pleito inmediatamente visto para sentencia sobre el fondo sin practicar prueba, aplicando la misma regla que en el juicio ordinario.",
+        "Acuerda la suspensión de la vista y señala una nueva fecha en el plazo de 20 días imponiendo al actor ausente una multa de 180 a 300 €.",
+        "Celebra la vista únicamente con la parte demandada y dicta sentencia absolutoria con efectos de cosa juzgada material por renuncia del actor.",
+        "Tiene al demandante por desistido en la instancia, le impone las costas y le condena a indemnizar al demandado si este acredita daños."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 442.1 LEC (en contraste con art. 432.2 LEC)",
+      "explicacion": "El régimen de incomparecencia varía radicalmente según el acto: (1) en la Audiencia Previa del ordinario, la falta del actor provoca sobreseimiento salvo interés del demandado; (2) en el acto del juicio ordinario (art. 432.2), si no comparece ninguna parte el pleito queda visto para sentencia, y si falta una sola se celebra con la que asista; (3) en la vista del juicio verbal (art. 442.1), la incomparecencia del demandante sin que el demandado alegue interés legítimo en continuar supone tenerlo por desistido, con imposición de costas e indemnización de daños si el demandado los solicita y acredita.",
+      "curiosidad": "Cuadro salvavidas de Duyos: AP sin ambos = sobreseimiento · Juicio Ordinario sin ambos = visto para sentencia · Vista Verbal sin actor = desistimiento."
+    },
+    {
+      "id": "Q197",
+      "tema": "Acto del Juicio — Orden de prueba y prueba ilícita",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Base",
+      "enunciado": "Conforme a los arts. 287, 300 y 433.1 LEC, ¿en qué momento debe denunciarse una prueba obtenida con vulneración de derechos fundamentales y cuál es el orden legal supletorio de práctica de los medios de prueba en el acto del juicio?",
+      "opciones": [
+        "Debe alegarse de inmediato al inicio del juicio; el orden es: interrogatorio de partes, testigos, peritos, reconocimiento judicial y reproducción.",
+        "Debe alegarse en conclusiones finales tras valorarla; el orden es: peritos, testigos, interrogatorio de partes, reproducción y reconocimiento.",
+        "Debe alegarse solo en la Audiencia Previa bajo pena de preclusión; el orden es: testigos, interrogatorio de partes, peritos y reconocimiento.",
+        "Debe alegarse de inmediato al inicio del juicio; el orden es: reconocimiento judicial, interrogatorio de partes, peritos, testigos y reproducción."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 287, 300.1 y 433.1 LEC",
+      "explicacion": "El art. 433.1 LEC sitúa como primera actuación del acto del juicio el debate y resolución sobre la posible ilicitud de prueba obtenida vulnerando derechos fundamentales (art. 287 LEC, que obliga a alegarla 'de inmediato'). A continuación, salvo alteración motivada por el tribunal, las pruebas se practican por el orden del art. 300.1 LEC: 1º interrogatorio de partes, 2º interrogatorio de testigos, 3º declaraciones de peritos, 4º reconocimiento judicial y 5º reproducción de palabra, imagen y sonido."
+    },
+    {
+      "id": "Q198",
+      "tema": "Acto del Juicio — Partes, testigos y peritos",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "En el acto del juicio ordinario frente a REFORMAS TÍO PEPE SL en València concurren cuatro incidencias: (1) el demandado declara sin prestar juramento ni promesa; (2) el juez acuerda de oficio un careo entre dos testigos por graves contradicciones; (3) el juez impone multa de 240 € al representante que eludió comparecer al interrogatorio; y (4) el juez ordena al perito de parte que amplíe su dictamen a una fachada no analizada. ¿Cuál actuación vulnera la LEC?",
+      "opciones": [
+        "La actuación (1), porque toda persona física que declare en el acto del juicio civil, incluida la parte litigante, debe prestar juramento previo.",
+        "La actuación (4), porque durante su intervención en el juicio el tribunal no puede solicitar ni ordenar al perito una ampliación del dictamen.",
+        "La actuación (2), porque el careo entre testigos del art. 373 LEC exige petición concordante de ambas partes y nunca cabe acordarlo de oficio.",
+        "La actuación (3), porque la incomparecencia injustificada al interrogatorio solo permite aplicar la ficta confessio sin sanción económica."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 304, 307, 347.2, 365 y 373 LEC",
+      "explicacion": "Todas las demás actuaciones se ajustan a la LEC: las partes NO prestan juramento ni promesa (solo los testigos, art. 365); el careo ante graves contradicciones entre testigos puede acordarlo el tribunal incluso de oficio (art. 373); y la incomparecencia injustificada al interrogatorio permite la ficta confessio más multa de 180 a 300 € (arts. 304 y 292). En cambio, en la intervención de peritos (art. 347.2 LEC), el tribunal puede formular preguntas y pedir explicaciones, pero NUNCA pedir la ampliación del dictamen a otros puntos.",
+      "curiosidad": "Duyos recalca la regla de oro de la pericial en juicio: el juez puede preguntar y pedir aclaraciones al perito, pero jamás ordenar ampliar el dictamen."
+    },
+    {
+      "id": "Q199",
+      "tema": "Acto del Juicio — Videoconferencia y postulación en Verbal",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Examen",
+      "enunciado": "En un juicio verbal por razón de la cuantía de 1.850 € seguido en Alicante en 2026, un testigo residente en Bilbao solicita declarar por videoconferencia. Además, el demandado pregunta si está obligado a acudir asistido por abogado y representado por procurador. Conforme a los arts. 23, 31 y 137 bis LEC (RDL 6/2023), ¿qué es correcto?",
+      "opciones": [
+        "La videoconferencia se solicita con 5 días de antelación desde cualquier domicilio particular, y la postulación es preceptiva desde 900 €.",
+        "La videoconferencia se solicita con 20 días de antelación y exige acuerdo de ambas partes, siendo obligatorio abogado pero no procurador.",
+        "La videoconferencia debe solicitarse con 10 días de antelación desde un punto de acceso seguro, y al no superar 2.000 € no exige postulación.",
+        "La videoconferencia queda prohibida para testigos en juicios verbales sin abogado, debiendo acudir siempre mediante exhorto presencial."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 23.2.1º, 31.2.1º y 137 bis LEC (RDL 6/2023)",
+      "explicacion": "El art. 137 bis LEC, introducido por el RDL 6/2023, exige que la intervención telemática por videoconferencia se solicite con al menos 10 días de antelación y se practique desde un punto de acceso seguro (oficina judicial, colegio profesional o punto habilitado que garantice identidad e incomunicación). Asimismo, en los juicios verbales determinados por razón de la cuantía que no exceda de 2.000 €, la intervención de abogado y procurador es potestativa (arts. 23 y 31 LEC)."
+    },
+    {
+      "id": "Q200",
+      "tema": "Acto del Juicio — Conclusiones y Diligencias Finales (RDL 6/2023)",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "Trampa",
+      "enunciado": "En un juicio verbal de 11.500 € celebrado en València en 2026, una prueba testifical admitida en forma no pudo practicarse en la vista por ingreso hospitalario súbito del testigo ajeno al proponente. El letrado de la actora pide practicarla como diligencia final y la contraparte objeta que esa figura no existe en el juicio verbal. ¿Quién tiene razón?",
+      "opciones": [
+        "Tiene razón la contraparte, pues las diligencias finales del art. 435 LEC siguen estando reservadas exclusivamente al juicio ordinario.",
+        "Tiene razón el letrado de la actora solo si el juez decide acordarlas de oficio, ya que en el juicio verbal las partes no pueden instarlas.",
+        "Tiene razón la contraparte, porque ante la imposibilidad de un testigo en juicio verbal únicamente cabe suspender y reiniciar todo el proceso.",
+        "Tiene razón el letrado de la actora, ya que desde la reforma del RDL 6/2023 las diligencias finales a instancia de parte caben también en el verbal."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 435 y art. 445 LEC (reforma RDL 6/2023)",
+      "explicacion": "Una de las novedades más preguntables del RDL 6/2023 (en vigor desde marzo de 2024) consiste en que las diligencias finales del art. 435 LEC —que proceden por regla general solo a instancia de parte cuando pruebas admitidas no pudieron practicarse por causas ajenas al proponente o sobre hechos nuevos— son plenamente aplicables también al juicio verbal, acabando con la histórica exclusión de esta figura fuera del juicio ordinario.",
+      "curiosidad": "¡Ojo con apuntes antiguos anteriores a 2024! Antes del RDL 6/2023 se repetía que 'no hay diligencias finales en el verbal'; hoy SÍ caben en el juicio verbal."
+    }
+  ],
+  "extras": [
+    {
+      "id": "E5-1",
+      "tipo": "vf",
+      "titulo": "Relámpago MASC · Jurisdicción Voluntaria",
+      "enunciado": "Todos los expedientes de jurisdicción voluntaria, incluidos los desacuerdos en el ejercicio de la patria potestad y los desacuerdos conyugales, están exceptuados de acudir previamente a un MASC bajo la LO 1/2025.",
+      "correcta": false,
+      "baseLegal": "Art. 5.2 LO 1/2025",
+      "explicacion": "FALSO. La regla general exceptúa la jurisdicción voluntaria, pero la LO 1/2025 impone expresamente el MASC obligatorio en dos expedientes concretos: los desacuerdos conyugales/gananciales y los desacuerdos en la patria potestad."
+    },
+    {
+      "id": "E5-2",
+      "tipo": "vf",
+      "titulo": "Relámpago LEC · Recursos en Diligencias Preliminares",
+      "enunciado": "Contra el auto del juez que acuerda la práctica de unas diligencias preliminares cabe recurso de apelación ante la Audiencia Provincial, mientras que el auto que las deniega es irrecurrible.",
+      "correcta": false,
+      "baseLegal": "Art. 258.2 LEC",
+      "explicacion": "FALSO. Es exactamente al revés: el auto que acuerda las diligencias preliminares es IRRECURRIBLE (el requerido dispone de trámite de oposición en 5 días), mientras que el auto que las deniega es susceptible de recurso de apelación."
+    },
+    {
+      "id": "E5-3",
+      "tipo": "vf",
+      "titulo": "Relámpago Cautelares · Oficio y Caución Sustitutoria",
+      "enunciado": "Las medidas cautelares civiles nunca pueden acordarse de oficio por el tribunal, y la resolución judicial que decide sobre la caución sustitutoria solicitada por el demandado es irrecurrible.",
+      "correcta": true,
+      "baseLegal": "Arts. 721 y 747.2 LEC",
+      "explicacion": "VERDADERO. El principio dispositivo del art. 721 LEC prohíbe acordar cautelares de oficio (solo actor principal o reconvencional) y el art. 747.2 LEC declara irrecurrible la resolución sobre la caución sustitutoria."
+    },
+    {
+      "id": "E5-4",
+      "tipo": "vf",
+      "titulo": "Relámpago Juicio · Incomparecencia en Ordinario",
+      "enunciado": "Si ninguna de las dos partes comparece al acto del juicio ordinario (o falta el procurador de la única que asiste), el tribunal debe dictar auto de sobreseimiento y archivo del proceso igual que en la Audiencia Previa.",
+      "correcta": false,
+      "baseLegal": "Art. 432.2 LEC",
+      "explicacion": "FALSO. ¡Trampa estrella de Duyos! En la Audiencia Previa la incomparecencia de ambos conlleva sobreseimiento, pero en el acto del juicio ordinario el art. 432.2 LEC ordena declarar el pleito VISTO PARA SENTENCIA."
+    },
+    {
+      "id": "E5-5",
+      "tipo": "plazo",
+      "titulo": "Radar de Plazos · Demanda tras Actos Preparatorios",
+      "enunciado": "¿Cuál es la secuencia exacta del plazo para presentar la demanda tras: (1) finalizar unas diligencias preliminares, (2) practicar una prueba anticipada y (3) adoptar aseguramiento de prueba o medidas cautelares previas?",
+      "opciones": [
+        "1 mes / 2 meses / 20 días",
+        "20 días / 1 mes / 2 meses",
+        "30 días / 20 días / 1 mes",
+        "1 mes / 3 meses / 10 días"
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 256.3, 295.3, 297.4 y 730.2 LEC",
+      "explicacion": "Diligencias preliminares: 1 mes desde su terminación (o pierde caución, además de los 3 días iniciales para prestarla). Prueba anticipada: 2 meses (o pierde valor probatorio). Aseguramiento de prueba y medidas cautelares previas: 20 días (con suspensión/reanudación coordinada si hay MASC en cautelares ex art. 7 LO 1/2025)."
+    },
+    {
+      "id": "E5-6",
+      "tipo": "plazo",
+      "titulo": "Radar de Plazos · LO 1/2025 y RDL 6/2023",
+      "enunciado": "Ordena exactamente estos cuatro plazos reformados: (1) MASC sin respuesta tras propuesta concreta, (2) plazo para demandar tras MASC fallido, (3) proposición de prueba tras contestación en el nuevo Juicio Verbal, y (4) antelación para pedir videoconferencia:",
+      "opciones": [
+        "20 días / 6 meses / 10 días / 5 días",
+        "30 días naturales / 1 año / 5 días / 10 días",
+        "30 días hábiles / 1 año / 3 días / 5 días",
+        "3 meses / 6 meses / 5 días / 10 días"
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 7 y 10 LO 1/2025; arts. 438.8 y 137 bis LEC",
+      "explicacion": "30 días naturales sin respuesta a una propuesta concreta para dar por terminado el MASC sin acuerdo (3 meses desde la 1ª reunión); 1 año para presentar la demanda tras MASC; 5 días comunes en el art. 438.8 LEC para proponer prueba (y 3 días para impugnar); y 10 días de antelación para solicitar videoconferencia (art. 137 bis LEC)."
+    },
+    {
+      "id": "E5-7",
+      "tipo": "caso_expres",
+      "titulo": "Estrategia en Sala · Inadmisión de Prueba en la Audiencia Previa",
+      "enunciado": "Estás defendiendo a REFORMAS TÍO PEPE SL en la Audiencia Previa. El magistrado inadmite la declaración de tu testigo esencial por considerarla superflua y te pregunta si deseas manifestar algo antes de señalar juicio. ¿Qué secuencia exacta debes ejecutar en ese instante en sala?",
+      "respuestaModelo": "1) Interponer inmediatamente recurso de reposición in voce (art. 285.2 LEC) argumentando la pertinencia y utilidad del testigo sobre un hecho controvertido. 2) Esperar el traslado oral a la contraparte y la resolución del juez en el mismo acto. 3) Si el juez desestima la reposición, formular protesta expresa en ese mismo instante (nunca esperar al acto del juicio) para poder reproducir la petición de prueba en segunda instancia.",
+      "claveRapida": "Reposición in voce → Traslado y resolución en el acto → Protesta inmediata si se desestima.",
+      "baseLegal": "Art. 285.2 LEC"
+    },
+    {
+      "id": "E5-8",
+      "tipo": "caso_expres",
+      "titulo": "Estrategia en Sala · Embargo Preventivo Inaudita Parte",
+      "enunciado": "A tu cliente le notifican hoy un auto acordando inaudita parte el embargo preventivo de sus cuentas operativas por 55.000 €, bloqueando el pago inminente de nóminas. ¿Qué dos armas procesales simultáneas te da la LEC y qué particularidad tiene el régimen de recursos de cada una?",
+      "respuestaModelo": "1) Formular escrito de oposición en el plazo de 20 días desde la notificación del auto (art. 739 LEC), recordando que contra el auto que acuerda cautelares inaudita parte no cabe recurso directo; el auto posterior resolviendo la oposición sí será apelable sin efectos suspensivos. 2) Solicitar de inmediato caución sustitutoria (arts. 746-747 LEC), ofreciendo por ejemplo aval bancario a primer requerimiento para desbloquear la tesorería, sabiendo que el auto que decida sobre la caución sustitutoria es irrecurrible.",
+      "claveRapida": "Oposición en 20 días (no recurso directo) + Caución sustitutoria (auto irrecurrible).",
+      "baseLegal": "Arts. 733.2, 739, 746 y 747.2 LEC"
+    }
+  ]
+}

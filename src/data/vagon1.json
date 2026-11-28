@@ -1,0 +1,808 @@
+{
+  "vagon": 1,
+  "titulo": "Vagón 1 · Clase Turista",
+  "subtitulo": "Civil Patrimonial: Propiedad, LPH, Hipotecas, Garantías e Ineficacia",
+  "profesorPrincipal": "José María Cardós Elena",
+  "preguntas": [
+    {
+      "id": "Q001",
+      "vagon": 1,
+      "tema": "Acción reivindicatoria y principio de legitimación registral",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Xàtiva, Vicent heredó de su padre una parcela de olivos que cultivó pacíficamente durante dieciocho años sin inscribirla. Hace seis meses, su primo Anselmo valló la finca y la ocupa tras haber logrado inmatricularla a su nombre mediante un título duplicado. Vicent quiere interponer acción reivindicatoria para recuperar la parcela. ¿Qué actuación procesal resulta imprescindible para que prospere la demanda?",
+      "opciones": [
+        "Promover primero un expediente de deslinde notarial para rectificar los linderos catastrales antes de demandar.",
+        "Solicitar previa o simultáneamente la nulidad o cancelación de la inscripción registral contradictoria de Anselmo.",
+        "Inscribir primero su propia escritura de aceptación de herencia para igualar el rango hipotecario frente a Anselmo.",
+        "Esperar a completar treinta años de posesión ininterrumpida para invocar la usucapión extraordinaria contra registro."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 348 CC; art. 38.II LH",
+      "explicacion": "El art. 38.II de la Ley Hipotecaria prohíbe ejercitar cualquier acción contradictoria del dominio de inmuebles inscritos sin entablar, previa o simultáneamente, demanda de nulidad o cancelación de la inscripción correspondiente. Aunque la jurisprudencia admite que esa petición pueda entenderse implícita si se deduce claramente de la demanda, en técnica forense es obligatorio pedirla expresamente.",
+      "curiosidad": "Trampa clásica de despacho: si demandas reivindicatoria contra titular registral y olvidas pedir la cancelación del asiento del art. 38 LH, te arriesgas a que desestimen la demanda aunque pruebes el dominio."
+    },
+    {
+      "id": "Q002",
+      "vagon": 1,
+      "tema": "Identificación de la finca: Registro, Catastro y prueba pericial",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Alboraia, Teresa interpone acción reivindicatoria contra su colindante Pascual reclamando una franja de 400 m² de huerta que este cultiva desde hace dos años. Como única prueba de la exacta delimitación de la franja, Teresa aporta nota simple del Registro de la Propiedad y certificación catastral descriptiva y gráfica que reflejan superficies divergentes. Según la jurisprudencia del Tribunal Supremo, ¿cómo deben valorarse esos documentos?",
+      "opciones": [
+        "Prevalece siempre la cabida del Registro de la Propiedad porque la fe pública registral cubre los datos físicos.",
+        "Prevalece siempre la certificación catastral gráfica porque la Administración tributaria fija los linderos reales.",
+        "Ambos documentos hacen prueba plena conjunta y trasladan al demandado la carga de probar la posesión justa.",
+        "Ninguno garantiza datos físicos de cabida ni linderos; son meros indicios que requieren pericial y ortofotos."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 348 CC; SSTS 2/11/2009, 12/3/2012 y 21/3/2006",
+      "explicacion": "Conforme a doctrina consolidada del TS, ni el Registro de la Propiedad garantiza datos de mero hecho (superficie, linderos, cultivo) ni el Catastro (de finalidad administrativa y fiscal) acredita el dominio o la configuración física definitiva. Ambos valen solo como indicios, siendo la prueba reina el dictamen pericial apoyado en fotografías aéreas históricas certificadas (CNIG o Geofototeca GVA).",
+      "curiosidad": "Cardós recomienda citar en pleitos rústicos valencianos las ortofotos históricas de fototeca.cnig.es y geofototeca.gva.es (como el vuelo americano de 1956) para acreditar linderos antiguos."
+    },
+    {
+      "id": "Q003",
+      "vagon": 1,
+      "tema": "Acción de deslinde: requisitos y colindantes",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Tras una riada en Requena desaparecen los mojones que separaban el viñedo de Amparo del de su vecino Julián al sur, generándose una zona confusa. Sin embargo, los linderos de Amparo por el norte, este y oeste siguen perfectamente delimitados mediante muros de piedra con otros tres propietarios. Si Amparo ejercita acción declarativa de deslinde, ¿qué reglas procesales rigen?",
+      "opciones": [
+        "No exige la identificación rigurosa de la reivindicatoria y basta citar a los colindantes afectados por el lindero confuso.",
+        "Exige la misma identificación rigurosa de la reivindicatoria y basta citar a los colindantes afectados por el lindero confuso.",
+        "No exige la identificación rigurosa de la reivindicatoria, pero obliga a citar a todos los colindantes de los cuatro vientos.",
+        "Exige la misma identificación rigurosa de la reivindicatoria y obliga a citar a todos los colindantes de los cuatro vientos."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 384–388 CC; STS 11/02/2016",
+      "explicacion": "La acción de deslinde presupone precisamente que los límites son inciertos o confusos, por lo que la STS 11/02/2016 declara que no exige la identificación rigurosa (cabida exacta y cuatro linderos cardinales) propia de la reivindicatoria. Además, no existe litisconsorcio pasivo necesario respecto de todos los vecinos: solo debe demandarse o citarse a los colindantes afectados por la línea discutida.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q004",
+      "vagon": 1,
+      "tema": "Prescripción de la reivindicatoria y usucapión de muebles",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Gandia, el dueño de un aparador modernista descubre en 2026 que la pieza, que le fue sustraída hace siete años, se halla expuesta en el escaparate de un anticuario que la compró en pública subasta de buena fe hace cuatro años. El propietario originario consulta si puede recuperar el mueble mediante acción reivindicatoria contra el anticuario.",
+      "opciones": [
+        "Sí, porque la acción reivindicatoria sobre muebles prescribe a los diez años y la buena fe no sana el hurto.",
+        "Sí, porque la acción reivindicatoria es imprescriptible y el anticuario necesita seis años para usucapir el bien.",
+        "No, porque la acción reivindicatoria mobiliaria prescribe a los seis años y concurre usucapión ordinaria de tres años.",
+        "No, porque la acción reivindicatoria mobiliaria caduca a los tres años desde la pérdida de posesión sin excepciones."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 1955 y 1962 CC",
+      "explicacion": "Las acciones reales sobre bienes muebles prescriben a los 6 años desde la pérdida de la posesión (art. 1962 CC), frente a los 30 años de los inmuebles (art. 1963 CC). Además, el dominio de los muebles se adquiere por usucapión ordinaria a los 3 años con buena fe (art. 1955.I CC) o a los 6 años sin necesidad de otra condición (usucapión extraordinaria, art. 1955.II CC).",
+      "curiosidad": null
+    },
+    {
+      "id": "Q005",
+      "vagon": 1,
+      "tema": "Criterios legales de deslinde",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "base",
+      "pregunta": "En un juicio declarativo de deslinde de dos fincas rústicas colindantes en el término municipal de Alzira donde las partes no alcanzan acuerdo, ¿cuál es el orden estrictamente subsidiario de criterios que debe aplicar el tribunal según el Código Civil?",
+      "opciones": [
+        "Primero los títulos de cada propietario; en su defecto la posesión; y a falta de ambos, distribución por partes iguales.",
+        "Primero la posesión pacífica actual; en su defecto los títulos inscritos; y a falta de ambos, la cartografía catastral.",
+        "Primero la certificación catastral vigente; en su defecto los títulos privados; y a falta de ambos, sorteo judicial.",
+        "Primero el reparto proporcional a la cabida registrada; en su defecto la posesión; y a falta de ambos, equidad."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 385, 386 y 387 CC",
+      "explicacion": "El Código Civil establece una prelación estrictamente subsidiaria para practicar el deslinde: 1.º conforme a los títulos de cada propietario (art. 385 CC); 2.º a falta de títulos suficientes, por lo que resultare de la posesión en que estuvieren los colindantes (art. 385 CC); y 3.º si los títulos no determinasen el límite ni pudiera decidirse por la posesión, se distribuirá el terreno objeto de contienda en partes iguales (art. 386 CC).",
+      "curiosidad": null
+    },
+    {
+      "id": "Q006",
+      "vagon": 1,
+      "tema": "Acción declarativa de dominio e inscripción registral",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Desde 1995, Marta aparca exclusivamente y paga impuestos de una plaza de garaje en Cullera comprada en documento privado a un promotor fallecido. Los herederos del promotor no ocupan la plaza ni impiden el paso, pero se niegan a elevar a público y sostienen ante la comunidad que la plaza sigue siendo suya. Marta quiere lograr título inscribible en el Registro. ¿Qué acción y plazo aplican?",
+      "opciones": [
+        "Acción reivindicatoria con plazo de treinta años, pues sin condena de restitución la sentencia no accede al Registro.",
+        "Acción de deslinde imprescriptible ante notario, pues permite inmatricular cualquier plaza adquirida en documento privado.",
+        "Acción declarativa de dominio sujeta a prescripción de quince años, que solo produce efectos obligacionales entre partes.",
+        "Acción declarativa de dominio, imprescriptible aisladamente salvo usucapión ajena, cuya sentencia sirve para inscribir."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 348 CC; art. 521.2 LEC; STS 19/11/2012",
+      "explicacion": "Como Marta ya posee la plaza y el demandado solo niega o perturba su derecho sin desposeerla, procede la acción declarativa de dominio (no la reivindicatoria). Según la STS 19/11/2012, aisladamente es imprescriptible mientras un tercero no haya consumado la usucapión, y su sentencia firme constituye título hábil para la inscripción registral ex art. 521.2 LEC.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q007",
+      "vagon": 1,
+      "tema": "Competencia territorial y restitución imposible en reivindicatoria",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Un empresario domiciliado en Elx ejercita acción reivindicatoria sobre una nave industrial sita en Paterna (valorada en 180.000 €) contra una mercantil con domicilio social en Alicante. Durante el procedimiento se acredita que la demandada derribó un cobertizo anexo incluido en la finca y vendió sus vigas metálicas a un chatarrero. ¿Cuál es el juzgado competente y qué ocurre con lo destruido?",
+      "opciones": [
+        "Es competente el juzgado de Alicante por el domicilio del demandado, y la demolición extingue la acción reivindicatoria.",
+        "Es competente imperativamente el juzgado de Paterna por juicio ordinario, sustituyéndose lo imposible por indemnización.",
+        "Es competente a elección del actor el juzgado de Elx o Paterna, tramitándose la reclamación por cauce de juicio verbal.",
+        "Es competente imperativamente el juzgado de Paterna por juicio verbal, exigiendo un nuevo pleito para reclamar daños."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 52.1.1º y 251.2ª LEC; arts. 451–458 CC",
+      "explicacion": "En acciones reales sobre bienes inmuebles rige el fuero territorial imperativo del lugar donde radique la finca (art. 52.1.1º LEC: Paterna), siguiéndose el juicio ordinario por razón de la cuantía (180.000 € > 15.000 €; nunca inferior al valor catastral ex art. 251.2ª LEC). Cuando la restitución in natura deviene imposible, la condena se transforma en indemnización de daños y perjuicios junto con la liquidación del estado posesorio (arts. 451–458 CC).",
+      "curiosidad": null
+    },
+    {
+      "id": "Q008",
+      "vagon": 1,
+      "tema": "Propiedad Horizontal: voto presunto del ausente",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En una comunidad de propietarios de Dénia se somete a votación en Junta la prohibición de viviendas de uso turístico (art. 17.12 LPH). Asisten vecinos que suman el 45% de las cuotas y la mayoría de los presentes vota en contra, resultando rechazada la propuesta. La presidenta notifica el acta a los ausentes advirtiendo que, si no discrepan en treinta días, su silencio sumará a favor para aprobar la prohibición. ¿Es válido ese proceder?",
+      "opciones": [
+        "Sí, porque en los acuerdos de 3/5 el silencio de los ausentes en treinta días naturales siempre se computa a favor.",
+        "Sí, siempre que los votos favorables emitidos en la Junta superen al menos un tercio de las cuotas de los asistentes.",
+        "No, porque el voto presunto del ausente solo opera si la Junta adoptó el acuerdo, nunca cuando la Junta lo rechazó.",
+        "No, porque el plazo legal de respuesta para el voto presunto del ausente es de treinta días hábiles y no naturales."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 17.8 y 17.12 LPH",
+      "explicacion": "El art. 17.8 LPH permite computar como votos favorables los de los propietarios ausentes que, debidamente informados, no manifiesten su discrepancia en 30 días naturales. Sin embargo, es doctrina constante —y foco predilecto de examen— que este mecanismo solo sirve para alcanzar mayorías cualificadas respecto de acuerdos adoptados por la Junta, jamás para dar la vuelta a un acuerdo que fue rechazado en la reunión.",
+      "curiosidad": "Regla de oro del art. 17.8 LPH: el silencio de los ausentes «empuja hacia arriba» un acuerdo ya aprobado por los presentes, pero nunca resucita una propuesta derrotada en Junta."
+    },
+    {
+      "id": "Q009",
+      "vagon": 1,
+      "tema": "Propiedad Horizontal: viviendas de uso turístico",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "La comunidad del edificio Mirador del Xúquer, en Sueca, pretende aprobar un acuerdo que prohíba el alquiler turístico en la finca y establezca un recargo en los gastos comunes para los inmuebles destinados a esa actividad. Un vecino que explota su piso con licencia turística desde 2022 alega que el acuerdo no puede cerrarle la actividad. ¿Qué régimen establece el art. 17.12 LPH?",
+      "opciones": [
+        "Exige 3/5 del total de propietarios y cuotas, admite recargo de gastos hasta el 20% y carece de efectos retroactivos.",
+        "Exige 3/5 del total de propietarios y cuotas, admite recargo de gastos hasta el 20% y tiene plenos efectos retroactivos.",
+        "Exige unanimidad del total de propietarios y cuotas, admite recargo de gastos hasta el 20% y carece de efectos retroactivos.",
+        "Exige unanimidad del total de propietarios y cuotas, admite recargo de gastos hasta el 30% y tiene plenos efectos retroactivos."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 17.12 LPH",
+      "explicacion": "El art. 17.12 LPH exige el voto favorable de las 3/5 partes del total de propietarios que representen las 3/5 partes de las cuotas para aprobar, limitar, condicionar o prohibir las viviendas de uso turístico, así como para fijar cuotas especiales o un incremento en la participación de gastos comunes de hasta el 20%. En todo caso, estos acuerdos no tienen efectos retroactivos.",
+      "curiosidad": "Tras la reforma de la LO 1/2025, el art. 17.12 LPH exige además aprobación expresa de la comunidad por 3/5 para iniciar la actividad turística, manteniendo intacta la irretroactividad para pisos ya habilitados."
+    },
+    {
+      "id": "Q010",
+      "vagon": 1,
+      "tema": "Propiedad Horizontal: recarga eléctrica y energías renovables",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En un edificio residencial de Burjassot, Sergio desea instalar en su plaza individual de garaje un punto de recarga para su vehículo eléctrico asumiendo íntegramente el coste. En la misma semana, otra propietaria propone instalar placas solares de aprovechamiento común en la cubierta. ¿Qué exigencias fija la LPH para cada instalación?",
+      "opciones": [
+        "El punto de recarga requiere mayoría simple en segunda convocatoria y las placas solares comunes exigen 3/5 de cuotas.",
+        "El punto de recarga solo requiere comunicación previa sin acuerdo y las placas solares comunes exigen 1/3 de propietarios y cuotas.",
+        "El punto de recarga requiere autorización por 1/3 de cuotas y las placas solares comunes requieren mayoría absoluta total.",
+        "Ambas instalaciones quedan exentas de acuerdo comunitario siempre que no alteren elementos estructurales del inmueble."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 17.1 y 17.5 LPH",
+      "explicacion": "Conforme al art. 17.5 LPH, instalar un punto de recarga de vehículos eléctricos para uso privado en una plaza individual de garaje solo requiere comunicación previa a la comunidad (sin votación), asumiendo el interesado el coste íntegro. Por su parte, el art. 17.1 LPH permite instalar sistemas comunes de energías renovables por acuerdo de 1/3 de los integrantes que representen 1/3 de las cuotas, sin repercutir el coste a quienes no votaron expresamente a favor.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q011",
+      "vagon": 1,
+      "tema": "Impugnación de acuerdos LPH: plazo y dies a quo",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En una Junta ordinaria celebrada en Torrent el 10 de febrero se aprueba un acuerdo gravemente lesivo para los intereses de la comunidad en beneficio del titular del bajo comercial. Clara asistió a la reunión, salvó su voto y recibió la copia del acta el 28 de febrero. El 2 de mayo remitió un burofax a la comunidad exigiendo dejar sin efecto el acuerdo y presentó demanda el 20 de mayo. ¿Está en plazo la impugnación?",
+      "opciones": [
+        "Sí, porque el plazo de tres meses corre desde la recepción del acta (28 de febrero) y la demanda entra antes del 28 de mayo.",
+        "Sí, porque el burofax del 2 de mayo interrumpió válidamente la prescripción anual propia de todo acuerdo impugnable.",
+        "Sí, porque al haberse salvado el voto el plazo de caducidad aplicable es siempre de un año desde la fecha de la Junta.",
+        "No, porque el plazo de tres meses para acuerdos lesivos es de caducidad, no lo interrumpe el burofax y corre desde el 10 de febrero."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 18.1.b y art. 18.3 LPH",
+      "explicacion": "Los acuerdos gravemente lesivos para la comunidad en beneficio de uno o varios propietarios tienen un plazo de impugnación de 3 meses (1 año solo rige para acuerdos contrarios a la LPH o a los estatutos). Es un plazo de caducidad (no susceptible de interrupción por burofax) y para los propietarios presentes en la Junta el cómputo arranca el mismo día de adopción del acuerdo (10 de febrero), no cuando se notifica el acta.",
+      "curiosidad": "Trampa favorita de Cardós: distinguir presentes (dies a quo = día de la Junta) de ausentes (dies a quo = comunicación conforme al art. 9 LPH) y recordar que el burofax jamás interrumpe la caducidad del art. 18.3 LPH."
+    },
+    {
+      "id": "Q012",
+      "vagon": 1,
+      "tema": "Legitimación para impugnar acuerdos LPH y requisito de pago",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Sagunt, el propietario de un ático que adeuda tres cuotas ordinarias vencidas a la comunidad presenta demanda impugnando dos acuerdos adoptados en la misma Junta: el primero suprime el servicio de conserjería y el segundo modifica las cuotas de participación de los áticos del art. 9 LPH. No pagó ni consignó las cuotas atrasadas antes de demandar. ¿Está legitimado?",
+      "opciones": [
+        "Está legitimado para impugnar ambos acuerdos siempre que consigne las cuotas atrasadas antes de la Audiencia Previa.",
+        "Carece de legitimación para impugnar ambos acuerdos porque la morosidad impide cualquier impugnación sin excepción legal.",
+        "Solo está legitimado respecto del acuerdo que altera las cuotas de participación, pues para el otro debía estar al corriente.",
+        "Solo está legitimado respecto del acuerdo de conserjería, pues las cuotas de participación solo las impugnan los al corriente."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 18.2 LPH",
+      "explicacion": "El art. 18.2 LPH impone como requisito procesal insubsanable para impugnar acuerdos estar al corriente en el pago de la totalidad de las deudas vencidas con la comunidad o proceder previamente a su consignación judicial. No obstante, el propio precepto contempla una única excepción expresa: los acuerdos relativos al establecimiento o alteración de las cuotas de participación a que se refiere el art. 9 LPH.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q013",
+      "vagon": 1,
+      "tema": "Acuerdos nulos de pleno derecho y suspensión cautelar en LPH",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Una comunidad de propietarios de Benidorm adopta un acuerdo que prohíbe el acceso a la piscina comunitaria a menores con discapacidad física alegando razones de seguridad, vulnerando normativa imperativa constitucional y legal ajena a la LPH. Un propietario pretende demandar pasados dieciséis meses y solicita la suspensión cautelar inmediata del acuerdo sin oír a la comunidad. ¿Qué régimen se aplica?",
+      "opciones": [
+        "Es nulo de pleno derecho sin plazo de caducidad, va por juicio ordinario y la suspensión cautelar exige oír a la comunidad.",
+        "Es anulable con plazo de caducidad de un año, va por juicio ordinario y la suspensión cautelar exige oír a la comunidad.",
+        "Es nulo de pleno derecho sin plazo de caducidad, va por juicio verbal y la suspensión cautelar cabe inaudita parte.",
+        "Es anulable con plazo de caducidad de tres meses, va por juicio verbal y la impugnación suspende automáticamente el acuerdo."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 6.3 CC; art. 18.4 LPH; art. 249.1.8º LEC",
+      "explicacion": "La jurisprudencia distingue los acuerdos anulables (art. 18 LPH, 3 meses o 1 año) de los nulos de pleno derecho por contravenir normas imperativas ajenas a la LPH (art. 6.3 CC), cuya acción no caduca ni prescribe. Todas las impugnaciones LPH se sustancian por juicio ordinario con independencia de la cuantía (art. 249.1.8º LEC), y la demanda no suspende el acuerdo salvo medida cautelar acordada «oída la comunidad» (art. 18.4 LPH: nunca inaudita parte).",
+      "curiosidad": "Ojo al matiz procesal del art. 18.4 LPH: mientras en la LEC general (art. 733.2) caben cautelares inaudita parte por urgencia, en impugnación de acuerdos de Propiedad Horizontal la ley exige siempre oír a la comunidad."
+    },
+    {
+      "id": "Q014",
+      "vagon": 1,
+      "tema": "Obras de accesibilidad obligatoria vs. acuerdo de Junta",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En un edificio de Ontinyent sin ascensor en el que reside una propietaria de 74 años, esta solicita la instalación de un ascensor aportando presupuesto cuyo importe repercutido anualmente, una vez descontadas las subvenciones públicas concedidas, equivale a diez mensualidades ordinarias de gastos comunes. Varios vecinos exigen someterlo a votación de 3/5. ¿Qué establece la LPH?",
+      "opciones": [
+        "Exige acuerdo de la mayoría del total de propietarios y cuotas por tratarse de la instalación de un nuevo ascensor.",
+        "Exige acuerdo de 3/5 del total de propietarios y cuotas al superar las tres mensualidades ordinarias de gastos comunes.",
+        "Requiere unanimidad porque instalar un ascensor altera el título constitutivo y ocupa zonas comunes de la escalera.",
+        "Es una obra obligatoria sin necesidad de acuerdo previo de la Junta al no superar las doce mensualidades anuales netas."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 10.1.b y art. 17.2 LPH",
+      "explicacion": "El art. 10.1.b LPH declara obligatorias y sin necesidad de acuerdo previo de la Junta las obras de accesibilidad (incluido ascensor) solicitadas por propietarios en cuya vivienda vivan, trabajen o presten servicios personas con discapacidad o mayores de 70 años, siempre que el importe repercutido anualmente, descontadas ayudas y subvenciones, no exceda de 12 mensualidades ordinarias de gastos comunes. Solo si excede ese umbral se requiere el acuerdo de mayoría del total del art. 17.2 LPH.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q015",
+      "vagon": 1,
+      "tema": "Convocatoria de Junta y mayorías cualificadas LPH",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "base",
+      "pregunta": "Conforme a la Ley de Propiedad Horizontal, ¿cuál es la antelación mínima exigida para convocar una Junta ordinaria de propietarios y qué mayoría requiere el acuerdo para establecer o suprimir el servicio de portería o conserjería?",
+      "opciones": [
+        "Quince días naturales de antelación para la Junta ordinaria y mayoría simple de asistentes para suprimir la portería.",
+        "Seis días de antelación para la Junta ordinaria y voto favorable de 3/5 del total de propietarios y cuotas para la portería.",
+        "Seis días de antelación para la Junta ordinaria y unanimidad del total de propietarios y cuotas para suprimir la portería.",
+        "Diez días hábiles de antelación para la Junta ordinaria y mayoría absoluta del total de cuotas para suprimir la portería."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 16.3 y 17.3 LPH",
+      "explicacion": "El art. 16.3 LPH fija una antelación mínima de 6 días para la citación a Juntas ordinarias (y el tiempo suficiente para que llegue a conocimiento de todos en las extraordinarias), debiendo incluir orden del día y relación de morosos. Por su parte, el establecimiento o supresión de los servicios de portería, conserjería, vigilancia u otros servicios comunes de interés general exige 3/5 del total de propietarios y cuotas (art. 17.3 LPH).",
+      "curiosidad": null
+    },
+    {
+      "id": "Q016",
+      "vagon": 1,
+      "tema": "Ejecución hipotecaria: vencimiento anticipado LCCI",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Elena, enfermera en València, suscribió en 2016 un préstamo hipotecario de 200.000 € a dieciséis años garantizado con su vivienda habitual. En el décimo año de vigencia del contrato pierde su empleo y deja de pagar cuotas. Además de la mora y del requerimiento previo concediendo al menos un mes, ¿qué umbral mínimo de impago exige la ley para declarar el vencimiento anticipado?",
+      "opciones": [
+        "Al encontrarse en la segunda mitad del préstamo, el 7% del capital concedido o quince cuotas mensuales impagadas.",
+        "Al encontrarse en la segunda mitad del préstamo, el 3% del capital concedido o doce cuotas mensuales impagadas.",
+        "Al ser un contrato anterior a 2019, basta el impago de tres cuotas mensuales conforme a la redacción original de la LEC.",
+        "Al encontrarse en la segunda mitad del préstamo, el 10% del capital pendiente o dieciocho cuotas mensuales impagadas."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 24 LCCI (Ley 5/2019); art. 129 bis LH",
+      "explicacion": "El art. 24 LCCI y el art. 129 bis LH imponen con carácter imperativo (incluso respecto a préstamos anteriores no vencidos antes de su vigencia) dos tramos para personas físicas con garantía sobre vivienda: primera mitad de duración → 3% del capital concedido o 12 cuotas mensuales; segunda mitad (aquí año 10 de 16) → 7% del capital concedido o 15 cuotas mensuales, siempre tras requerimiento previo dando al menos 1 mes.",
+      "curiosidad": "Fíjate siempre en el año del préstamo respecto a su duración total: Cardós suele esconder el tramo en fechas concretas (año 2 de 10 = 1.ª mitad; año 10 de 16 = 2.ª mitad)."
+    },
+    {
+      "id": "Q017",
+      "vagon": 1,
+      "tema": "Cláusulas abusivas: intereses moratorios",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En una ejecución hipotecaria seguida en Paterna sobre la vivienda habitual de Óscar por un préstamo suscrito en 2014 con un interés remuneratorio del 2,5% y un interés moratorio del 18%, el juzgado declara abusiva la cláusula de intereses moratorios. Según la jurisprudencia del TJUE y del Tribunal Supremo, ¿qué consecuencia jurídica produce esa nulidad?",
+      "opciones": [
+        "El juez debe moderar e integrar el tipo moratorio abusivo sustituyéndolo por el interés legal del dinero más dos puntos.",
+        "Se suprimen tanto el interés moratorio como el remuneratorio, quedando el préstamo completamente gratuito desde el impago.",
+        "Se suprime íntegramente el recargo moratorio sin integración judicial, pero sigue devengándose el interés remuneratorio del 2,5%.",
+        "El juez sustituye automáticamente el 18% por el tope supletorio actual del interés remuneratorio incrementado en tres puntos."
+      ],
+      "correcta": 2,
+      "baseLegal": "STJUE 7/8/2018; STS Pleno 28/11/2018; art. 114 LH",
+      "explicacion": "Conforme a la STJUE de 7/8/2018 y la STS de 28/11/2018, la abusividad del interés de demora conlleva la supresión total del incremento moratorio (sin que el juez pueda moderar ni integrar la cláusula), pero subsiste y continúa devengándose el interés remuneratorio pactado (aquí 2,5%) hasta el completo pago. El tope imperativo de remuneratorio + 3 puntos del art. 114.III LH opera para préstamos posteriores a la LCCI 5/2019.",
+      "curiosidad": "No confundas las dos reglas: el tope «remuneratorio + 3 puntos» (art. 114 LH) es el límite legal para nuevas hipotecas LCCI; si una cláusula antigua se declara abusiva, no se rebaja a +3, sino que se elimina por completo el recargo y sigue solo el remuneratorio."
+    },
+    {
+      "id": "Q018",
+      "vagon": 1,
+      "tema": "Ejecución hipotecaria: control de oficio y oposición",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Notificado el auto despachando ejecución hipotecaria en un juzgado de Orihuela, la abogada de la parte ejecutada detecta una cláusula suelo abusiva que altera el saldo reclamado. ¿De qué plazo dispone para formular oposición del art. 695 LEC, y qué trámites rigen si el juez advierte de oficio una posible cláusula abusiva antes de despachar ejecución?",
+      "opciones": [
+        "Veinte días para oponerse por cualquier causa civil, y en control de oficio audiencia de diez días con resolución en tres.",
+        "Diez días para oponerse por causas tasadas del art. 695 LEC, y en control de oficio audiencia de quince días y auto en cinco.",
+        "Cinco días para oponerse por causas tasadas del art. 695 LEC, y en control de oficio resolución directa sin audiencia previa.",
+        "Diez días para oponerse sin efecto suspensivo, y en control de oficio audiencia de veinte días con resolución en diez días."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 552.1 y 695 LEC",
+      "explicacion": "El ejecutado cuenta con un plazo de 10 días desde la notificación del despacho para oponerse exclusivamente por las causas tasadas del art. 695 LEC (extinción de garantía/obligación, error en saldo o carácter abusivo de cláusula que fundamente la ejecución o determine la cantidad exigible). En el control judicial de oficio del art. 552.1 LEC, el tribunal da audiencia a las partes por 15 días y resuelve en los 5 días hábiles siguientes.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q019",
+      "vagon": 1,
+      "tema": "Gastos de constitución de hipoteca tras RDL 17/2018 y LCCI",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "base",
+      "pregunta": "En un préstamo hipotecario sobre vivienda concertado entre una entidad bancaria y un consumidor tras la entrada en vigor del RDL 17/2018 y la Ley 5/2019 (LCCI), ¿cómo se distribuyen legalmente los gastos de formalización de la garantía?",
+      "opciones": [
+        "El consumidor asume notaría, registro e IAJD, mientras el banco paga la gestoría y el coste íntegro de la tasación.",
+        "Todos los gastos de notaría, registro, gestoría, tasación e IAJD se reparten estrictamente al cincuenta por ciento.",
+        "El banco abona únicamente el IAJD y el registro, correspondiendo al consumidor notaría, gestoría y tasación del bien.",
+        "El banco paga notaría, registro, gestoría e IAJD, mientras el consumidor abona la tasación y las copias que solicite."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 14.1.e LCCI (Ley 5/2019); RDL 17/2018",
+      "explicacion": "Desde el RDL 17/2018 (que atribuyó el IAJD al prestamista) y la LCCI 5/2019, el régimen legal vigente impone al banco los gastos de notaría, inscripción en el Registro de la Propiedad, gestoría e Impuesto de Actos Jurídicos Documentados (IAJD). El prestatario consumidor asume únicamente el gasto de tasación del inmueble y el coste de las copias notariales que solicite.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q020",
+      "vagon": 1,
+      "tema": "Cláusulas abusivas: índice IRPH",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En un juicio ordinario en Elx en el que un consumidor impugna la cláusula de interés variable referenciada al IRPH de su hipoteca, la entidad financiera se opone alegando que, al ser un índice oficial publicado en el BOE junto con su definición normativa, la cláusula supera automáticamente el control de transparencia. Conforme a la STJUE de 15/7/2023 y la STS de 3/7/2025, ¿prospera esta defensa del banco?",
+      "opciones": [
+        "Sí, porque cualquier índice oficial aprobado por el Banco de España queda exento del control de transparencia material.",
+        "Sí, salvo que el consumidor demuestre que el banco manipuló aritméticamente el cálculo mensual publicado en el BOE.",
+        "No, porque la publicación en el BOE no basta por sí sola; se exige información transparente sobre su cálculo y carga real.",
+        "No, porque el IRPH ha sido declarado nulo de pleno derecho en todos los contratos hipotecarios sin examen caso por caso."
+      ],
+      "correcta": 2,
+      "baseLegal": "STJUE 15/7/2023; STS 3/7/2025",
+      "explicacion": "Tanto la STJUE de 15/7/2023 como la STS de 3/7/2025 rechazan que la mera publicación oficial del IRPH en el BOE sustituya sin más la obligación precontractual de transparencia del profesional. Debe verificarse caso por caso si el consumidor recibió información accesible y suficiente sobre los elementos de cálculo (como la utilización de tasas TAE que incluyen comisiones y la conveniencia de diferencial negativo según la Circular 5/1994) para comprender su carga económica real.",
+      "curiosidad": "El tema del IRPH es jurisprudencia vivísima (STS 3/7/2025 incorporada a los apuntes 2026/2027 de Cardós): ni es automáticamente válido por salir en el BOE ni automáticamente nulo sin análisis de transparencia."
+    },
+    {
+      "id": "Q021",
+      "vagon": 1,
+      "tema": "Inscripción constitutiva de la hipoteca y título ejecutivo",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Una entidad no emisora de cédulas ni bonos hipotecarios intenta despachar ejecución hipotecaria en Vila-real por dos préstamos impagados: el primero consta en escritura pública todavía no inscrita en el Registro de la Propiedad; el segundo sí está inscrito, pero la entidad acompaña a la demanda únicamente una copia simple notarial. ¿Puede despacharse ejecución hipotecaria en alguno de los dos supuestos?",
+      "opciones": [
+        "En ninguno: la inscripción registral es constitutiva para que nazca la hipoteca y se exige copia con carácter ejecutivo.",
+        "Solo en el segundo préstamo, pues una vez inscrita la hipoteca en el Registro basta aportar copia simple y nota simple.",
+        "Solo en el primer préstamo, pues la escritura pública perfecciona la hipoteca entre partes aunque falte la inscripción.",
+        "En ambos préstamos, ya que la inscripción registral tiene efectos meramente declarativos y la copia simple es subsanable."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 1875 CC; art. 130 LH; arts. 517.2.4º y 685.4 LEC",
+      "explicacion": "La hipoteca es uno de los escasos derechos reales de inscripción constitutiva en nuestro ordenamiento (arts. 1875 CC y 130 LH): sin inscripción registral no existe derecho real de hipoteca, solo acción personal. Además, para despachar ejecución se requiere copia de la escritura expedida con carácter ejecutivo (art. 517.2.4º LEC); la flexibilización del art. 685.4 LEC (certificación registral + cualquier copia autorizada) solo rige para entidades emisoras de cédulas o bonos hipotecarios.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q022",
+      "vagon": 1,
+      "tema": "Cláusula suelo y extensión hipotecaria de intereses",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En relación con la eficacia temporal de la nulidad de la cláusula suelo y la regla general de cobertura hipotecaria de intereses frente a terceros del art. 114 de la Ley Hipotecaria, señale la afirmación jurídicamente exacta:",
+      "opciones": [
+        "La cláusula suelo solo obliga a restituir desde mayo de 2013 y la hipoteca cubre por defecto cinco años de intereses.",
+        "La STJUE de 21/12/2016 impuso retroactividad plena en la cláusula suelo y el art. 114 LH cubre dos años más la anualidad corriente, máximo cinco.",
+        "La STJUE de 21/12/2016 mantuvo la irretroactividad de 2013 y el art. 114 LH limita los intereses frente a terceros a tres años sin pacto.",
+        "La cláusula suelo produce restitución retroactiva plena y el art. 114 LH permite pactar sin límite temporal los intereses cubiertos."
+      ],
+      "correcta": 1,
+      "baseLegal": "STJUE 21/12/2016 (corrigiendo STS 13/05/2013); art. 114.I y II LH",
+      "explicacion": "La célebre STJUE de 21/12/2016 corrigió la limitación temporal fijada por la STS de 13/05/2013, declarando la retroactividad plena de las cantidades cobradas de más por cláusula suelo abusiva. Por otro lado, salvo pacto en contrario, la hipoteca asegura en perjuicio de tercero únicamente los intereses de los dos últimos años transcurridos y la parte vencida de la anualidad corriente, sin que en ningún caso pueda pactarse cobertura superior a cinco años (art. 114 LH).",
+      "curiosidad": null
+    },
+    {
+      "id": "Q023",
+      "vagon": 1,
+      "tema": "Fianza: extinción por prórroga no consentida",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Alzira, la sociedad suministradora Cítricos de la Ribera SL concede a uno de sus clientes una prórroga expresa de seis meses para abonar una factura vencida de 30.000 €, pero omite recabar el consentimiento de Héctor, que había afianzado solidariamente esa deuda. Vencida la prórroga sin cobro, la acreedora reclama los 30.000 € a Héctor. ¿Puede este librarse del pago?",
+      "opciones": [
+        "No, porque al haberse pactado la fianza con carácter solidario el fiador queda vinculado por todas las novaciones de plazo.",
+        "No, porque la prórroga beneficia al deudor principal y solo reduce los intereses moratorios devengados frente al fiador.",
+        "Sí, pero únicamente si acredita que durante esos seis meses el deudor principal devino insolvente por culpa del acreedor.",
+        "Sí, porque la prórroga concedida al deudor por el acreedor sin consentimiento del fiador extingue la fianza ex art. 1851 CC."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 1851 CC",
+      "explicacion": "El art. 1851 CC establece rotundamente que la prórroga concedida al deudor por el acreedor sin el consentimiento del fiador extingue la fianza. Esta causa especial de extinción —junto con la dación en pago voluntaria (art. 1849) y el hecho del acreedor que impide la subrogación (art. 1852)— protege al fiador frente al agravamiento unilateral de su riesgo y rige también en la fianza solidaria.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q024",
+      "vagon": 1,
+      "tema": "Fianza: beneficio de excusión y excepciones oponibles",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En Dénia, Blanca presta fianza simple (sin renunciar a beneficios ni pactar solidaridad) garantizando una deuda contraída por su sobrino de diecisiete años. Al declararse el concurso de acreedores del sobrino, el acreedor reclama directamente a Blanca, quien opone tanto el beneficio de excusión como la menor edad del deudor principal. ¿Prosperan sus defensas?",
+      "opciones": [
+        "Procede el beneficio de excusión al ser fianza simple, pero no puede oponer la menor edad por ser excepción personal.",
+        "No procede el beneficio de excusión por concurso del deudor, y tampoco puede oponer la menor edad del deudor principal.",
+        "Procede el beneficio de excusión al ser fianza simple, y además puede oponer la menor edad al ser inherente a la deuda.",
+        "No procede el beneficio de excusión por concurso del deudor, pero sí puede oponer la menor edad como causa de nulidad."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1831.3º y 1853 CC",
+      "explicacion": "El beneficio de excusión queda excluido legalmente en cuatro supuestos del art. 1831 CC: renuncia expresa, obligación solidaria, concurso del deudor o imposibilidad de demandarlo en España. Además, el art. 1853 CC permite al fiador oponer al acreedor todas las excepciones inherentes a la deuda, pero nunca las puramente personales del deudor (como la menor edad o las medidas de apoyo por discapacidad).",
+      "curiosidad": null
+    },
+    {
+      "id": "Q025",
+      "vagon": 1,
+      "tema": "Aval a primer requerimiento y exceptio doli",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Una promotora de Xàbia exige a su constructora un aval bancario a primer requerimiento de 90.000 € para garantizar la correcta entrega de unas viviendas. Ante unas patologías constructivas discutidas, la promotora requiere el pago al banco avalista, pero la entidad se niega exigiendo sentencia firme o pericial que acredite previamente el incumplimiento del contrato de obra. ¿Es lícita la negativa bancaria?",
+      "opciones": [
+        "Sí, porque al ser una garantía personal accesoria el banco puede oponer todas las excepciones derivadas del contrato de obra.",
+        "Sí, porque antes de pagar cualquier aval a primer requerimiento el beneficiario debe probar de modo fehaciente el daño.",
+        "No, porque es una garantía abstracta e independiente cuyo pago solo cede si el garante acredita abuso o fraude manifiesto.",
+        "No, porque en el aval a primer requerimiento el banco no puede negarse a pagar bajo ninguna circunstancia, ni ante fraude."
+      ],
+      "correcta": 2,
+      "baseLegal": "SSTS 10/06/2014 y 31/05/2023",
+      "explicacion": "A diferencia de la fianza, el aval a primer requerimiento es una garantía autónoma, abstracta e independiente de la relación subyacente (STS 31/05/2023): el garante debe pagar al simple requerimiento sin oponer excepciones del contrato garantizado ni exigir prueba del incumplimiento. Su único límite es la exceptio doli (fraude o abuso manifiesto del beneficiario), cuya prueba incumbe al garante (STS 10/06/2014).",
+      "curiosidad": "Dilema clásico en la práctica inmobiliaria: el aval a primer requerimiento invierte el orden del pleito —«primero se paga y luego se litiga»—, salvo prueba líquida de fraude (exceptio doli)."
+    },
+    {
+      "id": "Q026",
+      "vagon": 1,
+      "tema": "Arras confirmatorias, penitenciales y penales",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Alboraia, Marcos y Lucía firman un contrato privado de compraventa de vivienda en el que el comprador entrega 15.000 € bajo la cláusula literal «en concepto de arras y señal a cuenta del precio conforme al art. 1454 CC», pero sin estipular expresamente facultad alguna de desistir. Dos semanas después, Lucía recibe una oferta superior y pretende desligarse devolviendo 30.000 €. ¿Puede desistir válidamente?",
+      "opciones": [
+        "No, porque la interpretación es restrictiva y sin pacto inequívoco de desistimiento las arras se presumen confirmatorias.",
+        "Sí, porque la sola mención expresa al art. 1454 CC en el clausulado convierte automáticamente la señal en penitencial.",
+        "Sí, porque en toda compraventa civil entre particulares las entregas a cuenta permiten desistir devolviendo el doble.",
+        "No, porque las arras civiles son siempre penales y obligan a cumplir salvo que se formalicen mediante escritura pública."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 1454 CC; art. 343 CCom; jurisprudencia TS",
+      "explicacion": "La jurisprudencia del Tribunal Supremo interpreta de forma sumamente restrictiva las arras penitenciales del art. 1454 CC: no basta emplear la palabra «arras» ni siquiera citar numéricamente el art. 1454 CC si el clausulado no expresa de manera clara e inequívoca la facultad recíproca de desistir (perdiendo la entrega o devolviéndola duplicada). En caso de duda, se califican como confirmatorias (mera señal a cuenta del precio).",
+      "curiosidad": "Truco de redacción de contratos: si quieres arras penitenciales de verdad, no te conformes con citar el art. 1454 CC; escribe expresamente que cualquiera podrá desistir libremente perdiendo la señal o devolviéndola duplicada."
+    },
+    {
+      "id": "Q027",
+      "vagon": 1,
+      "tema": "Cartas de patrocinio y seguro de caución",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Una sociedad matriz de Paterna remite a un banco una carta comprometiéndose expresa e irrevocablemente a mantener la solvencia de su filial y a atender sus pagos en caso de incumplimiento. Paralelamente, la filial contrata un seguro de caución en lugar de un aval bancario para garantizar un contrato público. ¿Qué características jurídicas definen a ambas figuras?",
+      "opciones": [
+        "La carta solo genera un deber moral sin fuerza obligatoria, y el seguro de caución eleva el endeudamiento en la CIRBE.",
+        "La carta obliga a la matriz únicamente de forma subsidiaria, y el seguro de caución exige inmovilizar saldo en el banco.",
+        "La carta solo vincula si se inscribe en el Registro Mercantil, y el seguro de caución se rige por las reglas de la fianza.",
+        "Es una carta de patrocinio fuerte que obliga solidariamente a la matriz, y el seguro de caución no computa en la CIRBE."
+      ],
+      "correcta": 3,
+      "baseLegal": "SSTS 2009 y 2016 (cartas patrocinio); art. 68 LCS (seguro de caución)",
+      "explicacion": "Las cartas de patrocinio o confort «fuertes» —frente a las débiles, que son meras declaraciones de confianza— contienen compromisos jurídicos claros e inequívocos que vinculan a la matriz como garante solidaria (SSTS 2009 y 2016). Por su parte, el seguro de caución (art. 68 LCS) presenta la gran ventaja financiera de no figurar en el pasivo ni computar en la CIRBE, siendo habitualmente más flexible y económico que el aval bancario.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q028",
+      "vagon": 1,
+      "tema": "Fianza: acción de relevación y dación en pago",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En el régimen de la fianza del Código Civil, ¿en qué caso puede el fiador ejercitar la acción de relevación previa al pago del art. 1843 CC, y qué consecuencia produce que el acreedor acepte voluntariamente un inmueble en pago de la deuda y posteriormente sufra evicción?",
+      "opciones": [
+        "Puede relevarse a los cinco años en deudas sin plazo fijo, y la evicción posterior revive automáticamente la fianza.",
+        "Solo puede relevarse tras pagar al acreedor, y la dación en pago únicamente libera al fiador si no hay evicción posterior.",
+        "Puede relevarse al cabo de diez años en deudas sin plazo fijo, y la dación en pago voluntaria extingue la fianza aunque haya evicción.",
+        "Puede relevarse si el deudor se atrasa una cuota, y la dación en pago reduce la fianza al valor catastral de la finca."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 1843.5º y 1849 CC",
+      "explicacion": "Antes de haber pagado, el art. 1843 CC faculta al fiador para proceder contra el deudor principal en cinco supuestos, entre ellos al cabo de 10 años cuando la obligación principal no tiene término fijo de vencimiento (salvo naturaleza permanente). Además, conforme al art. 1849 CC, si el acreedor acepta voluntariamente un inmueble u otros efectos en pago de la deuda, el fiador queda liberado aunque el acreedor los pierda después por evicción.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q029",
+      "vagon": 1,
+      "tema": "Cláusula penal accesoria y derecho de retención",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "base",
+      "pregunta": "Un taller mecánico de Torrent repara el motor de una furgoneta por 4.200 € y su dueño se niega a pagar alegando que una cláusula penal pactada en el presupuesto es nula y que ello arrastra la nulidad de todo el contrato de obra. El mecánico decide no devolver el vehículo hasta cobrar la reparación. ¿Qué establece el Código Civil?",
+      "opciones": [
+        "La nulidad de la cláusula penal no afecta a la obligación principal, y el contratista tiene derecho de retención sobre el mueble.",
+        "La nulidad de la cláusula penal anula la obligación principal, y el contratista debe devolver el vehículo y reclamar judicialmente.",
+        "La nulidad de la cláusula penal no afecta a la obligación principal, pero el contratista carece de derecho de retención en muebles.",
+        "La nulidad de la obligación principal no afecta a la cláusula penal, y el contratista puede vender el vehículo sin subasta."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 1155 y 1600 CC",
+      "explicacion": "Por su carácter accesorio (art. 1155 CC), la nulidad de la obligación principal lleva consigo la de la cláusula penal, pero la nulidad de la cláusula penal no lleva consigo la de la obligación principal. Asimismo, el art. 1600 CC concede al que ha ejecutado una obra en cosa mueble el derecho de retenerla en prenda hasta que se le pague.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q030",
+      "vagon": 1,
+      "tema": "Opción de compra: plazo registral vs. civil y declaración recepticia",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En Xàtiva, Rosa concede a una bodega en escritura pública una opción de compra sobre una masía por plazo de seis años, fijando prima y pacto expreso de inscripción registral. Al presentarla en el Registro se deniega el asiento. Llegado el último día del plazo civil, la bodega envía un burofax ejerciendo la opción, pero Rosa elude deliberadamente su recepción. ¿Qué régimen aplica?",
+      "opciones": [
+        "La opción de seis años es nula civilmente y no inscribible, por lo que el ejercicio final de la bodega carece de eficacia.",
+        "La opción es válida civilmente pero no inscribible al exceder cuatro años, y Rosa no puede ampararse en su mala fe esquiva.",
+        "La opción es válida civilmente e inscribible por los cuatro primeros años, pero el burofax no recibido extingue el derecho.",
+        "La opción es nula en el exceso sobre cuatro años y el plazo es de prescripción, interrumpiéndose al emitir el burofax."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 14 RH; STS 15/12/1997; STS 17/10/2010",
+      "explicacion": "El art. 14 del Reglamento Hipotecario exige para inscribir el derecho de opción que el plazo no exceda de 4 años (salvo arrendamiento con opción), pero un plazo superior (6 años) es plenamente válido y vinculante en el plano civil entre las partes, simplemente no inscribible. Además, aunque el ejercicio de la opción es una declaración recepticia sujeta a caducidad, la STS 17/10/2010 impide que el concedente esquivo se beneficie de su propia mala fe.",
+      "curiosidad": "Distingue siempre el límite registral del civil: 4 años es el tope para inscribir en el Registro (art. 14 RH), nunca un límite de validez civil del contrato."
+    },
+    {
+      "id": "Q031",
+      "vagon": 1,
+      "tema": "Representación y mandato expreso para actos de riguroso dominio",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Gandia, Emilio otorgó a su hija Beatriz un poder general en escritura pública que incluía expresamente la facultad de «vender, permutar e hipotecar cualesquiera bienes inmuebles», aunque sin reseñar finca alguna en concreto. Al año siguiente, Beatriz vende un apartamento de Emilio y sus hermanos demandan la nulidad por falta de poder específico sobre ese piso. Según la STS 27/11/2019, ¿es válida la venta?",
+      "opciones": [
+        "No, porque el art. 1713 CC exige identificar por referencia registral cada inmueble que vaya a enajenarse o hipotecarse.",
+        "No, porque todo poder concebido en términos generales solo comprende actos de mera administración aunque cite la venta.",
+        "Sí, pero solo si Emilio ratifica la compraventa en escritura pública dentro de los cuatro años siguientes a la firma.",
+        "Sí, porque al incluir expresamente actos de riguroso dominio como enajenar, no hace falta especificar los bienes concretos."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 1713 CC; STS 27/11/2019",
+      "explicacion": "El art. 1713 CC dispone que el mandato concebido en términos generales no comprende más que los actos de administración, requiriendo mandato expreso para transigir, enajenar o hipotecar. Sin embargo, la importante STS de 27/11/2019 precisó que basta con que el poder general incluya expresamente la facultad de realizar esos actos de riguroso dominio, sin necesidad de detallar o identificar individualmente los bienes concretos.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q032",
+      "vagon": 1,
+      "tema": "Autocontrato en representación voluntaria y representación legal",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Elx, un apoderado voluntario expresamente autorizado por su poderdante compra para sí una nave industrial al precio de tasación fijado de antemano por el dueño. Paralelamente, un padre vende a una sociedad unipersonal de su propiedad un piso de su hijo menor sin autorización judicial ni defensor judicial. ¿Cuál es la calificación jurídica de ambos autocontratos?",
+      "opciones": [
+        "El voluntario es válido por autorización expresa y ausencia de conflicto de intereses; el legal incurre en nulidad absoluta.",
+        "El voluntario es anulable en cuatro años por regla general; el legal es válido si el precio coincide con el valor catastral.",
+        "Ambos autocontratos incurren en nulidad absoluta de pleno derecho por vulnerar la prohibición general del Código Civil.",
+        "El voluntario es válido por autorización expresa y ausencia de conflicto; el legal es anulable y confirmable por el padre."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 166, 1259 y 1459 CC; doctrina TS",
+      "explicacion": "En la representación voluntaria el autocontrato es válido cuando existe autorización previa o ratificación del poderdante y queda conjurado el conflicto de intereses (aquí, además, el precio venía objetivamente fijado por el dueño). Por el contrario, el autocontrato en representación legal (progenitores, tutores) sin autorización judicial o intervención de defensor judicial se sanciona con nulidad absoluta de pleno derecho.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q033",
+      "vagon": 1,
+      "tema": "Contratos Agrarios Valencianos: venta a ull vs. per arrovat",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Alzira, un citricultor y un comercio exportador celebran un contrato agrario valenciano por el que venden toda la cosecha de naranjas aún pendiente en los árboles por un precio global cerrado estimado previamente por un alfarrassador, asumiendo el comprador el pago pactado aunque finalmente recolecte menos kilos. ¿Qué modalidad han celebrado conforme a la Ley 3/2013 LCRJA?",
+      "opciones": [
+        "Compraventa per arrovat en su modalidad tot comptat, donde el precio se liquida según los kilos brutos recolectados.",
+        "Compraventa per arrovat en su modalidad mesurada, donde el precio depende del calibre y diámetro del fruto recogido.",
+        "Compraventa estimada o a ull, regulada en los arts. 1 a 12 de la Ley 3/2013 LCRJA, a riesgo y ventura del comprador.",
+        "Compraventa per arrovat en su modalidad neta, que permite al comprador descartar el fruto defectuoso y pagar por peso."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 1–12 y 26–29 Ley 3/2013 LCRJA (Comunitat Valenciana)",
+      "explicacion": "La compraventa estimada o «a ull» (arts. 1–12 Ley 3/2013 LCRJA) consiste en la venta de la totalidad de la cosecha antes de recogerla por un precio alzado estimado por el «alfarrassador» (corredor/mandatario del comprador), de modo que el comprador paga lo estipulado aunque recoja menor cantidad. Se contrapone a la venta «per arrovat» o a peso (arts. 13–25), cuyas submodalidades son «tot comptat», «mesurada» y «neta».",
+      "curiosidad": "Guiño personal del profesor: Cardós tiene Diploma de Especialización en Derecho Civil Valenciano y suele incluir al menos una cuestión sobre la Ley 3/2013 LCRJA."
+    },
+    {
+      "id": "Q034",
+      "vagon": 1,
+      "tema": "Ley 3/2013 LCRJA: vigencia constitucional, tornallom y forma",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "base",
+      "pregunta": "En relación con la Ley 3/2013, de Contratos y otras Relaciones Jurídicas Agrarias de la Comunitat Valenciana (LCRJA), señale la afirmación jurídicamente correcta:",
+      "opciones": [
+        "Fue anulada en 2016 por el Tribunal Constitucional junto con las leyes valencianas de régimen matrimonial y sucesiones.",
+        "Es la única ley civil valenciana vigente tras las SSTC de 2016, exige forma escrita y hace exigible el tornallom vecinal.",
+        "Permite la celebración puramente verbal de los contratos citrícolas y configura el tornallom como mera cortesía no exigible.",
+        "Regula exclusivamente los arrendamientos históricos valencianos avalados por la STC 121/1992 y excluye la venta de cosechas."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 55 y 56 Ley 3/2013 LCRJA; STC 121/1992 y SSTC 2016",
+      "explicacion": "Tras las sentencias del Tribunal Constitucional de 2016 que declararon inconstitucionales las leyes valencianas de régimen económico matrimonial, custodia compartida y uniones de hecho, la Ley 3/2013 LCRJA —apoyada en la tradición foral agraria avalada por la STC 121/1992— es la única ley civil valenciana plenamente vigente. Exige forma escrita (art. 56) y regula el «tornallom» (art. 55) como ayuda mutua agrícola sin retribución pero jurídicamente exigible.",
+      "curiosidad": "El tornallom no es un simple favor entre vecinos: el art. 55 LCRJA concede acción jurídica para exigir reciprocidad de horas trabajadas o indemnización sustitutoria."
+    },
+    {
+      "id": "Q035",
+      "vagon": 1,
+      "tema": "Cauce procesal: nulidad absoluta vs. anulabilidad",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En un juicio ordinario en València en el que una entidad reclama el cumplimiento de un contrato financiero, el demandado se limita en su contestación a alegar como mera excepción material, sin formular demanda reconvencional, que prestó su consentimiento viciado por error esencial y excusable. ¿Puede el juzgado acoger la anulabilidad del contrato por esa vía?",
+      "opciones": [
+        "Sí, porque el art. 408.2 LEC permite invocar tanto la nulidad absoluta como la anulabilidad mediante simple excepción.",
+        "Sí, porque el error esencial y excusable determina la inexistencia del contrato y el juez debe apreciarlo de oficio.",
+        "No, porque ni la nulidad absoluta ni la anulabilidad pueden oponerse al contestar; ambas exigen un proceso independiente.",
+        "No, porque la anulabilidad exige demanda o reconvención expresa y no cabe por mera excepción, a diferencia de la nulidad."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 408.2–3 LEC; STS 23/3/2018",
+      "explicacion": "Diferencia procesal de primer orden: la nulidad absoluta sí puede hacerse valer tanto por demanda o reconvención como por mera excepción en la contestación (art. 408.2–3 LEC, con traslado al actor para alegar y fuerza de cosa juzgada). En cambio, la anulabilidad (vicios del consentimiento, falta de capacidad) exige sentencia constitutiva y solo puede ejercitarse mediante demanda o reconvención expresa, nunca por simple excepción (STS 23/3/2018).",
+      "curiosidad": "Error fatal en el ejercicio profesional: si contestas una demanda alegando error o dolo sin articular reconvención expresa, el juez no podrá anular el contrato."
+    },
+    {
+      "id": "Q036",
+      "vagon": 1,
+      "tema": "Disposición de bienes gananciales sin consentimiento conyugal",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Casados en sociedad de gananciales en Sagunt, Fernando dona a su hermano un local comercial ganancial sin consentimiento de su esposa Isabel. Esa misma semana, Fernando vende a un tercero un garaje ganancial también a espaldas de Isabel. ¿Qué tipo de ineficacia jurídica afecta a cada uno de los dos actos dispositivos?",
+      "opciones": [
+        "Ambos actos son nulos de pleno derecho de forma imprescriptible por faltar el consentimiento conjunto de los cónyuges.",
+        "La donación gratuita es anulable en cuatro años y la venta onerosa es nula de pleno derecho por perjudicar al patrimonio.",
+        "La donación gratuita es nula de pleno derecho, mientras que la venta onerosa es anulable en cuatro años desde la disolución.",
+        "Ambos actos son meramente rescindibles por fraude al cónyuge en el plazo de cuatro años desde que Isabel los conozca."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 1301, 1322.I, 1322.II y 1378 CC",
+      "explicacion": "El art. 1322 CC establece un doble régimen clarísimo: los actos de disposición a título oneroso sobre bienes gananciales realizados por un solo cónyuge sin el consentimiento del otro son anulables (plazo de caducidad de 4 años desde la disolución de la sociedad o del matrimonio, salvo conocimiento previo, art. 1301 CC); en cambio, los actos a título gratuito sin dicho consentimiento son nulos de pleno derecho (arts. 1322.II y 1378 CC).",
+      "curiosidad": null
+    },
+    {
+      "id": "Q037",
+      "vagon": 1,
+      "tema": "Rescisión por fraude de acreedores (acción pauliana)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Condenado por sentencia firme en Alicante a pagar 60.000 €, Nicolás dona su apartamento de la playa a su sobrino y vende su coche a un amigo por un precio muy inferior al de mercado, quedándose sin ningún otro bien ejecutable. El acreedor ejercita la acción rescisoria pauliana. ¿Cómo operan el carácter de la acción y las presunciones legales de fraude?",
+      "opciones": [
+        "Es subsidiaria, la donación se presume fraudulenta iuris et de iure y la venta tras sentencia condenatoria iuris tantum.",
+        "Es directa sin exigir insolvencia previa, y tanto la donación como la venta se presumen fraudulentas iuris et de iure.",
+        "Es subsidiaria, pero el acreedor debe probar siempre el consilium fraudis tanto en la donación como en la compraventa.",
+        "Es subsidiaria, la donación se presume fraudulenta iuris tantum y la venta tras sentencia condenatoria iuris et de iure."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 1291.3º, 1294 y 1297 CC",
+      "explicacion": "La rescisión es siempre una acción subsidiaria (art. 1294 CC): solo cabe cuando el perjudicado carece de todo otro recurso legal para cobrar (insolvencia del deudor). El art. 1297 CC presume fraudulentos iuris et de iure (sin prueba en contrario) todos los contratos a título gratuito, y presume iuris tantum (admite prueba en contrario) las enajenaciones a título oneroso realizadas por personas contra las cuales se hubiese pronunciado antes sentencia condenatoria o mandamiento de embargo.",
+      "curiosidad": "Memoria rápida del art. 1297 CC: Gratuitas = iuris et de iure (sin escapatoria); Onerosas con sentencia o embargo previo = iuris tantum (cabe prueba en contrario)."
+    },
+    {
+      "id": "Q038",
+      "vagon": 1,
+      "tema": "Anulabilidad: intimidación por tercero y cómputo del plazo",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En Paterna, Pablo firmó en marzo de 2020 un contrato de compraventa de participaciones sociales bajo graves amenazas dirigidas contra su familia por un tercero ajeno al comprador. La situación intimidatoria cesó finalmente en junio de 2023. En noviembre de 2025, Pablo consulta si todavía está a tiempo de impugnar el contrato aunque el comprador no hubiera intervenido en las amenazas.",
+      "opciones": [
+        "No, porque el plazo de cuatro años empezó al firmarse el contrato en marzo de 2020 y caducó en marzo de 2024.",
+        "Sí, porque la intimidación invalida el contrato aunque proceda de un tercero y los cuatro años cuentan desde junio de 2023.",
+        "No, porque las amenazas de un tercero ajeno al contrato solo generan responsabilidad penal y no anulan la compraventa.",
+        "Sí, pero solo porque la intimidación grave convierte el negocio en nulo de pleno derecho sin sujeción a plazo alguno."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1268 y 1301 CC",
+      "explicacion": "A diferencia del dolo (que debe provenir de uno de los contratantes y no ser recíproco, art. 1270 CC), la violencia o intimidación anulan la obligación aunque se hayan empleado por un tercero que no intervenga en el contrato (art. 1268 CC). Además, el plazo de caducidad de 4 años en los casos de intimidación o violencia empieza a correr desde el día en que estas hubieren cesado (art. 1301 CC: junio de 2023 → hasta junio de 2027).",
+      "curiosidad": "Contraste clave de vicios: el dolo de un tercero NO anula el contrato (solo da daños contra el tercero); la intimidación de un tercero SÍ anula el contrato (art. 1268 CC)."
+    },
+    {
+      "id": "Q039",
+      "vagon": 1,
+      "tema": "Efectos de la anulabilidad: regla protectora de menores",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En Cullera, un menor de dieciséis años no emancipado vende su bicicleta eléctrica por 1.200 € sin intervención de sus progenitores. Antes de que sus padres ejerciten la acción de anulabilidad, el menor gasta 900 € en videojuegos y salidas de ocio ya consumidas, conservando 300 € en su cuenta bancaria. Declarada judicialmente la anulabilidad, ¿qué importe debe restituir el menor al comprador?",
+      "opciones": [
+        "Los 1.200 € íntegros más intereses legales desde la venta por aplicación estricta de la restitución del art. 1303 CC.",
+        "Ninguna cantidad, porque el art. 1304 CC exonera por completo de toda devolución al menor que contrató sin capacidad.",
+        "Los 1.200 € íntegros, pero respondiendo subsidiariamente sus padres si el menor carece de patrimonio propio suficiente.",
+        "Únicamente los 300 € en que se enriqueció efectivamente con el precio recibido, conforme a la excepción del art. 1304 CC."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 1303 y 1304 CC",
+      "explicacion": "Como excepción a la restitución recíproca íntegra del art. 1303 CC, cuando la nulidad o anulabilidad procede de la minoría de edad (o de la falta de medidas de apoyo para personas con discapacidad), el incapaz no está obligado a restituir sino en cuanto se enriqueció con la cosa o precio que recibiera (art. 1304 CC). Aquí el enriquecimiento subsistente se limita a los 300 € conservados.",
+      "curiosidad": null
+    },
+    {
+      "id": "Q040",
+      "vagon": 1,
+      "tema": "Ineficacia contractual: restitución de oficio, pérdida y dolo",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En relación con los presupuestos y efectos de la nulidad y la anulabilidad contractual en el Código Civil y la jurisprudencia del Tribunal Supremo, señale la afirmación jurídicamente correcta:",
+      "opciones": [
+        "El dolo recíproco de ambas partes permite a cualquiera anular el contrato, y la restitución exige siempre petición expresa.",
+        "Si la cosa a restituir se perdió, debe devolverse su valor en el momento de celebrarse el contrato sin frutos ni intereses.",
+        "La restitución del art. 1303 CC cabe de oficio, el dolo recíproco impide anular y si la cosa se pierde se debe su valor al perderse.",
+        "La confirmación sana tanto la nulidad absoluta como la anulabilidad con efectos únicamente desde la fecha de confirmación."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 1270, 1303, 1307 y 1313 CC; STS 8/1/2007",
+      "explicacion": "Según la STS 8/1/2007, al declararse la nulidad el juez puede acordar de oficio la restitución recíproca del art. 1303 CC para evitar enriquecimiento injusto. Por su parte, el art. 1270 CC exige que el dolo sea grave y no haya sido empleado por las dos partes contratantes (el dolo recíproco se compensa), y el art. 1307 CC obliga a restituir los frutos y el valor que tenía la cosa cuando se perdió si no puede devolverse.",
+      "curiosidad": null
+    }
+  ],
+  "extras": [
+    {
+      "id": "E101",
+      "tipo": "vf",
+      "afirmacion": "Para que prospere una acción declarativa de dominio es imprescindible probar que el demandado posee indebidamente el bien sin título legítimo.",
+      "correcta": false,
+      "explicacion": "Falso. La posesión indebida del demandado es el requisito diferencial de la acción reivindicatoria; en la acción declarativa de dominio basta una perturbación o negación de la propiedad sin necesidad de que el demandado posea la cosa.",
+      "baseLegal": "Art. 348 CC"
+    },
+    {
+      "id": "E102",
+      "tipo": "vf",
+      "afirmacion": "El voto presunto del propietario ausente en 30 días naturales (art. 17.8 LPH) permite dar por aprobado un acuerdo que resultó rechazado en la Junta de Propietarios si los ausentes no contestan.",
+      "correcta": false,
+      "explicacion": "Falso. El silencio del propietario ausente solo se computa como voto favorable cuando la Junta adoptó positivamente el acuerdo; jamás sirve para convertir en aprobado un acuerdo que fue rechazado en la reunión.",
+      "baseLegal": "Art. 17.8 LPH"
+    },
+    {
+      "id": "E103",
+      "tipo": "vf",
+      "afirmacion": "Si en un contrato de reforma se pacta una cláusula penal de 200 € por cada día de retraso en la entrega, el juez no puede moderarla al amparo del art. 1154 CC cuando el contratista se retrasa veinte días.",
+      "correcta": true,
+      "explicacion": "Verdadero. La moderación judicial del art. 1154 CC no procede en incumplimiento total ni cuando la cláusula penal se pactó precisamente para contemplar ese concreto supuesto de retraso o cumplimiento moroso.",
+      "baseLegal": "Art. 1154 CC y jurisprudencia TS"
+    },
+    {
+      "id": "E104",
+      "tipo": "vf",
+      "afirmacion": "En la Ley 3/2013 de Contratos Agrarios de la Comunitat Valenciana, el tornallom es una relación de ayuda mutua vecinal sin retribución que resulta jurídicamente exigible entre agricultores.",
+      "correcta": true,
+      "explicacion": "Verdadero. El art. 55 de la Ley 3/2013 LCRJA regula el tornallom como ayuda recíproca equiparando horas de trabajo, otorgando acción para reclamar la reciprocidad o la correspondiente indemnización.",
+      "baseLegal": "Art. 55 Ley 3/2013 LCRJA"
+    },
+    {
+      "id": "E105",
+      "tipo": "plazo",
+      "enunciado": "¿Cuál es el plazo de caducidad para impugnar un acuerdo de la Junta contrario a la LPH o a los estatutos, y desde cuándo computa para un propietario presente que salvó su voto?",
+      "opciones": [
+        "3 meses desde la notificación del acta",
+        "1 año desde la adopción del acuerdo",
+        "1 año desde la notificación del acta",
+        "3 meses desde la adopción del acuerdo"
+      ],
+      "correcta": 1,
+      "explicacion": "Los acuerdos contrarios a la LPH o a los estatutos caducan al año (los lesivos o gravemente perjudiciales a los 3 meses). Para los asistentes a la Junta, el dies a quo es siempre el día de adopción del acuerdo, nunca la posterior notificación del acta.",
+      "baseLegal": "Art. 18.3 LPH"
+    },
+    {
+      "id": "E106",
+      "tipo": "plazo",
+      "enunciado": "¿Qué umbral mínimo de impago exige el art. 24 LCCI para activar el vencimiento anticipado de una hipoteca sobre vivienda habitual de persona física durante la PRIMERA mitad del préstamo (previo requerimiento de 1 mes)?",
+      "opciones": [
+        "3% del capital concedido o 12 cuotas",
+        "7% del capital concedido o 15 cuotas",
+        "5% del capital concedido o 10 cuotas",
+        "3% del capital pendiente o 6 cuotas"
+      ],
+      "correcta": 0,
+      "explicacion": "Durante la primera mitad de duración del préstamo se exige un impago del 3% del capital concedido (ojo: concedido, no pendiente) o 12 cuotas mensuales; en la segunda mitad sube al 7% del capital concedido o 15 cuotas mensuales.",
+      "baseLegal": "Art. 24 LCCI (Ley 5/2019); art. 129 bis LH"
+    },
+    {
+      "id": "E107",
+      "tipo": "caso_expres",
+      "situacion": "Un cliente de Gandia recibe un burofax del banco declarando vencida anticipadamente su hipoteca sobre vivienda habitual en el año 4 de 20 porque debe 8 cuotas (2,1% del capital concedido). Además, la escritura de 2015 fija un interés remuneratorio del 2% y un moratorio del 16%.",
+      "pregunta": "Si el banco interpone demanda de ejecución hipotecaria, ¿qué dos motivos de oposición del art. 695 LEC plantearías y qué efectos tendría cada uno?",
+      "respuestaModelo": "Dentro del plazo de 10 días (art. 695 LEC) formularía oposición por carácter abusivo/ilegal de dos cláusulas que fundamentan la ejecución y determinan la cantidad exigible: 1) Vencimiento anticipado improcedente: al estar en la primera mitad (año 4 de 20), el art. 24 LCCI y art. 129 bis LH exigen al menos 12 cuotas o el 3% del capital concedido (aquí solo debe 8 cuotas y el 2,1%), lo que obliga a sobreseer la ejecución. 2) Intereses moratorios del 16% abusivos: procede su supresión total sin integración judicial, devengándose únicamente el interés remuneratorio del 2% (STJUE 7/8/2018 y STS 28/11/2018).",
+      "claveExamen": "En primera mitad LCCI: 3% capital concedido o 12 cuotas + requerimiento de 1 mes. Moratorio abusivo = se elimina entero y queda el remuneratorio.",
+      "baseLegal": "Art. 24 LCCI; art. 129 bis LH; art. 695.1.4ª LEC; STS 28/11/2018"
+    },
+    {
+      "id": "E108",
+      "tipo": "caso_expres",
+      "situacion": "Una vecina de Torrent te visita el 15 de octubre porque en la Junta del 20 de junio —a la que asistió y votó en contra— se aprobó un acuerdo gravemente perjudicial para ella sin causa justificada. Quiere demandar hoy mismo y pedir la suspensión cautelar urgente sin audiencia de la comunidad.",
+      "pregunta": "¿Qué dos obstáculos legales decisivos debes advertirle de inmediato antes de redactar la demanda?",
+      "respuestaModelo": "1) Acción caducada: al tratarse de un acuerdo gravemente perjudicial para un propietario (art. 18.1.c LPH), el plazo es de 3 meses de caducidad y para los presentes corre desde el día de adopción del acuerdo (20 de junio → caducó el 20 de septiembre), salvo que pudiera subsumirse en infracción de LPH/estatutos (1 año) o nulidad radical por norma imperativa ajena a la LPH. 2) Imposibilidad de cautelar inaudita parte: incluso si estuviera en plazo, el art. 18.4 LPH dispone que la impugnación no suspende el acuerdo salvo medida cautelar adoptada «oída la comunidad de propietarios», además de verificar que esté al corriente de deudas vencidas (art. 18.2 LPH).",
+      "claveExamen": "Acuerdo lesivo/perjudicial = 3 meses de caducidad desde la fecha de la Junta para presentes; suspensión cautelar LPH SIEMPRE oída la comunidad.",
+      "baseLegal": "Art. 18.1, 18.2, 18.3 y 18.4 LPH"
+    }
+  ]
+}

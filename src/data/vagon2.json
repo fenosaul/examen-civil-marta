@@ -1,0 +1,799 @@
+{
+  "vagon": 2,
+  "titulo": "Vagón 2 · Vagón Cafetería",
+  "subtitulo": "Arrendamientos LAU 2026, Compraventa, Cláusulas Abusivas y Permuta",
+  "profesorPrincipal": "José María Cardós Elena y Alberto Primo Llácer",
+  "preguntas": [
+    {
+      "id": "Q041",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Nuria alquila a Ferran un piso amueblado en el barrio de Ruzafa (València) como residencia habitual e incluye en el mismo contrato una plaza de garaje y un trastero del mismo edificio de su propiedad. Al año siguiente, Nuria pretende resolver únicamente el alquiler del garaje aplicando el Código Civil por entender que los aparcamientos quedan fuera de la LAU. ¿Tiene razón Nuria?",
+      "opciones": [
+        "Sí, porque las plazas de garaje y los trasteros se rigen siempre por el Código Civil al carecer de uso residencial propio.",
+        "No, porque al cederse junto con la vivienda por el mismo arrendador quedan sometidos como accesorios al régimen de vivienda.",
+        "Sí, porque los anexos se rigen por el Título III de la LAU sobre uso distinto y admiten pacto de desistimiento independiente.",
+        "No, porque la LAU somete obligatoriamente cualquier plaza de garaje ubicada en finca urbana al régimen imperativo del Título II."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1 y 2.2 LAU 29/1994",
+      "explicacion": "Conforme al art. 2.2 LAU, las normas reguladoras del arrendamiento de vivienda se aplican también al mobiliario, los trasteros, las plazas de garaje y cualesquiera otras dependencias arrendadas como accesorios de la finca por el mismo arrendador. Solo el garaje o trastero arrendado de forma suelta (sin vivienda) queda sujeto al Código Civil.",
+      "curiosidad": "Ojo a la distinción clásica de Cardós: un solar urbano sin edificación y un garaje suelto van al Código Civil (no a la LAU), pero si el garaje acompaña a la vivienda del mismo dueño, sigue su misma suerte."
+    },
+    {
+      "id": "Q042",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Inés adquiere un apartamento amueblado en Benidorm para ofrecerlo en plataformas digitales por estancias de 10 a 20 días con finalidad lucrativa y servicios turísticos básicos. La Comunidad de Propietarios quiere prohibir esta actividad en Junta y discute también si esos contratos quedan sometidos a la LAU. ¿Cuál es la respuesta jurídicamente correcta?",
+      "opciones": [
+        "Queda sometido al régimen de arrendamiento temporal del Título II de la LAU y la Junta solo puede prohibirlo por unanimidad.",
+        "Queda sometido al Título III de la LAU por uso comercial y la Junta necesita mayoría simple de propietarios para vetarlo.",
+        "Queda excluido de la LAU como vivienda turística y la Junta requiere acuerdo adoptado por unanimidad para poder limitarlo.",
+        "Queda excluido de la LAU como vivienda de uso turístico y la Junta puede prohibirlo por mayoría de 3/5 de propietarios y cuotas."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 5.e) LAU y art. 17.12 LPH",
+      "explicacion": "La frontera temporal clave en 2026 es cristalina: hasta 31 días en canales turísticos queda excluido de la LAU (art. 5.e), mientras que de 32 días a 12 meses con causa acreditada entra como arrendamiento temporal en el Título II. Además, conforme al art. 17.12 LPH, el acuerdo comunitario para limitar o prohibir la actividad turística exige mayoría de 3/5 de propietarios y cuotas."
+    },
+    {
+      "id": "Q043",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Guillem, psicólogo autónomo, reside habitualmente con su pareja en un piso alquilado en la playa de la Patacona (Alboraia). Con el paso del tiempo acondiciona uno de los tres dormitorios para atender consultas privadas sin dejar de vivir en el inmueble. El propietario demanda la resolución alegando cambio de destino del arrendamiento. ¿Prosperará la acción?",
+      "opciones": [
+        "No, porque mantener la residencia habitual conserva la calificación de vivienda; solo habría resolución si destinara todo el piso a consulta.",
+        "Sí, porque cualquier ejercicio de actividad económica en una vivienda alquilada exige autorización escrita previa y expresa del arrendador.",
+        "No, pero el arrendador podrá reclamar automáticamente una subida del 20% de la renta al convertirse el contrato en uso mixto comercial.",
+        "Sí, porque el uso profesional parcial transforma de inmediato el contrato en uso distinto del Título III y habilita el desahucio."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 2.1 y 27.2.f) LAU",
+      "explicacion": "En los supuestos de uso mixto, habilitar una habitación como despacho profesional manteniendo la residencia habitual permanente en el piso no desvirtúa el arrendamiento de vivienda del art. 2.1 LAU. La causa de resolución del art. 27.2.f) LAU solo opera cuando la vivienda deja de estar destinada de forma primordial a satisfacer la necesidad permanente de vivienda (por ejemplo, destinando todo el piso a despacho)."
+    },
+    {
+      "id": "Q044",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Una sociedad mercantil propietaria de 14 pisos en el área metropolitana de València arrenda una vivienda habitual en Paiporta a Mireia. Al vencer la prórroga tácita, Mireia acredita mediante informe de servicios sociales su vulnerabilidad económica y solicita continuar un año más en el inmueble. La sociedad se opone alegando que el contrato ya agotó todas las prórrogas ordinarias. ¿Cómo debe resolverse?",
+      "opciones": [
+        "La sociedad debe aceptar obligatoriamente una prórroga extraordinaria de 1 año por ser gran tenedor frente a arrendataria vulnerable.",
+        "La sociedad puede denegar la prórroga porque la extensión extraordinaria por vulnerabilidad solo vincula a personas físicas propietarias.",
+        "La sociedad debe aceptar una prórroga forzosa de 3 años adicionales con independencia de si el municipio es zona tensionada o no.",
+        "La sociedad puede exigir que Mireia aporte un aval bancario de seis mensualidades como condición previa para conceder la prórroga."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 10.2 y art. 10.3 LAU (Ley 12/2023)",
+      "explicacion": "Tras la Ley 12/2023, el art. 10.2 LAU establece una prórroga extraordinaria de 1 año por vulnerabilidad social y económica acreditada que resulta obligatoria cuando el arrendador es gran tenedor (salvo nuevo contrato entre las partes). La prórroga extraordinaria de hasta 3 años por plazos anuales del art. 10.3 LAU está prevista específicamente para inmuebles situados en zonas de mercado residencial tensionado.",
+      "curiosidad": "Regla mnemotécnica rápida para las prórrogas extraordinarias de la Ley 12/2023: art. 10.2 = +1 año por vulnerabilidad (obligatoria si gran tenedor); art. 10.3 = +3 años en zona tensionada."
+    },
+    {
+      "id": "Q045",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "base",
+      "pregunta": "En un contrato de arrendamiento de vivienda habitual suscrito en 2026 con duración pactada de un año, ¿cuáles son los plazos legales de prórroga forzosa inicial y de preaviso para evitar la prórroga tácita de hasta tres años?",
+      "opciones": [
+        "Prórroga forzosa de 3 años (persona física) o 5 años (persona jurídica), con preaviso de 2 meses para ambas partes contratantes.",
+        "Prórroga forzosa de 5 años (persona física) o 7 años (persona jurídica), con preaviso de 3 meses el arrendador y 1 mes el inquilino.",
+        "Prórroga forzosa de 5 años (persona física) o 7 años (persona jurídica), con preaviso de 4 meses el arrendador y 2 meses el inquilino.",
+        "Prórroga forzosa de 7 años (persona física) o 9 años (persona jurídica), con preaviso de 4 meses el arrendador y 30 días el inquilino."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 9.1 y 10.1 LAU",
+      "explicacion": "El art. 9.1 LAU fija la prórroga forzosa en 5 años si el arrendador es persona física y 7 años si es persona jurídica (con preaviso del inquilino de 30 días para no prorrogar anualmente). Una vez vencido ese plazo mínimo, el art. 10.1 LAU prevé una prórroga tácita por plazos anuales hasta un máximo de 3 años salvo notificación con 4 meses de antelación por el arrendador o 2 meses por el arrendatario."
+    },
+    {
+      "id": "Q046",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Una promotora dueña de 12 pisos residenciales en un municipio declarado zona de mercado residencial tensionado firma un nuevo contrato de vivienda habitual sobre un piso que estuvo alquilado hace dos años por 850 €/mes. Durante el último año realizó obras acreditadas de mejora energética que reducen en más de un 30% la demanda de energía no renovable. ¿Qué límite rige para fijar la nueva renta?",
+      "opciones": [
+        "Libertad total de pacto entre las partes, ya que las obras de rehabilitación energética excluyen la aplicación de topes en zona tensionada.",
+        "La renta del contrato anterior actualizada más un incremento máximo del 10%, sin poder exceder tampoco el índice de precios de referencia.",
+        "Exclusivamente la renta del contrato anterior actualizada conforme al IRAV, prohibiéndose cualquier recargo adicional por obras de mejora.",
+        "El índice de precios de referencia incrementado automáticamente en un 20% al tratarse de un arrendador persona jurídica gran tenedor."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 3.k) Ley 12/2023 y arts. 17.6 y 17.7 LAU",
+      "explicacion": "Por superar los 10 inmuebles residenciales, la promotora es gran tenedor (art. 3.k Ley 12/2023, cifra rebajable a ≥5 por la CCAA en zona tensionada). En zona tensionada, la renta no puede superar la del último contrato de los últimos 5 años actualizada, permitiéndose un +10% por rehabilitación, accesibilidad, ahorro energético o contrato ≥10 años (art. 17.6), pero al ser gran tenedor queda sujeta además al tope máximo del índice de precios de referencia (art. 17.7)."
+    },
+    {
+      "id": "Q047",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En noviembre de 2026, Raquel alquila a Sergi un piso en el barrio del Carmen (València) mediante un contrato denominado «arrendamiento temporal» por 10 meses sin expresar causa alguna; al finalizar, firman un segundo contrato temporal consecutivo de 8 meses sobre la misma vivienda. Sergi reclama la aplicación del régimen de vivienda habitual de 5 años. ¿Qué prevé la LAU tras el RDL 29/2026?",
+      "opciones": [
+        "Prevalece el pacto de temporalidad porque la suma de ambos contratos no alcanza los dos años de ocupación ininterrumpida del piso.",
+        "El segundo contrato es nulo de pleno derecho y Sergi debe desalojar la vivienda en 30 días sin derecho a indemnización alguna.",
+        "Se aplica el Título III de uso distinto por haber existido dos acuerdos sucesivos con duración determinada inferior al año cada uno.",
+        "El contrato deviene arrendamiento de vivienda habitual con carácter retroactivo, correspondiendo al arrendador probar la causa temporal."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 2.3 y 9 bis LAU (RDL 29/2026, de 6 de octubre)",
+      "explicacion": "El RDL 29/2026 integra los arrendamientos temporales (de 32 días a 12 meses) en el Título II LAU y exige causa temporal justificada y acreditable con carga de la prueba para el arrendador. Si falta causa, se exceden los 12 meses sin causa o se encadenan 2 o más contratos consecutivos entre las mismas partes y sobre la misma vivienda, el arrendamiento pasa a regirse retroactivamente como vivienda habitual.",
+      "curiosidad": "Novedad estrella del curso 2026/2027 en los apuntes de Cardós: el encadenamiento de ≥2 contratos temporales consecutivos activa la conversión retroactiva en vivienda habitual."
+    },
+    {
+      "id": "Q048",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Marta, ingeniera destinada temporalmente durante 7 meses a unas obras ferroviarias en la avenida de Blasco Ibáñez (València), firma en octubre de 2026 un arrendamiento temporal debidamente justificado. A los dos meses su empresa cancela el proyecto y desea desistir del contrato; además, la caldera falla y el propietario no contesta. ¿Qué derechos asisten a Marta conforme al RDL 29/2026?",
+      "opciones": [
+        "Solo puede desistir tras cumplir 6 meses con preaviso de 30 días, y debe esperar 15 días naturales antes de reparar la caldera por sí misma.",
+        "No puede desistir antes de los 7 meses al ser contrato temporal, pero puede exigir la reparación inmediata de la caldera en 48 horas.",
+        "Puede desistir al haber transcurrido más de 1 mes avisando con 10 días, y si el dueño no repara en 5 días puede hacerlo y descontar renta.",
+        "Puede desistir en cualquier momento sin preaviso alguno, pero la reparación de la caldera corre de su cuenta por tratarse de estancia breve."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 11.2, 21 bis y 36.5 LAU (RDL 29/2026)",
+      "explicacion": "El régimen especial del arrendamiento temporal dentro del Título II LAU (RDL 29/2026) permite al inquilino desistir una vez transcurrido 1 mes con un preaviso de 10 días (art. 11.2), limita la fianza a un máximo de 1 mes (art. 36.5) y fija un plazo reducido de 5 días para que el arrendador ejecute las reparaciones necesarias antes de que el arrendatario pueda realizarlas y descontarlas de la renta (art. 21 bis)."
+    },
+    {
+      "id": "Q049",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Un propietario de Benimaclet (València) cuya vivienda completa tendría una renta máxima de 1.100 €/mes decide alquilar sus cuatro dormitorios de forma separada en noviembre de 2026 por 420 €/mes cada uno (1.680 €/mes en total) alegando que el alquiler por habitaciones se rige exclusivamente por el Código Civil. ¿Es conforme a Derecho su planteamiento?",
+      "opciones": [
+        "No, porque el arrendamiento por habitaciones se integra en el Título II LAU y la suma de rentas simultáneas no puede superar la vivienda entera.",
+        "Sí, porque al no cederse la totalidad del inmueble el arrendamiento por habitaciones queda fuera de la LAU y sujeto a libre pacto del CC.",
+        "No, porque la LAU prohíbe absolutamente el arrendamiento por habitaciones en municipios universitarios salvo autorización administrativa previa.",
+        "Sí, siempre que los contratos tengan una duración inferior a once meses y se excluya expresamente el derecho de uso de zonas comunes."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 2.1 y 17.9 LAU (RDL 29/2026)",
+      "explicacion": "Tras el RDL 29/2026, el arrendamiento de vivienda por habitaciones queda expresamente incluido en el ámbito del Título II de la LAU (art. 2.1) y el art. 17.9 establece que la suma de las rentas de todas las habitaciones arrendadas simultáneamente no puede exceder la renta que correspondería al arrendamiento unitario de la vivienda completa.",
+      "curiosidad": "Hasta 2026, los manuales repetían que el alquiler por habitaciones iba al Código Civil; el RDL 29/2026 cierra esa vía de escape metiéndolo de lleno en el Título II LAU."
+    },
+    {
+      "id": "Q050",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Vicent (persona física) alquila su vivienda en Cullera a Sara pactando expresamente la causa de necesidad del art. 9.3 LAU. Al cumplirse el segundo año, comunica con dos meses de antelación que necesita el piso para su hija recién divorciada y Sara lo desaloja. Sin embargo, pasados cuatro meses desde la entrega de llaves, la hija no ha ocupado la vivienda sin causa de fuerza mayor. ¿Qué puede reclamar Sara?",
+      "opciones": [
+        "Únicamente una indemnización tasada equivalente a tres mensualidades de renta, sin posibilidad de exigir la restitución del inmueble.",
+        "La nulidad radical del desalojo y una sanción civil de un año de renta, ejercitable en el plazo de seis meses desde el abandono.",
+        "La reposición obligatoria por el tiempo que restaba hasta 5 años, sin opción indemnizatoria alternativa ni abono de gastos de mudanza.",
+        "Elegir en un plazo de 30 días entre ser repuesta en la vivienda por un nuevo periodo de hasta 5 años o una indemnización de 1 mes por año restante."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 9.3 LAU",
+      "explicacion": "Si transcurren 3 meses desde la extinción o desalojo sin que el arrendador o sus familiares en primer grado (o cónyuge en divorcio) ocupen la vivienda (salvo fuerza mayor), el art. 9.3 LAU concede al arrendatario un plazo de 30 días para optar entre: a) ser repuesto en el uso por un nuevo periodo de hasta 5 años con indemnización de los gastos de desalojo, o b) ser indemnizado con 1 mensualidad por cada año que quedara por cumplir hasta completar los 5 años."
+    },
+    {
+      "id": "Q051",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Clara reside desde hace dos años en un piso alquilado en Algirós (València) mediante contrato privado no inscrito en el Registro de la Propiedad con un arrendador persona física. Un fondo inversor compra el edificio en escritura pública, inscribe su dominio de buena fe y requiere a Clara para que abandone el piso en 30 días invocando su condición de tercero hipotecario del art. 34 LH. ¿Debe desalojar Clara?",
+      "opciones": [
+        "Sí, porque al no constar inscrito el arrendamiento en el Registro de la Propiedad prevalece la protección registral del tercero del art. 34 LH.",
+        "Sí, aunque el comprador está obligado a respetar el año contractual en curso antes de dar por extinguido el contrato de arrendamiento.",
+        "No, porque en vivienda habitual el adquirente queda subrogado durante los 5 años mínimos legales aunque reúna los requisitos del art. 34 LH.",
+        "No, pero únicamente si Clara acredita que el comprador conocía de hecho la existencia del contrato antes de otorgar la escritura pública."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 14 LAU",
+      "explicacion": "El art. 14 LAU impone al adquirente de una vivienda arrendada la subrogación obligatoria en los derechos y obligaciones del arrendador durante los 5 primeros años (o 7 si el arrendador anterior era persona jurídica), incluso aunque en el comprador concurran todos los requisitos del tercero hipotecario del art. 34 LH. La regla contraria rige únicamente para los arrendamientos de uso distinto (art. 29 LAU).",
+      "curiosidad": "Trampa clásica de espejo entre títulos: art. 14 LAU (vivienda) vence al art. 34 LH durante 5/7 años; art. 29 LAU (local comercial) cede ante el tercero hipotecario del art. 34 LH."
+    },
+    {
+      "id": "Q052",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Conforme al art. 18 LAU y a la Disposición Final 6ª del RDL 29/2026, ¿qué límite excepcional rige para la actualización anual de la renta de contratos de vivienda habitual entre el 7 de octubre de 2026 y el 31 de diciembre de 2027?",
+      "opciones": [
+        "Se aplica en todo caso el IPC general interanual publicado por el INE sin tope alguno siempre que las partes hayan pactado la actualización.",
+        "Si la renta supera el índice de referencia el incremento es del 0% (sin subida); en los demás casos rige el pacto con tope máximo del 2%.",
+        "Se congela absolutamente toda actualización de rentas al 0% para cualquier vivienda habitual durante los ejercicios completos de 2026 y 2027.",
+        "Se permite actualizar libremente hasta el 3% cuando el arrendador sea pequeño propietario y hasta el 2% cuando tenga condición de gran tenedor."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 18 LAU y DF 6ª RDL 29/2026",
+      "explicacion": "Como regla permanente, la actualización solo cabe anualmente si se pactó, con tope del IRAV y efectos desde el mes siguiente a la notificación escrita (art. 18 LAU). Sin embargo, la DF 6ª del RDL 29/2026 introduce un régimen transitorio excepcional del 7/10/2026 al 31/12/2027: si la renta supera el índice de precios de referencia, la actualización es del 0%; en los demás supuestos, el nuevo pacto o un máximo del 2%."
+    },
+    {
+      "id": "Q053",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En octubre de 2026, Jorge firma el alquiler de una vivienda habitual en Gandia gestionada por una agencia inmobiliaria. El contrato incluye tres cláusulas: 1) los honorarios de la inmobiliaria los paga Jorge; 2) Jorge asume el IBI anual del piso; 3) Jorge abona los gastos de comunidad de 600 €/año consignados por escrito. Según el art. 20 LAU vigente en el temario 2026/2027, ¿qué cláusulas son válidas?",
+      "opciones": [
+        "Son válidas las cláusulas del IBI y de los gastos de comunidad por constar por escrito, siendo nula únicamente la de honorarios inmobiliarios.",
+        "Solo es válida la cláusula de los gastos de comunidad pactada por escrito con su importe anual; son nulas las de honorarios inmobiliarios e IBI.",
+        "Son válidas las tres cláusulas porque en materia de gastos generales y gestión rige la autonomía de la voluntad si se refleja expresamente.",
+        "Son nulas las tres cláusulas porque en vivienda habitual el arrendatario únicamente está obligado a abonar los suministros con contador individual."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 20 LAU (Ley 12/2023 y temario 2026/2027)",
+      "explicacion": "Según el art. 20 LAU en el temario 2026/2027: a) los gastos de gestión inmobiliaria y formalización corren siempre a cargo del arrendador; b) los tributos como el IBI no son repercutibles al arrendatario salvo que este sea legalmente sujeto pasivo del impuesto; y c) los gastos generales de comunidad sí pueden pactarse por escrito indicando su importe anual a la fecha del contrato (con tope de subida del doble del porcentaje de actualización de la renta).",
+      "curiosidad": "Atención al matiz de los apuntes de octubre 2026 de Cardós: tradicionalmente el IBI se podía pactar por escrito en el art. 20.1, pero en el temario 2026/2027 figura expresamente como NO repercutible salvo que el inquilino sea sujeto pasivo."
+    },
+    {
+      "id": "Q054",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En noviembre de 2026 se produce una grave avería en la instalación eléctrica de una vivienda habitual alquilada en Torrent, no imputable a la inquilina Laura. Laura requiere fehacientemente a su arrendador adjuntando un presupuesto razonable de reparación, pero el dueño ignora el requerimiento. Conforme al nuevo art. 21.5 LAU (RDL 29/2026), ¿cómo puede actuar Laura?",
+      "opciones": [
+        "Debe interponer previamente demanda judicial de cumplimiento y nunca puede descontar cantidad alguna de la renta mensual pactada.",
+        "Puede ejecutar la obra pasados 5 días naturales y descontar su importe íntegro de la siguiente mensualidad de renta mediante recibo.",
+        "Puede suspender indefinidamente el pago total de la renta desde el día siguiente al requerimiento hasta que el arrendador repare.",
+        "Transcurridos 15 días naturales sin respuesta ni reparación, puede encargar la obra y descontar el coste justificado de la renta."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 21.5 LAU (RDL 29/2026)",
+      "explicacion": "El nuevo art. 21.5 LAU introducido por el RDL 29/2026 resuelve el clásico bloqueo de las reparaciones de conservación: tras requerimiento del inquilino acompañando presupuesto, si pasan 15 días naturales sin respuesta o sin ejecución por el arrendador, el arrendatario queda facultado para reparar y descontar el importe de la renta. (El plazo de 5 días del art. 21 bis es exclusivo del arrendamiento temporal)."
+    },
+    {
+      "id": "Q055",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Para alquilar un piso de 85 m² como vivienda habitual en Mislata por 900 €/mes con una duración pactada de tres años, la arrendadora exige a David: 1 mensualidad de fianza legal, 2 mensualidades de depósito en garantía adicional y que David contrate y pague una póliza de seguro de impago de alquiler. ¿Es lícita esta exigencia en 2026?",
+      "opciones": [
+        "No, porque aunque la fianza (1 mes) y la garantía adicional (2 meses) respetan el tope legal, está prohibido exigir un seguro de impago.",
+        "Sí, porque la fianza es de 1 mes y el seguro de impago se computa fuera del límite de 2 mensualidades previsto para garantías dinerarias.",
+        "No, porque en vivienda habitual la fianza legal es de 2 mensualidades y queda prohibida cualquier garantía adicional suplementaria.",
+        "Sí, siempre que la arrendadora sea persona física no gran tenedor y el contrato tenga una duración inicial superior a dos anualidades."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 36.1 y 36.5 LAU (RDL 29/2026)",
+      "explicacion": "El art. 36 LAU establece en vivienda habitual una fianza obligatoria de 1 mes (devoluble en 1 mes desde la entrega de llaves bajo devengo del interés legal) y un límite máximo de 2 mensualidades para garantías adicionales (en contratos de hasta 5 o 7 años). Además, el art. 36.5 LAU prohíbe expresamente exigir al arrendatario la contratación o el coste de un seguro de impago de rentas."
+    },
+    {
+      "id": "Q056",
+      "vagon": 2,
+      "tema": "Arrendamientos de vivienda (LAU 2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En un contrato de arrendamiento de vivienda habitual celebrado en noviembre de 2026 en Alcàsser se inserta una cláusula manuscrita y firmada aparte por la cual el inquilino renuncia expresamente a los derechos de tanteo y retracto en caso de venta del piso. Al año siguiente, el propietario vende la vivienda a un tercero sin notificar al inquilino. ¿Puede este ejercitar el retracto?",
+      "opciones": [
+        "No, porque el art. 25.8 LAU permite la renuncia expresa del arrendatario al tanteo y retracto en contratos de cualquier duración.",
+        "No, siempre que el arrendador le haya comunicado su intención de vender con una antelación mínima de treinta días naturales.",
+        "Sí, porque conforme al régimen vigente en 2026 el arrendatario no puede renunciar al tanteo y retracto y la cláusula es nula.",
+        "Sí, pero únicamente si el contrato se hallaba inscrito en el Registro de la Propiedad con anterioridad a la compraventa."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 6 y 25 LAU (RDL 29/2026)",
+      "explicacion": "Conforme a las modificaciones recogidas en el temario de octubre de 2026 (RDL 29/2026), en el arrendamiento de vivienda habitual el arrendatario no puede renunciar a sus derechos de tanteo y retracto (art. 25 LAU). Cualquier estipulación que perjudique estos derechos imperativos es nula y se tiene por no puesta ex art. 6 LAU.",
+      "curiosidad": "Cambio muy preguntable: antes de la reforma de 2026 el art. 25.8 LAU permitía pactar la renuncia al tanteo/retracto; con la actualización 2026 esa renuncia queda prohibida en vivienda habitual."
+    },
+    {
+      "id": "Q057",
+      "vagon": 2,
+      "tema": "Uso distinto y Desahucio",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Pau explota una cafetería en un bajo comercial alquilado en Xàtiva cuyo contrato no contiene cláusula alguna sobre cesión o subarriendo. Decide subarrendar la mitad del local a una pastelera autónoma sin pedir permiso previo a la propietaria y le notifica el subarriendo a las dos semanas. ¿Puede la propietaria resolver el contrato?",
+      "opciones": [
+        "No, porque en uso distinto cabe subarrendar sin consentimiento notificando en 1 mes, pudiendo ella elevar la renta un 10%.",
+        "Sí, porque tanto en vivienda como en local comercial el subarriendo sin consentimiento escrito previo es causa de resolución.",
+        "No, pero la propietaria tiene derecho a incrementar automáticamente la renta en un 20% por tratarse de cesión empresarial.",
+        "Sí, salvo que Pau demuestre que la renta cobrada a la pastelera es inferior a la mitad de la renta principal del local."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 32 LAU",
+      "explicacion": "En los arrendamientos para uso distinto de vivienda en los que se ejerza una actividad empresarial o profesional, el art. 32 LAU permite ceder el contrato o subarrendar la finca sin necesidad de consentimiento del arrendador (salvo pacto prohibitivo), debiendo notificárselo fehacientemente en el plazo de 1 mes. El arrendador tiene derecho a elevar la renta un 10% en subarriendo parcial y un 20% en cesión o subarriendo total."
+    },
+    {
+      "id": "Q058",
+      "vagon": 2,
+      "tema": "Uso distinto y Desahucio",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Una academia de idiomas ocupa un local comercial en Sagunto mediante contrato de 10 años firmado en documento privado (no inscrito). En el tercer año, el propietario vende el local a una inversora que desconoce el alquiler e inscribe su adquisición en el Registro de la Propiedad. ¿Está obligada la compradora a subrogarse en el arrendamiento del local?",
+      "opciones": [
+        "Sí, porque la subrogación del adquirente en todos los arrendamientos urbanos es obligatoria durante los cinco primeros años.",
+        "Sí, porque la posesión pública y notoria de la academia desvirtúa automáticamente la buena fe registral de la compradora.",
+        "No, pero deberá indemnizar obligatoriamente a la academia con una mensualidad de renta por cada año pendiente del contrato.",
+        "No, porque en uso distinto el adquirente solo se subroga salvo que concurran en él los requisitos del art. 34 LH."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 29 LAU y art. 34 LH",
+      "explicacion": "A diferencia del art. 14 LAU (vivienda), el art. 29 LAU establece que el adquirente de una finca arrendada para uso distinto de vivienda queda subrogado en los derechos y obligaciones del arrendador SALVO que concurran en él los requisitos del art. 34 de la Ley Hipotecaria (tercero hipotecario de buena fe a título oneroso que inscribe su derecho sin constar inscrito el arrendamiento)."
+    },
+    {
+      "id": "Q059",
+      "vagon": 2,
+      "tema": "Uso distinto y Desahucio",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Elena lleva 7 años regentando una librería con venta directa al público en un local alquilado en Alzira. El contrato vence en junio sin pacto de renuncia al art. 34 LAU. Elena comunica por burofax al propietario, con dos meses de antelación, su voluntad de renovar por cinco años más a renta de mercado, pero el dueño se niega. ¿Tiene Elena derecho a la indemnización por clientela?",
+      "opciones": [
+        "Sí, porque ha ejercido una actividad comercial de venta al público durante más de cinco años ininterrumpidos en el local.",
+        "Sí, aunque la cuantía de la indemnización se reducirá a la mitad por haberse comunicado la renovación con menos de cuatro meses.",
+        "No, porque el art. 34 LAU exige notificar la voluntad de renovar con al menos cuatro meses de antelación al vencimiento.",
+        "No, porque la indemnización por clientela solo procede si el propietario instala después el mismo negocio en ese local."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 34 LAU",
+      "explicacion": "Para que nazca el derecho a la indemnización por clientela del art. 34 LAU deben cumplirse acumulativamente dos requisitos (salvo pacto en contrario): haber ejercido una actividad comercial de venta al público en la finca durante los últimos 5 años y haber manifestado al arrendador con al menos 4 meses de antelación a la expiración la voluntad de renovar el contrato por un mínimo de 5 años más a renta de mercado.",
+      "curiosidad": "Fíjate en la trampa temporal: 5 años de tienda + aviso con 4 meses + renovación propuesta de 5 años. Si avisa con 2 meses, pierde toda la indemnización por clientela."
+    },
+    {
+      "id": "Q060",
+      "vagon": 2,
+      "tema": "Uso distinto y Desahucio",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "base",
+      "pregunta": "Agotado el plazo contractual y todas las prórrogas de un arrendamiento urbano, si el inquilino permanece quince días disfrutando de la finca con aquiescencia del arrendador (tácita reconducción) y en el contrato original se fijó una renta anual pagadera por meses, ¿por qué periodo se entiende concertado el nuevo contrato según la jurisprudencia del Tribunal Supremo?",
+      "opciones": [
+        "Por meses naturales sucesivos, al haberse abonado efectivamente el alquiler mediante transferencias de periodicidad mensual.",
+        "Por años completos, al atender el art. 1581 CC a la forma en que se fijó la renta originaria y no al fraccionamiento del pago.",
+        "Por un plazo mínimo de tres años consecutivos por aplicación analógica de la prórroga tácita del art. 10.1 LAU.",
+        "Por tiempo indefinido sujeto a libre desistimiento de cualquiera de las partes mediando preaviso fehaciente de treinta días."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1566 y 1581 CC; STS 26/09/2018",
+      "explicacion": "La tácita reconducción del art. 1566 CC no es una prórroga del contrato anterior, sino un nuevo contrato regido por el art. 1581 CC. La STS 26/09/2018 consolidó que, cuando en el contrato primitivo se pactó una renta anual aunque fraccionada en pagos mensuales, el nuevo contrato por tácita reconducción se entiende celebrado por años, no por meses."
+    },
+    {
+      "id": "Q061",
+      "vagon": 2,
+      "tema": "Uso distinto y Desahucio",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Ante el impago de dos mensualidades en Ontinyent, el arrendador envía un burofax reclamando la deuda de forma clara pero sin advertir expresamente de que no cabrá enervación. El cartero deja aviso de llegada en el buzón y el inquilino no acude a recogerlo. Cuarenta días después se interpone demanda de desahucio y el inquilino consigna toda la deuda en 10 días. ¿Cabe enervación?",
+      "opciones": [
+        "No, porque hubo requerimiento fehaciente con al menos 30 días, sin exigir advertencia expresa, y no recoger el burofax perjudica al inquilino.",
+        "Sí, porque al no constar en el texto del burofax la advertencia legal sobre la improcedencia de enervación el requerimiento es ineficaz.",
+        "Sí, porque al no haberse entregado el burofax en mano al arrendatario nunca se perfeccionó la recepción fehaciente exigida por la LEC.",
+        "No, porque el impago de dos mensualidades consecutivas excluye siempre la enervación en los juicios verbales de desahucio de vivienda."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 22.4 LEC; STS 22/06/2022",
+      "explicacion": "Conforme al art. 22.4 LEC, no procede la enervación cuando el arrendador haya requerido de pago al arrendatario por medio fehaciente con al menos 30 días de antelación a la demanda. La STS 22/06/2022 precisó que el requerimiento no necesita advertir de la improcedencia de enervación y que la pasividad del arrendatario que no recoge el burofax tras el aviso de Correos le perjudica a él, teniéndose por eficazmente practicado.",
+      "curiosidad": "Consejo de despacho de Cardós en la Sesión 14: manda siempre un burofax reclamando la deuda y espera 30 días completos antes de demandar; así bloqueas la enervación aunque el inquilino no lo recoja."
+    },
+    {
+      "id": "Q062",
+      "vagon": 2,
+      "tema": "Uso distinto y Desahucio",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En diciembre de 2026 se tramita un desahucio por impago de vivienda habitual en Paterna contra una familia en vulnerabilidad acreditada sin alternativa habitacional. El propietario había remitido burofax 45 días antes de demandar, por lo que sostiene que es imposible enervar el desahucio. ¿Qué régimen introduce el nuevo art. 22.6 LEC (RDL 29/2026)?",
+      "opciones": [
+        "El lanzamiento se suspende durante dos años sin pago alguno, debiendo el propietario reclamar después una compensación patrimonial al Estado.",
+        "No cabe intervención administrativa porque el requerimiento fehaciente previo con 30 días impide cualquier enervación, incluso pública.",
+        "La Administración puede solicitar una rebaja forzosa del 50% de la renta adeudada y paralizar indefinidamente el proceso de desahucio.",
+        "La Administración dispone de 2 meses improrrogables para pagar o consignar, quedando subrogada como deudora sin lanzamiento pese al burofax."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 22.6 LEC (RDL 29/2026)",
+      "explicacion": "Una de las novedades más relevantes del RDL 29/2026 es la enervación excepcional por la Administración (art. 22.6 LEC): en casos de vulnerabilidad sin alternativa habitacional, la Administración competente debe pagar o consignar las rentas en el plazo improrrogable de 2 meses o queda subrogada como deudora frente al arrendador, evitando el lanzamiento incluso aunque hubiese existido requerimiento previo de 30 días.",
+      "curiosidad": "Detalle quirúrgico para el examen 2026/2027: el burofax previo de 30 días bloquea la enervación ordinaria del inquilino (art. 22.4 LEC), pero NO bloquea la enervación excepcional administrativa del nuevo art. 22.6 LEC."
+    },
+    {
+      "id": "Q063",
+      "vagon": 2,
+      "tema": "Uso distinto y Desahucio",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Javier, propietario de únicamente dos pisos, interpone demanda de desahucio por impago de rentas sobre su vivienda habitual alquilada en Burjassot. En su escrito afirma no ser gran tenedor pero no aporta documento registral alguno y omite manifestar si procede la enervación. ¿Admitirá a trámite la demanda el Juzgado?",
+      "opciones": [
+        "Sí, porque la condición de pequeño propietario se presume mientras el demandado no acredite lo contrario en su contestación.",
+        "Sí, porque la certificación registral solo es exigible cuando el demandante es una persona jurídica o posee más de cinco viviendas.",
+        "No, pero únicamente por omitir la manifestación sobre enervación, ya que la condición de gran tenedor se prueba en la vista.",
+        "No, porque exige juicio verbal especial indicando enervación, vivienda habitual y certificación registral de no ser gran tenedor."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 52.1.7º, 250.1.1º, 439.3 y 439.6 LEC",
+      "explicacion": "La demanda de desahucio por impago se tramita por juicio verbal especial ante el juzgado del lugar de la finca (arts. 250.1.1º y 52.1.7º LEC). Como requisitos de admisibilidad inexcusables debe expresar las circunstancias que permitan o no la enervación (art. 439.3), si constituye vivienda habitual y si el actor es gran tenedor; si afirma NO ser gran tenedor, es obligatorio adjuntar certificación del Registro de la Propiedad (art. 439.6 LEC)."
+    },
+    {
+      "id": "Q064",
+      "vagon": 2,
+      "tema": "Compraventa y Vivienda en Construcción",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "base",
+      "pregunta": "Una sociedad inmobiliaria con sede en Carlet transmite un local comercial a otra mercantil a cambio de 90.000 € en efectivo y un almacén valorado en 140.000 €, sin calificar expresamente el contrato en la escritura. ¿Cómo debe calificarse jurídicamente esta operación conforme al Código Civil y al Código de Comercio?",
+      "opciones": [
+        "Compraventa mercantil porque intervienen dos sociedades mercantiles con ánimo de lucro en una operación de tráfico inmobiliario.",
+        "Contrato civil de permuta, porque el tráfico de inmuebles es civil y el valor de la cosa entregada supera la parte en dinero.",
+        "Compraventa civil mixta, porque siempre que medie cualquier entrega de dinero en metálico el contrato se califica como compraventa.",
+        "Permuta mercantil atípica, porque la compraventa de inmuebles entre empresarios se somete al Código de Comercio en caso de duda."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 325–326 CCom y art. 1446 CC",
+      "explicacion": "La compraventa de inmuebles y las adquisiciones para consumo personal son siempre civiles (arts. 325–326 CCom, y en caso de duda rige la naturaleza civil). Además, cuando el precio consiste parte en dinero y parte en otra cosa y no consta la intención manifiesta de las partes, el art. 1446 CC lo califica de permuta si el valor de la cosa excede al del dinero (140.000 € > 90.000 €)."
+    },
+    {
+      "id": "Q065",
+      "vagon": 2,
+      "tema": "Compraventa y Vivienda en Construcción",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "base",
+      "pregunta": "En la compraventa civil de un inmueble perfeccionada en escritura pública sin pacto específico sobre el reparto de los gastos notariales, ¿cuándo se transmite la propiedad y a quién corresponde legalmente pagar el otorgamiento de la escritura?",
+      "opciones": [
+        "La propiedad se transmite al firmar el contrato privado aunque no haya entrega, y todos los gastos notariales corresponden al comprador.",
+        "La propiedad solo se transmite tras inscribir en el Registro, y los gastos de escritura matriz y copias se dividen por mitad.",
+        "La propiedad se transmite por tradición instrumental al otorgarse la escritura; la matriz corresponde al vendedor y las copias al comprador.",
+        "La propiedad se transmite únicamente con la entrega material de llaves; la escritura matriz y la primera copia corresponden al vendedor."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 609, 1095, 1450, 1455 y 1462.II CC",
+      "explicacion": "La compraventa es consensual y se perfecciona por el acuerdo en cosa y precio (art. 1450 CC), pero en Derecho español rige la teoría del título y el modo (arts. 609 y 1095 CC), equivaliendo el otorgamiento de escritura pública a la entrega o tradición instrumental (art. 1462.II CC). Respecto a los gastos notariales, el art. 1455 CC atribuye el otorgamiento de la escritura matriz al vendedor y la primera copia y posteriores al comprador, salvo pacto en contrario."
+    },
+    {
+      "id": "Q066",
+      "vagon": 2,
+      "tema": "Compraventa y Vivienda en Construcción",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "trampa",
+      "pregunta": "Amparo compra una parcela agrícola en Sueca a razón de 150 €/m², haciéndose constar una cabida de 2.000 m² (300.000 €). Al medirla un topógrafo siete meses después de la entrega, comprueba que la superficie real es de 1.720 m² (un 14% menos). Amparo demanda la resolución del contrato por menor cabida al amparo del art. 1469 CC. ¿Prosperará su demanda?",
+      "opciones": [
+        "No, porque aunque la diferencia supera el 10% y habilitaba la resolución, la acción ha caducado al transcurrir el plazo de 6 meses.",
+        "Sí, porque al superar el defecto de cabida el umbral del 10% dispone de un plazo general de prescripción de cinco años desde la entrega.",
+        "No, porque en la venta por unidad de medida una diferencia de cabida inferior al 15% solo concede derecho a una rebaja proporcional.",
+        "Sí, siempre que acredite que el plazo de seis meses del art. 1472 CC quedó interrumpido mediante reclamación extrajudicial previa."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 1469–1472 CC",
+      "explicacion": "En la venta de inmueble por unidad de medida, si la menor cabida (o peor calidad) alcanza al menos el 10%, el comprador puede optar entre rebaja proporcional o resolución (art. 1469 CC; si hay mayor cabida >5%, aumento de precio o desistimiento, art. 1470). Sin embargo, el plazo del art. 1472 CC es de 6 meses desde la entrega y el Tribunal Supremo lo califica de caducidad (no susceptible de interrupción extrajudicial).",
+      "curiosidad": "Trío de números de oro en la cabida inmobiliaria (arts. 1469–1472 CC): menor cabida ≥ 10%, mayor cabida > 5%, y plazo de 6 meses de caducidad."
+    },
+    {
+      "id": "Q067",
+      "vagon": 2,
+      "tema": "Compraventa y Vivienda en Construcción",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "Carlos entrega 45.000 € a cuenta a una promotora por un apartamento sobre plano en Dénia mediante transferencias a una cuenta bancaria de la sociedad. La promotora entra en concurso sin terminar la obra y sin haber contratado aval ni seguro de caución. Carlos reclama directamente al banco donde se ingresaron sus pagos. ¿Qué establece la DA 1ª de la LOE?",
+      "opciones": [
+        "El banco queda exonerado de responsabilidad porque la obligación de garantizar cantidades anticipadas recae exclusivamente sobre el promotor.",
+        "El promotor debía garantizar la devolución más intereses legales con seguro de caución o aval solidario en cuenta especial, respondiendo el banco.",
+        "El banco solo responde si Carlos acredita que la cuenta bancaria figuraba inscrita previamente en el Registro Mercantil como cuenta de garantía.",
+        "La garantía de cantidades anticipadas solo es obligatoria cuando los pagos a cuenta superan el 30% del precio total de la vivienda."
+      ],
+      "correcta": 1,
+      "baseLegal": "Disposición Adicional 1ª LOE (Ley 38/1999)",
+      "explicacion": "La Disposición Adicional 1ª de la LOE impone al promotor que perciba cantidades anticipadas en viviendas en construcción la obligación de garantizar su devolución más intereses legales mediante seguro de caución o aval solidario de entidad de crédito, ingresándolas en una cuenta especial separada. Si la entidad de crédito admite ingresos a cuenta de compradores sin exigir la apertura de cuenta especial y las garantías legales, incurre en responsabilidad legal directa."
+    },
+    {
+      "id": "Q068",
+      "vagon": 2,
+      "tema": "Compraventa y Vivienda en Construcción",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "trampa",
+      "pregunta": "En la compraventa de una vivienda en Oliva con precio aplazado se pactó condición resolutoria expresa por impago (art. 1504 CC). Vencido el plazo sin pagar, el vendedor requiere al comprador mediante acta notarial dando por resuelta la venta. Diez días después, el comprador consigna el precio adeudado y pide al juez que le conceda una prórroga por causa justificada. ¿Puede el juez concedérsela?",
+      "opciones": [
+        "Sí, porque el art. 1124 CC faculta siempre al juez para señalar un nuevo plazo si el comprador acredita causa justificada de retraso.",
+        "Sí, porque la condición resolutoria del art. 1504 CC solo produce plenos efectos si el requerimiento se realiza por demanda judicial.",
+        "No, porque tras el requerimiento judicial o por acta notarial el comprador ya no puede pagar y el juez no puede conceder nuevo término.",
+        "No, porque en la compraventa de inmuebles el mero vencimiento del plazo produce la resolución automática sin requerimiento previo."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 1504 CC (frente a arts. 1124 y 1505 CC)",
+      "explicacion": "En la compraventa de bienes inmuebles con pacto resolutorio expreso, el art. 1504 CC permite al comprador pagar incluso expirado el término mientras no haya sido requerido judicialmente o por acta notarial. Pero una vez hecho dicho requerimiento, el efecto es tajante: el juez NO puede concederle un nuevo término (a diferencia de la facultad moderadora del art. 1124.III CC). La resolución automática por mero vencimiento corresponde a los bienes muebles (art. 1505 CC).",
+      "curiosidad": "Regla comparativa favorita de Primo: art. 1504 CC (inmuebles) exige requerimiento judicial o notarial, pero cierra la puerta a nuevos plazos; art. 1505 CC (muebles) opera automáticamente."
+    },
+    {
+      "id": "Q069",
+      "vagon": 2,
+      "tema": "Compraventa y Vivienda en Construcción",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "En un supuesto de doble venta de un mismo bien inmueble a distintos compradores por parte del mismo vendedor, ¿qué orden jerárquico de preferencia establece el art. 1473 del Código Civil para determinar quién adquiere la propiedad?",
+      "opciones": [
+        "Primero, quien antes inscriba de buena fe en el Registro; en su defecto, quien primero posea de buena fe; por último, el título más antiguo.",
+        "Primero, quien posea el título de fecha más antigua; en su defecto, quien tome posesión material; por último, quien inscriba primero.",
+        "Primero, quien primero tome posesión material del inmueble; en su defecto, quien antes inscriba en el Registro; por último, el título público.",
+        "Primero, quien antes inscriba en el Registro con independencia de su buena o mala fe; en su defecto, quien primero pague íntegramente el precio."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 1473 CC",
+      "explicacion": "El art. 1473 CC resuelve la doble venta de inmuebles con una prelación estricta presidida siempre por la buena fe: 1º) el adquirente que antes haya inscrito en el Registro de la Propiedad; 2º) si no hay inscripción, quien primero haya tomado posesión de buena fe; y 3º) faltando esta, quien presente título de fecha más antigua, siempre de buena fe. (En bienes muebles prevalece el primero en tomar posesión de buena fe)."
+    },
+    {
+      "id": "Q070",
+      "vagon": 2,
+      "tema": "Compraventa y Vivienda en Construcción",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "Tomás vende una nave industrial en Xirivella reservándose el derecho a recuperarla mediante pacto de retroventa (retracto convencional), pero las partes olvidan fijar en la escritura pública el plazo para ejercitar dicho derecho. ¿Cuál es el plazo legal aplicable y su naturaleza jurídica?",
+      "opciones": [
+        "Un plazo de prescripción de cinco años desde el otorgamiento de la escritura, ampliable por pacto hasta quince años.",
+        "Un plazo de caducidad de cuatro años en defecto de pacto expreso, siendo el límite máximo pactable de diez años.",
+        "Un plazo de caducidad de diez años en defecto de pacto expreso, sin posibilidad de pactar plazos más breves entre partes.",
+        "Un plazo de prescripción de cuatro años contados desde la inscripción registral, interrumpible por requerimiento notarial."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1507 y 1508 CC",
+      "explicacion": "Conforme al art. 1508 CC, el derecho de retracto convencional (pacto de retro del art. 1507 CC) dura 4 años a falta de pacto expreso contados desde la fecha del contrato; en caso de estipulación, el plazo no podrá exceder de 10 años. Se trata de un plazo de caducidad, no susceptible de interrupción."
+    },
+    {
+      "id": "Q071",
+      "vagon": 2,
+      "tema": "CGC y Cláusulas Abusivas",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "base",
+      "pregunta": "Cuando un empresario impone unilateralmente a un consumidor una cláusula predispuesta redactada exclusivamente para ese contrato concreto (sin finalidad de incorporarla a una pluralidad de contratos), ¿qué normativa le resulta aplicable y a quién incumbe probar que hubo negociación individual?",
+      "opciones": [
+        "No se aplica ni la LCGC ni el TRLGDCU por faltar generalidad, y el consumidor debe probar que la cláusula le fue impuesta.",
+        "Se aplican acumulativamente la LCGC y el TRLGDCU, correspondiendo al consumidor acreditar la ausencia de negociación individual.",
+        "Se aplica únicamente la LCGC en su control de incorporación, recayendo sobre el empresario la prueba de la transparencia material.",
+        "Escapa a la LCGC por faltar generalidad, pero sí queda sujeta al TRLGDCU, correspondiendo al empresario probar la negociación individual."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 1 LCGC 7/1998 y art. 82.1–2 TRLGDCU",
+      "explicacion": "El art. 1 LCGC exige cuatro requisitos acumulativos para hablar de condición general: contractualidad, predisposición, imposición unilateral y generalidad. Si una cláusula de adhesión se redacta solo para un contrato (sin generalidad), queda fuera de la LCGC pero SÍ cae plenamente bajo el control de abusividad del TRLGDCU; y conforme al art. 82.2 TRLGDCU, el empresario que afirme que una cláusula se negoció individualmente asume la carga de probarlo.",
+      "curiosidad": "Distinción fina que encanta a Primo: toda CGC con consumidor cae bajo LCGC + TRLGDCU, pero una cláusula no negociada ad hoc (sin generalidad) se libra de la LCGC y NO del TRLGDCU."
+    },
+    {
+      "id": "Q072",
+      "vagon": 2,
+      "tema": "CGC y Cláusulas Abusivas",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "trampa",
+      "pregunta": "Un abogado ejerciente del ICAV solicita dos préstamos bancarios el mismo mes: uno para financiar la reforma integral de su bufete en el centro de València y otro para comprar un televisor doméstico para su casa. Paralelamente, la Comunidad de Propietarios de su edificio firma un contrato de mantenimiento de ascensor con cláusulas predispuestas. ¿Quién ostenta la condición legal de consumidor ex art. 3 TRLGDCU?",
+      "opciones": [
+        "Únicamente el abogado en la compra doméstica, ya que las comunidades de propietarios carecen de personalidad jurídica y nunca son consumidoras.",
+        "El abogado en ambos préstamos por ser persona física sin forma societaria, mientras que la Comunidad de Propietarios queda excluida.",
+        "El abogado en la compra doméstica y la Comunidad de Propietarios, quedando excluido el préstamo destinado a reformar su despacho profesional.",
+        "Solo la Comunidad de Propietarios por carecer de ánimo de lucro, pues un abogado nunca es consumidor debido a sus conocimientos jurídicos."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 3 TRLGDCU; STS 194/2014; STS 28/05/2014; STJUE 03/09/2015",
+      "explicacion": "El concepto de consumidor (art. 3 TRLGDCU) atiende a la finalidad del acto, no a los conocimientos personales: un abogado que contrata fuera de su actividad profesional SÍ es consumidor (STJUE 2015), pero NO lo es cuando pide financiación para su despacho (STS 28/05/2014). Asimismo, las personas jurídicas y entidades sin personalidad que actúan sin ánimo de lucro —como una Comunidad de Propietarios (STS 194/2014)— tienen la condición de consumidoras.",
+      "curiosidad": "Acuérdate también del cuarto ejemplo estrella de Primo: el fiador persona física sin vínculo funcional con la sociedad mercantil avalada SÍ es consumidor (RDGRN 2017)."
+    },
+    {
+      "id": "Q073",
+      "vagon": 2,
+      "tema": "CGC y Cláusulas Abusivas",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "Una cadena de gimnasios en Elche entrega a sus clientes consumidores contratos impresos con letra de 1,8 mm, interlineado muy compacto y una cláusula ambigua de renovación anual automática. Un socio presenta una acción individual pidiendo que se aplique la interpretación más favorable para él y se tenga por no incorporada la letra minúscula. ¿Cómo opera el control de incorporación y la regla contra proferentem?",
+      "opciones": [
+        "La cláusula oscura es válida si el cliente firmó todas las páginas, y la interpretación contra proferentem solo rige en acciones colectivas.",
+        "La ley exige un tamaño mínimo de 2 mm de letra, y la regla contra proferentem obliga al juez a redactar una nueva cláusula equilibrada.",
+        "El control de incorporación exige letra ≥ 2,5 mm e interlineado ≥ 1,15 mm, y la regla contra proferentem rige únicamente en acciones individuales.",
+        "El tamaño mínimo de 2,5 mm solo se exige en préstamos hipotecarios, mientras que en gimnasios basta con entregar copia previa del contrato."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 5, 6.2 y 7 LCGC; art. 80.1 y 80.2 TRLGDCU",
+      "explicacion": "El art. 80.1.b) TRLGDCU exige en contratos con consumidores que el tamaño de la letra no sea inferior a 2,5 mm y el espacio entre líneas no sea inferior a 1,15 mm, teniendo por no incorporadas las cláusulas ilegibles, ambiguas u oscuras (art. 7 LCGC). Por su parte, la regla de interpretación contra proferentem (más favorable al adherente/consumidor) de los arts. 6.2 LCGC y 80.2 TRLGDCU se aplica exclusivamente en acciones individuales, no en acciones colectivas de cesación."
+    },
+    {
+      "id": "Q074",
+      "vagon": 2,
+      "tema": "CGC y Cláusulas Abusivas",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "En el sistema español de triple control de condiciones generales de la contratación, ¿qué controles resultan aplicables a un contrato B2B (entre empresarios o profesionales) frente a un contrato B2C (empresario con consumidor)?",
+      "opciones": [
+        "En B2B aplica únicamente el control de incorporación (LCGC); en B2C aplican incorporación, transparencia material y abusividad (LCGC + TRLGDCU).",
+        "En B2B aplican los controles de incorporación y transparencia material; en B2C se añade además el control de abusividad del TRLGDCU.",
+        "Tanto en B2B como en B2C aplican los tres controles cuando el empresario adherente tenga menor tamaño económico que el predisponente.",
+        "En B2B no aplica ninguno de los tres controles al regir el Código de Comercio; los tres controles son exclusivos de la contratación B2C."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 5 y 7 LCGC; arts. 80–90 TRLGDCU; STS Pleno 09/05/2013",
+      "explicacion": "La frontera subjetiva es clave en la asignatura: el control de incorporación (claridad, accesibilidad, conocimiento) rige tanto en B2B como en B2C en virtud de la LCGC; en cambio, el control de transparencia material sobre elementos esenciales del contrato (STS Pleno 09/05/2013) y el control de contenido o abusividad (arts. 82–90 TRLGDCU) se reservan exclusivamente a los consumidores (B2C)."
+    },
+    {
+      "id": "Q075",
+      "vagon": 2,
+      "tema": "CGC y Cláusulas Abusivas",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "trampa",
+      "pregunta": "En un juicio monitorio seguido en Alicante entre una financiera y un consumidor, el juez detecta por sí mismo una cláusula penal manifiestamente desproporcionada sin que el consumidor se haya opuesto todavía. La financiera alega que el juez no puede examinarla sin petición de parte y, subsidiariamente, pide que la reduzca a un porcentaje moderado. ¿Cómo debe actuar el tribunal?",
+      "opciones": [
+        "Debe abstenerse de apreciarla sin oposición del consumidor por principio de justicia rogada, pero puede moderar su cuantía al ejecutar.",
+        "Debe apreciar la abusividad imperativamente de oficio y declararla nula de pleno derecho, teniendo prohibido integrar o moderar su contenido.",
+        "Debe apreciar la abusividad de oficio, pero está obligado a sustituir la cláusula anulada por una penalización equitativa conforme al CC.",
+        "Debe dar traslado previo al consumidor y, si este guarda silencio durante diez días, la cláusula queda convalidada por prescripción procesal."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 83 TRLGDCU; STJUE Banesto 14/06/2012; STJUE Pannon y Aziz",
+      "explicacion": "La jurisprudencia consolidada del TJUE (Pannon, Mostaza Claro, Asturcom, Aziz) impone al juez nacional el deber imperativo de examinar y apreciar de oficio las cláusulas abusivas en contratos con consumidores (generando incluso responsabilidad del Estado su omisión, STJUE 28/07/2016). Conforme al art. 83 TRLGDCU y la STJUE Banesto (14/06/2012), la cláusula abusiva es nula de pleno derecho (acción imprescriptible), se tiene por no puesta y está prohibida la integración o moderación judicial.",
+      "curiosidad": "Ojo al matiz prescriptivo: la acción declarativa de nulidad de pleno derecho es imprescriptible, pero la acción restitutoria de las cantidades pagadas sí está sujeta a prescripción."
+    },
+    {
+      "id": "Q076",
+      "vagon": 2,
+      "tema": "CGC y Cláusulas Abusivas",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "Un juzgado de Castellón declara nula por abusiva la cláusula de intereses moratorios (fijados en el 22% anual) de un préstamo personal suscrito por un consumidor con un interés remuneratorio pactado del 7% anual. El prestatario sostiene que, expulsada la cláusula de demora, la deuda impagada no puede devengar interés alguno. ¿Cuál es la solución fijada por el Pleno del Tribunal Supremo?",
+      "opciones": [
+        "Tiene razón el consumidor: la expulsión de la cláusula moratoria impide devengar cualquier tipo de interés desde el primer impago.",
+        "El juez debe sustituir el interés moratorio anulado por el interés legal del dinero incrementado en dos puntos porcentuales.",
+        "El préstamo entero deviene nulo de pleno derecho y el consumidor únicamente queda obligado a devolver el capital pendiente sin intereses.",
+        "Se suprime totalmente el incremento moratorio abusivo, pero el capital impagado continúa devengando el interés remuneratorio pactado del 7%."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 83 TRLGDCU; STS Pleno 28/11/2018",
+      "explicacion": "La STS Pleno de 28 de noviembre de 2018 (tras consultar al TJUE) fijó la doctrina consolidada: declarada la nulidad por abusiva de la cláusula de intereses de demora, no cabe integrarla ni sustituirla por un nuevo recargo moratorio, sino que se elimina completamente el recargo y el préstamo continúa devengando el interés remuneratorio ordinario pactado hasta el completo pago."
+    },
+    {
+      "id": "Q077",
+      "vagon": 2,
+      "tema": "Permuta Inmobiliaria",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "base",
+      "pregunta": "Los hermanos Belenguer ceden un solar urbano en Alcàsser a una promotora a cambio de recibir tres viviendas y dos plazas de garaje en el edificio que esta construirá sobre dicho terreno. ¿Cuál es la naturaleza jurídica de este contrato y qué ocurrió con la previsión del art. 13 del Reglamento Hipotecario que permitía inscribir la cesión creando una comunidad inicial?",
+      "opciones": [
+        "Es un contrato típico regulado en la Ley de Ordenación de la Edificación, y el art. 13 RH sigue vigente para inscribir la comunidad.",
+        "Es un contrato atípico (permuta, compraventa y obra), habiendo anulado parcialmente el TS el art. 13 RH mediante STS 31/01/2001.",
+        "Es un contrato de sociedad civil irregular entre cedente y promotor, confirmado íntegramente por la redacción actual del art. 13 RH.",
+        "Es una compraventa con precio aplazado sometida al art. 1504 CC, estando prohibida su inscripción registral por el art. 13 RH."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1538–1541 y 1588–1600 CC; STS 31/01/2001",
+      "explicacion": "La permuta de solar por obra futura es un contrato atípico (bilateral, oneroso, conmutativo, consensual y traslativo del solar) regido por la autonomía de la voluntad, los arts. 1538–1541 CC, las reglas de la compraventa (art. 1541) y del contrato de obra (arts. 1588–1600 CC). La STS de 31 de enero de 2001 anuló parcialmente el art. 13 RH por exceso reglamentario al pretender alterar sustantivamente el régimen de transmisión de derechos reales sobre obra futura."
+    },
+    {
+      "id": "Q078",
+      "vagon": 2,
+      "tema": "Permuta Inmobiliaria",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "trampa",
+      "pregunta": "Rosa transmitió un solar en Picassent a una promotora a cambio de dos áticos futuros en documento privado de permuta. Iniciada la cimentación, un proveedor embarga el solar y el edificio en construcción por deudas de la promotora. Rosa consulta si puede ejercitar una acción reivindicatoria o tercería de dominio sobre los dos áticos prometidos conforme a la doctrina mayoritaria del Tribunal Supremo.",
+      "opciones": [
+        "No, porque según el TS no cabe derecho real sobre cosa inexistente; hasta la construcción y entrega solo ostenta un derecho de crédito.",
+        "Sí, porque desde la firma de la permuta la cedente conserva la propiedad latente de las cuotas correspondientes a sus dos áticos.",
+        "Sí, siempre que la obra haya superado la fase de cimentación y existan planos visados por el colegio de arquitectos en el contrato.",
+        "No, salvo que interponga la acción reivindicatoria en el plazo de caducidad de seis meses desde la anotación preventiva del embargo."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 609 y 1538 CC; STS 15/06/1992",
+      "explicacion": "Según la doctrina clásica del Tribunal Supremo (STS 15/06/1992), no puede existir un derecho real de propiedad sobre pisos todavía inexistentes. Al haberse transmitido el dominio del solar al promotor, el cedente únicamente ostenta un derecho personal o de crédito hasta que las viviendas se construyan y entreguen, por lo que carece de legitimación para ejercitar la acción reivindicatoria o la tercería de dominio frente a embargos o enajenaciones del promotor.",
+      "curiosidad": "Esta vulnerabilidad jurídica del cedente es el núcleo duro de todo el tema de Permuta Inmobiliaria de Alberto Primo: quien cede el solar pierde el derecho real y se queda con un mero derecho de crédito."
+    },
+    {
+      "id": "Q079",
+      "vagon": 2,
+      "tema": "Permuta Inmobiliaria",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "Frente a la postura restrictiva clásica del Tribunal Supremo, ¿qué requisitos exige la doctrina de la Dirección General de los Registros y del Notariado (RDGRN 16/05/1996, acogida ocasionalmente por la STS 28/04/1999) para configurar como derecho real inscribible la adquisición de pisos futuros en una permuta de solar por obra?",
+      "opciones": [
+        "Basta inscribir el contrato privado de permuta acompañado de licencia municipal de obras y certificado catastral descriptivo del solar.",
+        "Exige pactar expresamente una cláusula de reserva de dominio a favor del cedente y constituir una hipoteca bilateral sobre el solar.",
+        "Exige otorgar escritura pública de permuta junto con declaración de obra nueva y división horizontal determinando perfectamente los pisos.",
+        "Requiere que la promotora haya finalizado al menos el 50% de la estructura del edificio y obtenido la cédula de habitabilidad provisional."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 8.4 y 8.5 LH; RDGRN 16/05/1996; STS 28/04/1999",
+      "explicacion": "La RDGRN de 16 de mayo de 1996 (acogida puntualmente por la STS 28/04/1999) admitió la configuración jurídico-real de la transmisión de los pisos futuros si consta en escritura pública de permuta acompañada de declaración de obra nueva en construcción y división horizontal (art. 8.4 y 8.5 LH) con perfecta determinación e individualización de los elementos privativos futuros."
+    },
+    {
+      "id": "Q080",
+      "vagon": 2,
+      "tema": "Permuta Inmobiliaria",
+      "profesor": "Alberto Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "Un cliente acude a tu despacho para ceder su solar en Quart de Poblet a cambio de cuatro viviendas futuras. Desea la máxima protección frente a un posible concurso de la promotora, pero la promotora advierte de que el banco denegará el préstamo promotor si se inscribe una condición resolutoria o una reserva de dominio sobre el solar. ¿Qué garantía alternativa es la más eficaz y económica en la práctica?",
+      "opciones": [
+        "Pactar una cláusula penal del 30% en documento privado sin garantía bancaria para no encarecer ni bloquear la financiación del proyecto.",
+        "Constituir una hipoteca unilateral de primer rango a favor del cedente sobre el solar antes de que el banco financie la obra nueva.",
+        "Sustituir la permuta por un arrendamiento del solar por diez años con opción de compra ejercitable al terminar la construcción.",
+        "Transmitir el solar libre de cargas exigiendo a la promotora un aval bancario a primer requerimiento por el valor pactado de la obra."
+      ],
+      "correcta": 3,
+      "baseLegal": "Autonomía de la voluntad (art. 1255 CC); práctica inmobiliaria (temario Primo)",
+      "explicacion": "Tanto la condición resolutoria expresa como la reserva de dominio o una hipoteca previa del cedente tienen el grave inconveniente práctico de bloquear la financiación hipotecaria bancaria del promotor. Por ello, la solución más eficaz, rápida y económica recomendada en la práctica profesional es transmitir el solar exigiendo un aval bancario a primer requerimiento por el valor económico pactado de la obra resultante.",
+      "curiosidad": "Conecta directamente con el Vagón 1 (Cardós, Sesión 4): el aval a primer requerimiento es una garantía autónoma que impide al banco oponer excepciones del contrato subyacente, salvo abuso manifiesto o fraude."
+    }
+  ],
+  "extras": [
+    {
+      "id": "E201",
+      "vagon": 2,
+      "tipo": "vf",
+      "titulo": "Relámpago · Plusvalía municipal al comprador",
+      "enunciado": "En la compraventa de una vivienda entre promotora y consumidor, el pacto predispuesto en escritura pública que traslada al comprador el pago del impuesto de plusvalía municipal (IIVTNU) es válido al amparo de la libertad de pactos del art. 1255 CC.",
+      "esVerdadero": false,
+      "baseLegal": "Art. 89.3.c) TRLGDCU; STJUE 16/01/2014; STS 17/03/2016",
+      "explicacion": "Falso. Trasladar al comprador consumidor un tributo cuyo sujeto pasivo legal es el vendedor (la plusvalía municipal) constituye una cláusula abusiva nula de pleno derecho conforme al art. 89.3.c) TRLGDCU, la STJUE 16/01/2014 y la STS 17/03/2016."
+    },
+    {
+      "id": "E202",
+      "vagon": 2,
+      "tipo": "vf",
+      "titulo": "Relámpago · Impago de una sola mensualidad",
+      "enunciado": "En el arrendamiento de vivienda habitual, el impago de una sola mensualidad de renta faculta por regla general para resolver el contrato (art. 27.2.a LAU), aunque el Tribunal Supremo ha admitido excepciones muy estrictas por error bancario y buena fe acreditada.",
+      "esVerdadero": true,
+      "baseLegal": "Art. 27.2.a) LAU; SSTS 2022 y 2024",
+      "explicacion": "Verdadero. Bastando el impago de una sola mensualidad (o cantidades asimiladas) para instar la resolución, la jurisprudencia reciente del TS (2022 y 2024) ha matizado el automatismo en supuestos muy excepcionales de error bancario puntual sin mala fe."
+    },
+    {
+      "id": "E203",
+      "vagon": 2,
+      "tipo": "vf",
+      "titulo": "Relámpago · Cláusula «no show» en aerolíneas",
+      "enunciado": "La cláusula «no show» incluida en los billetes de avión —que permite a la aerolínea cancelar automáticamente el trayecto de vuelta si el pasajero no utilizó la ida— ha sido declarada válida por el Tribunal Supremo por responder al equilibrio tarifario.",
+      "esVerdadero": false,
+      "baseLegal": "Arts. 82 y 87 TRLGDCU; STS 631/2018",
+      "explicacion": "Falso. La STS 631/2018 (caso Iberia) declaró abusiva y nula la cláusula «no show» por causar un desequilibrio importante en perjuicio del consumidor que ya ha pagado íntegramente ambos trayectos."
+    },
+    {
+      "id": "E204",
+      "vagon": 2,
+      "tipo": "vf",
+      "titulo": "Relámpago · Régimen supletorio de la vivienda suntuaria",
+      "enunciado": "En el arrendamiento de una vivienda suntuaria (superficie superior a 300 m² o renta inicial anual superior a 5,5 veces el SMI anual), el régimen aplicable en defecto de pacto de las partes es el Título III de la LAU (uso distinto de vivienda).",
+      "esVerdadero": false,
+      "baseLegal": "Art. 4.2 LAU",
+      "explicacion": "Falso. Es una trampa clásica de examen: conforme al art. 4.2 LAU, la vivienda suntuaria se rige 1º por la voluntad de las partes, 2º en su defecto por el Título II de la LAU (NO el Título III) y 3º supletoriamente por el Código Civil."
+    },
+    {
+      "id": "E205",
+      "vagon": 2,
+      "tipo": "plazo",
+      "titulo": "Radar de Plazos · Prórroga tácita LAU",
+      "pregunta": "Agotados los 5 o 7 años de prórroga forzosa en un arrendamiento de vivienda habitual, ¿con qué antelación mínima deben notificar las partes su voluntad de no renovar para impedir la prórroga tácita de hasta 3 años del art. 10.1 LAU?",
+      "opciones": [
+        "Arrendador: 2 meses · Arrendatario: 1 mes",
+        "Arrendador: 4 meses · Arrendatario: 2 meses",
+        "Arrendador: 3 meses · Arrendatario: 30 días",
+        "Arrendador: 6 meses · Arrendatario: 2 meses"
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 10.1 LAU",
+      "explicacion": "El art. 10.1 LAU exige un preaviso de al menos 4 meses por parte del arrendador y de al menos 2 meses por parte del arrendatario para evitar la prórroga tácita por plazos anuales hasta un máximo de 3 años."
+    },
+    {
+      "id": "E206",
+      "vagon": 2,
+      "tipo": "plazo",
+      "titulo": "Radar de Plazos · Cabida y Consumo",
+      "pregunta": "¿Cuál es la combinación exacta del plazo de caducidad por defecto de cabida en compraventa inmobiliaria (art. 1472 CC) y el tamaño mínimo de letra en contratos con consumidores (art. 80.1 TRLGDCU)?",
+      "opciones": [
+        "6 meses de caducidad · Letra ≥ 2,5 mm (interlineado ≥ 1,15 mm)",
+        "1 año de prescripción · Letra ≥ 2,5 mm (interlineado ≥ 1,15 mm)",
+        "6 meses de caducidad · Letra ≥ 1,5 mm (interlineado ≥ 1,00 mm)",
+        "4 años de caducidad · Letra ≥ 2,0 mm (interlineado ≥ 1,15 mm)"
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 1472 CC y art. 80.1.b) TRLGDCU",
+      "explicacion": "Las acciones por cabida en inmuebles caducan a los 6 meses desde la entrega (art. 1472 CC, jurisprudencia TS) y los contratos con consumidores exigen letra de al menos 2,5 mm e interlineado mínimo de 1,15 mm (art. 80.1.b TRLGDCU)."
+    },
+    {
+      "id": "E207",
+      "vagon": 2,
+      "tipo": "caso_expres",
+      "titulo": "Caso Exprés · Subrogación mortis causa (Vivienda vs. Local)",
+      "escenario": "Fallece un empresario que tenía alquilados en València su vivienda habitual (donde convivía con su cónyuge) y un bajo comercial (donde trabajaba junto a su hija, que quiere continuar la actividad).",
+      "pregunta": "¿Qué plazo tienen el cónyuge en la vivienda y la hija en el local comercial para notificar por escrito la subrogación al arrendador?",
+      "solucion": "En la vivienda habitual, el cónyuge dispone de 3 meses desde el fallecimiento para notificar la subrogación (art. 16 LAU). En el local de uso distinto, la hija continuadora de la actividad dispone de 2 meses desde el fallecimiento para notificarlo por escrito (art. 33 LAU).",
+      "baseLegal": "Arts. 16 y 33 LAU"
+    },
+    {
+      "id": "E208",
+      "vagon": 2,
+      "tipo": "caso_expres",
+      "titulo": "Caso Exprés · Arrendamientos temporales en cascada",
+      "escenario": "Un propietario de Campanar firma con la misma inquilina dos contratos sucesivos de arrendamiento temporal de 8 meses cada uno (en octubre 2026 y junio 2027) para esquivar la duración mínima de 5 años.",
+      "pregunta": "¿Qué consecuencia jurídica prevé el RDL 29/2026 y sobre quién recae la carga de probar la causa temporal?",
+      "solucion": "Al encadenarse 2 o más contratos temporales consecutivos entre las mismas partes y sobre la misma vivienda (o faltar causa acreditada), el contrato se convierte retroactivamente en arrendamiento de vivienda habitual sujeto a 5/7 años. Además, la carga de acreditar la causa temporal corresponde siempre al arrendador.",
+      "baseLegal": "Arts. 2.3 y 9 bis LAU (RDL 29/2026)"
+    }
+  ]
+}
