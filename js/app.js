@@ -232,12 +232,18 @@
   }
 
   // =========================================================
-  // STATE & PERSISTENCE
+  // STATE, CLOUD AUTH & PERSISTENCE
   // =========================================================
+  const CLOUD = window.CLOUD_AUTH || null;
+  let currentUser = null;        // Supabase user object or null (guest)
+  let guestDismissedAuth = false;
+  let syncStatus = 'local';      // 'local' | 'syncing' | 'synced' | 'error'
+  let cloudSaveTimer = null;
+
   function defaultState() {
     return {
       seenIntro: false,
-      freeMode: true, // Marta can always access any vagón or toggle progressive campaign
+      freeMode: true,
       sound: true,
       streak: 0,
       bestStreak: 0,
@@ -250,9 +256,13 @@
     };
   }
 
-  function loadState() {
+  function storageKeyForUser(user) {
+    return user && user.id ? `${STORAGE_KEY}_u_${user.id}` : STORAGE_KEY;
+  }
+
+  function loadState(user) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(storageKeyForUser(user));
       if (!raw) return defaultState();
       return Object.assign(defaultState(), JSON.parse(raw));
     } catch (e) {
@@ -260,14 +270,66 @@
     }
   }
 
-  function saveState() {
+  function mergeStates(base, incoming) {
+    const a = Object.assign(defaultState(), base || {});
+    const b = Object.assign(defaultState(), incoming || {});
+    const aCount = Object.keys(a.answers || {}).length + Object.keys(a.extrasDone || {}).length;
+    const bCount = Object.keys(b.answers || {}).length + Object.keys(b.extrasDone || {}).length;
+    return bCount >= aCount ? b : a;
+  }
+
+  function updateSyncPill() {
+    const pill = document.getElementById('account-pill');
+    if (!pill) return;
+    pill.classList.remove('synced', 'syncing');
+    if (currentUser) {
+      const name = CLOUD ? CLOUD.extractDisplayName(currentUser) : 'Perfil';
+      if (syncStatus === 'syncing') {
+        pill.classList.add('syncing');
+        pill.textContent = '☁️ …';
+      } else if (syncStatus === 'error') {
+        pill.textContent = `⚠️ ${name}`;
+      } else {
+        pill.classList.add('synced');
+        pill.textContent = `☁️ ${name}`;
+      }
+    } else {
+      pill.textContent = '👤 Entrar';
+    }
+  }
+
+  async function flushCloudSave() {
+    if (!currentUser || !CLOUD) return;
+    if (cloudSaveTimer) {
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = null;
+    }
+    syncStatus = 'syncing';
+    updateSyncPill();
+    const ok = await CLOUD.saveCloudProgress(currentUser, state);
+    syncStatus = ok ? 'synced' : 'error';
+    updateSyncPill();
+  }
+
+  function saveState(immediateCloud) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(storageKeyForUser(currentUser), JSON.stringify(state));
     } catch (e) { /* Safari private mode fallback */ }
+
+    if (currentUser && CLOUD) {
+      if (immediateCloud) {
+        flushCloudSave();
+      } else {
+        syncStatus = 'syncing';
+        updateSyncPill();
+        if (cloudSaveTimer) clearTimeout(cloudSaveTimer);
+        cloudSaveTimer = setTimeout(flushCloudSave, 650);
+      }
+    }
   }
 
   const DATA = window.GAME_DATA || { vagones: [], allQuestions: [] };
-  let state = loadState();
+  let state = loadState(null);
 
   // Navigation state
   let currentTab = 'viaje';
@@ -383,6 +445,8 @@
     const soundBtn = document.getElementById('sound-toggle');
     if (soundBtn) soundBtn.textContent = state.sound ? '🔊' : '🔇';
 
+    updateSyncPill();
+
     const topLeft = document.getElementById('top-bar-left');
     const bottomNav = document.getElementById('bottom-nav');
     const mainView = document.getElementById('main-view');
@@ -437,6 +501,150 @@
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === currentTab);
     });
+  }
+
+  // =========================================================
+  // AUTH MODAL (INICIAR SESIÓN / CREAR CUENTA EN SUPABASE)
+  // =========================================================
+  function showAuthModal(initialMode, allowClose) {
+    const root = document.getElementById('modal-root');
+    root.classList.remove('hidden');
+    let mode = initialMode || 'login'; // 'login' | 'signup'
+    let showPass = false;
+    let errMsg = '';
+    let busy = false;
+
+    function draw() {
+      root.innerHTML = `
+        <div class="modal-sheet">
+          <img src="./assets/estacion-norte-valencia.jpg" alt="Estació del Nord València" class="modal-img" />
+          <div class="modal-body">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="./assets/marta-avatar.jpg" alt="Marta" class="mini-avatar" style="width:46px;height:46px;" />
+              <div>
+                <span class="tag tag-tema" style="margin-bottom:3px;">☁️ Partida sincronizada</span>
+                <h2 class="modal-title" style="font-size:20px;">Tu perfil en El Tren del Civil</h2>
+              </div>
+            </div>
+
+            <div class="auth-tabs">
+              <button class="auth-tab ${mode === 'login' ? 'active' : ''}" id="tab-auth-login" type="button">Iniciar sesión</button>
+              <button class="auth-tab ${mode === 'signup' ? 'active' : ''}" id="tab-auth-signup" type="button">Crear cuenta</button>
+            </div>
+
+            ${errMsg ? `<div class="auth-error">⚠️ ${esc(errMsg)}</div>` : ''}
+
+            <form class="auth-form" id="auth-form" autocomplete="on">
+              <div class="auth-field">
+                <label class="auth-label" for="auth-user">Usuario (o correo)</label>
+                <input id="auth-user" class="auth-input" type="text" placeholder="Ej. marta" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required />
+              </div>
+
+              <div class="auth-field">
+                <label class="auth-label" for="auth-pass">Contraseña (mín. 6 caracteres)</label>
+                <div class="auth-input-wrap">
+                  <input id="auth-pass" class="auth-input" type="${showPass ? 'text' : 'password'}" placeholder="••••••" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}" minlength="6" required style="padding-right:46px;" />
+                  <button type="button" class="auth-eye-btn" id="btn-toggle-eye" aria-label="Mostrar contraseña">${showPass ? '🙈' : '👁️'}</button>
+                </div>
+              </div>
+
+              <button class="btn-primary" type="submit" ${busy ? 'disabled style="opacity:0.65;"' : ''}>
+                ${busy ? 'Conectando… ☁️' : (mode === 'signup' ? 'Crear mi cuenta y entrar 🚆' : 'Entrar a mi partida 🚆')}
+              </button>
+            </form>
+
+            <p class="auth-hint">
+              Tu progreso, fallos, favoritas y simulacros se guardan en la nube para no perderlos nunca en Safari ni al cambiar de dispositivo.
+            </p>
+
+            <button class="link-btn" id="btn-guest-mode" type="button">
+              ${allowClose ? 'Cerrar y volver al juego' : 'Continuar sin cuenta (solo en este dispositivo)'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('tab-auth-login').addEventListener('click', () => {
+        sfxTap(); mode = 'login'; errMsg = ''; draw();
+      });
+      document.getElementById('tab-auth-signup').addEventListener('click', () => {
+        sfxTap(); mode = 'signup'; errMsg = ''; draw();
+      });
+      document.getElementById('btn-toggle-eye').addEventListener('click', () => {
+        const uVal = document.getElementById('auth-user').value;
+        const pVal = document.getElementById('auth-pass').value;
+        showPass = !showPass;
+        draw();
+        document.getElementById('auth-user').value = uVal;
+        document.getElementById('auth-pass').value = pVal;
+      });
+      document.getElementById('btn-guest-mode').addEventListener('click', () => {
+        sfxTap();
+        guestDismissedAuth = true;
+        root.classList.add('hidden');
+        root.innerHTML = '';
+        if (!allowClose && !state.seenIntro) showStoryModal(1);
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        if (busy || !CLOUD) return;
+        const rawUser = document.getElementById('auth-user').value;
+        const rawPass = document.getElementById('auth-pass').value;
+        busy = true;
+        errMsg = '';
+        draw();
+        document.getElementById('auth-user').value = rawUser;
+        document.getElementById('auth-pass').value = rawPass;
+
+        try {
+          const prevGuestState = !currentUser ? state : null;
+          const user = mode === 'signup'
+            ? await CLOUD.signUp(rawUser, rawPass)
+            : await CLOUD.signIn(rawUser, rawPass);
+
+          await activateCloudUser(user, prevGuestState);
+          sfxWhistle();
+          root.classList.add('hidden');
+          root.innerHTML = '';
+          render();
+          if (!state.seenIntro) showStoryModal(1);
+        } catch (err) {
+          busy = false;
+          errMsg = (err && err.message) || 'Error al iniciar sesión.';
+          draw();
+          document.getElementById('auth-user').value = rawUser;
+        }
+      });
+    }
+
+    draw();
+  }
+
+  async function activateCloudUser(user, guestStateToMigrate) {
+    currentUser = user;
+    syncStatus = 'syncing';
+    updateSyncPill();
+
+    const localCached = loadState(user);
+    const cloudRow = await CLOUD.loadCloudProgress(user.id);
+
+    if (cloudRow && cloudRow.state && Object.keys(cloudRow.state).length > 0) {
+      state = mergeStates(localCached, cloudRow.state);
+      if (guestStateToMigrate) state = mergeStates(state, guestStateToMigrate);
+    } else if (guestStateToMigrate && (Object.keys(guestStateToMigrate.answers || {}).length > 0 || guestStateToMigrate.seenIntro)) {
+      state = mergeStates(localCached, guestStateToMigrate);
+    } else {
+      state = localCached;
+    }
+
+    try {
+      localStorage.setItem(storageKeyForUser(user), JSON.stringify(state));
+    } catch (e) { /* ignore */ }
+
+    const ok = await CLOUD.saveCloudProgress(user, state);
+    syncStatus = ok ? 'synced' : 'error';
+    updateSyncPill();
   }
 
   // =========================================================
@@ -1639,6 +1847,23 @@
       </section>
 
       <section class="info-card">
+        <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Perfil y sincronización en la nube</h3>
+        ${currentUser ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--green-soft);font-size:13px;">
+            <span>👤 Usuario: <strong>${esc(CLOUD ? CLOUD.extractDisplayName(currentUser) : '')}</strong></span>
+            <span style="font-weight:800;color:#0B6647;">${syncStatus === 'syncing' ? '☁️ Guardando…' : syncStatus === 'error' ? '⚠️ Reintentar' : '☁️ Sincronizado'}</span>
+          </div>
+          <button class="btn-secondary" id="btn-force-sync" type="button">🔄 Sincronizar ahora con la nube</button>
+          <button class="btn-secondary" id="btn-logout" type="button">🚪 Cerrar sesión / Cambiar de usuario</button>
+        ` : `
+          <p style="margin:0;font-size:13px;color:var(--ink-muted);line-height:1.45;">
+            Estás jugando en <strong>modo local</strong> (solo este navegador). Inicia sesión o crea tu usuario para guardar tu partida en la nube y no perderla nunca en Safari.
+          </p>
+          <button class="btn-primary" id="btn-open-auth" type="button">☁️ Iniciar sesión o crear cuenta</button>
+        `}
+      </section>
+
+      <section class="info-card">
         <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Ajustes</h3>
         <button class="btn-secondary" id="btn-reset-progress" type="button" style="color:var(--red);border-color:rgba(209,52,71,0.3);">
           🗑️ Reiniciar todo mi progreso
@@ -1646,11 +1871,42 @@
       </section>
     `;
 
+    const syncBtn = document.getElementById('btn-force-sync');
+    if (syncBtn) {
+      syncBtn.addEventListener('click', async () => {
+        sfxTap();
+        await flushCloudSave();
+        render();
+      });
+    }
+
+    const logoutBtn = document.getElementById('btn-logout');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', async () => {
+        sfxTap();
+        await flushCloudSave();
+        if (CLOUD) await CLOUD.signOut();
+        currentUser = null;
+        syncStatus = 'local';
+        state = loadState(null);
+        render();
+        showAuthModal('login', true);
+      });
+    }
+
+    const openAuthBtn = document.getElementById('btn-open-auth');
+    if (openAuthBtn) {
+      openAuthBtn.addEventListener('click', () => {
+        sfxTap();
+        showAuthModal('signup', true);
+      });
+    }
+
     document.getElementById('btn-reset-progress').addEventListener('click', () => {
       if (confirm('¿Seguro que quieres borrar todas tus respuestas, rachas y simulacros para empezar el viaje de cero?')) {
         state = defaultState();
         state.seenIntro = true;
-        saveState();
+        saveState(true);
         render();
       }
     });
@@ -1683,13 +1939,29 @@
   // =========================================================
   // INIT
   // =========================================================
-  function init() {
+  async function init() {
     document.getElementById('sound-toggle').addEventListener('click', () => {
       state.sound = !state.sound;
       saveState();
       if (state.sound) sfxTap();
       updateChrome();
     });
+
+    const acctPill = document.getElementById('account-pill');
+    if (acctPill) {
+      acctPill.addEventListener('click', () => {
+        sfxTap();
+        if (currentUser) {
+          clearTimer();
+          session = null;
+          currentTab = 'progreso';
+          currentView = 'home';
+          render();
+        } else {
+          showAuthModal('login', true);
+        }
+      });
+    }
 
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1703,9 +1975,27 @@
       });
     });
 
+    // Flush pending cloud save cleanly when iOS Safari backgrounds the tab
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && cloudSaveTimer) flushCloudSave();
+    });
+    window.addEventListener('pagehide', () => {
+      if (cloudSaveTimer) flushCloudSave();
+    });
+
     render();
 
-    if (!state.seenIntro) {
+    // Restore cloud session if already logged in; otherwise offer login/signup modal
+    if (CLOUD && CLOUD.isAvailable()) {
+      const existingUser = await CLOUD.getSessionUser();
+      if (existingUser) {
+        await activateCloudUser(existingUser, null);
+        render();
+        if (!state.seenIntro) showStoryModal(1);
+      } else if (!guestDismissedAuth) {
+        showAuthModal('login', false);
+      }
+    } else if (!state.seenIntro) {
       showStoryModal(1);
     }
   }
