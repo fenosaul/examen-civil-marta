@@ -536,8 +536,8 @@
 
             <form class="auth-form" id="auth-form" autocomplete="on">
               <div class="auth-field">
-                <label class="auth-label" for="auth-user">Usuario (o correo)</label>
-                <input id="auth-user" class="auth-input" type="text" placeholder="Ej. marta" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required />
+                <label class="auth-label" for="auth-user">Usuario</label>
+                <input id="auth-user" class="auth-input" type="text" placeholder="Ej. marta" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="2" required />
               </div>
 
               <div class="auth-field">

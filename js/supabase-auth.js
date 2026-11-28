@@ -1,149 +1,138 @@
 /* =====================================================================
-   SUPABASE CLOUD AUTH & PROFILE SYNC (EL TREN DEL CIVIL)
-   Works natively on GitHub Pages + Mobile Safari with local cache fallback
+   SUPABASE CLOUD AUTH & PROFILE SYNC — OPCIÓN B (USUARIO + CONTRASEÑA)
+   Sin emails falsos · RPC SECURITY DEFINER con bcrypt (pgcrypto)
    ===================================================================== */
 (function () {
   'use strict';
 
   const SUPABASE_URL = 'https://ohhebnagbljzpmxbtblw.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_aCvUsyFbbJkmrEN2dmw3Ng_PLF-aFo5';
-  const SYNTHETIC_PREFIX = 'trencivil.';
-  const SYNTHETIC_DOMAIN = 'gmail.com';
+  const TOKEN_KEY = 'tren_civil_session_token_v1';
 
   let client = null;
   if (window.supabase && typeof window.supabase.createClient === 'function') {
     client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: false,
-        storageKey: 'tren_civil_supabase_auth'
-      }
+      auth: { persistSession: false, autoRefreshToken: false }
     });
   }
 
-  function normalizeIdentity(rawInput) {
-    const trimmed = String(rawInput || '').trim();
-    if (!trimmed) return { email: '', username: '' };
-    if (trimmed.includes('@')) {
-      const email = trimmed.toLowerCase();
-      const username = email.split('@')[0];
-      return { email, username };
-    }
-    const cleanUser = trimmed
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9._-]/g, '');
-    return {
-      email: cleanUser ? `${SYNTHETIC_PREFIX}${cleanUser}@${SYNTHETIC_DOMAIN}` : '',
-      username: trimmed
-    };
+  function getSavedToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+  }
+
+  function setSavedToken(tok) {
+    try {
+      if (tok) localStorage.setItem(TOKEN_KEY, tok);
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch (e) { /* Safari private mode */ }
   }
 
   function translateError(err) {
-    const msg = String((err && (err.message || err.error_description)) || err || '').toLowerCase();
-    if (msg.includes('invalid login credentials')) return 'Usuario o contraseña incorrectos.';
-    if (msg.includes('user already registered') || msg.includes('already been registered')) return 'Ese usuario ya existe. Prueba a iniciar sesión.';
-    if (msg.includes('password should be at least') || msg.includes('weak_password')) return 'La contraseña debe tener al menos 6 caracteres.';
-    if (msg.includes('email not confirmed')) return 'Tu cuenta necesita confirmación de email (revisa que "Confirm email" esté desactivado en Supabase).';
-    if (msg.includes('rate limit') || msg.includes('too many requests')) return 'Demasiados intentos seguidos. Espera un minuto y vuelve a probar.';
-    if (msg.includes('invalid email') || msg.includes('unable to validate email') || msg.includes('is invalid')) return 'Usa solo letras o números en el nombre de usuario (ej. marta o saul).';
-    if (msg.includes('network') || msg.includes('fetch')) return 'Sin conexión a internet. Puedes seguir jugando en local y se sincronizará luego.';
-    return (err && err.message) || 'No se pudo completar la operación. Inténtalo de nuevo.';
+    const msg = String((err && (err.message || err.details)) || err || '');
+    if (msg.includes('USERNAME_TAKEN')) return 'Ese nombre de usuario ya existe. Prueba a iniciar sesión.';
+    if (msg.includes('USERNAME_INVALID')) return 'El usuario debe tener entre 2 y 32 caracteres.';
+    if (msg.includes('PASSWORD_TOO_SHORT')) return 'La contraseña debe tener al menos 6 caracteres.';
+    if (msg.includes('INVALID_CREDENTIALS')) return 'Usuario o contraseña incorrectos.';
+    if (msg.toLowerCase().includes('could not find the function')) {
+      return 'Falta ejecutar el script SQL (scripts/supabase_option_b.sql) en Supabase.';
+    }
+    if (msg.toLowerCase().includes('fetch') || msg.toLowerCase().includes('network')) {
+      return 'Sin conexión a internet. Puedes seguir en modo local.';
+    }
+    return msg || 'No se pudo completar la operación.';
+  }
+
+  function toUserObj(payload) {
+    if (!payload || !payload.user_id) return null;
+    return {
+      id: payload.user_id,
+      username: payload.username,
+      displayName: payload.display_name || payload.username,
+      initialCloudState: payload.state || null
+    };
   }
 
   function extractDisplayName(user) {
     if (!user) return '';
-    if (user.user_metadata && user.user_metadata.username) return user.user_metadata.username;
-    if (user.email) {
-      const local = user.email.split('@')[0];
-      if (local.startsWith(SYNTHETIC_PREFIX)) return local.slice(SYNTHETIC_PREFIX.length);
-      return local;
-    }
-    return 'Estudiante';
+    return user.displayName || user.username || 'Estudiante';
   }
 
   async function getSessionUser() {
     if (!client) return null;
+    const tok = getSavedToken();
+    if (!tok) return null;
     try {
-      const { data, error } = await client.auth.getSession();
-      if (error || !data || !data.session) return null;
-      return data.session.user;
+      const { data, error } = await client.rpc('app_get_me', { p_token: tok });
+      if (error || !data) {
+        if (!error) setSavedToken('');
+        return null;
+      }
+      return toUserObj(data);
     } catch (e) {
       return null;
     }
   }
 
   async function signUp(rawUsername, password) {
-    if (!client) throw new Error('Supabase no está disponible sin conexión.');
-    const { email, username } = normalizeIdentity(rawUsername);
-    if (!email || email.startsWith('@') || username.length < 2) {
-      throw new Error('Escribe un nombre de usuario válido (mínimo 2 letras/números).');
-    }
-    if (!password || password.length < 6) {
-      throw new Error('La contraseña debe tener al menos 6 caracteres.');
-    }
-    const { data, error } = await client.auth.signUp({
-      email,
-      password,
-      options: { data: { username } }
+    if (!client) throw new Error('Sin conexión con el servidor.');
+    const username = String(rawUsername || '').trim();
+    if (username.length < 2) throw new Error('Escribe un usuario de al menos 2 caracteres.');
+    if (!password || password.length < 6) throw new Error('La contraseña debe tener al menos 6 caracteres.');
+
+    const { data, error } = await client.rpc('app_register', {
+      p_username: username,
+      p_password: password
     });
     if (error) throw new Error(translateError(error));
-    if (!data.session && data.user) {
-      // Fallback: if Confirm email is still enabled on Supabase dashboard
-      throw new Error('Cuenta creada, pero Supabase exige confirmar correo. Desactiva "Confirm email" en Authentication > Providers > Email.');
-    }
-    return data.user;
+    if (!data || !data.token) throw new Error('No se recibió sesión del servidor.');
+    setSavedToken(data.token);
+    return toUserObj(data);
   }
 
   async function signIn(rawUsername, password) {
-    if (!client) throw new Error('Supabase no está disponible sin conexión.');
-    const { email } = normalizeIdentity(rawUsername);
-    if (!email) throw new Error('Introduce tu usuario o correo.');
+    if (!client) throw new Error('Sin conexión con el servidor.');
+    const username = String(rawUsername || '').trim();
+    if (!username) throw new Error('Introduce tu nombre de usuario.');
     if (!password) throw new Error('Introduce tu contraseña.');
-    const { data, error } = await client.auth.signInWithPassword({ email, password });
+
+    const { data, error } = await client.rpc('app_login', {
+      p_username: username,
+      p_password: password
+    });
     if (error) throw new Error(translateError(error));
-    return data.user;
+    if (!data || !data.token) throw new Error('No se recibió sesión del servidor.');
+    setSavedToken(data.token);
+    return toUserObj(data);
   }
 
   async function signOut() {
-    if (!client) return;
+    const tok = getSavedToken();
+    setSavedToken('');
+    if (!client || !tok) return;
     try {
-      await client.auth.signOut();
-    } catch (e) { /* ignore offline signout errors */ }
+      await client.rpc('app_logout', { p_token: tok });
+    } catch (e) { /* ignore offline signout */ }
   }
 
   async function loadCloudProgress(userId) {
-    if (!client || !userId) return null;
-    const { data, error } = await client
-      .from('user_progress')
-      .select('username, state, updated_at')
-      .eq('user_id', userId)
-      .maybeSingle();
-    if (error) {
-      console.warn('Cloud load error:', error.message);
-      return null;
-    }
-    return data;
+    if (!client) return null;
+    const tok = getSavedToken();
+    if (!tok) return null;
+    const { data, error } = await client.rpc('app_get_me', { p_token: tok });
+    if (error || !data) return null;
+    return { username: data.display_name || data.username, state: data.state };
   }
 
   async function saveCloudProgress(user, stateObj) {
-    if (!client || !user || !user.id) return false;
-    const username = extractDisplayName(user);
-    const { error } = await client
-      .from('user_progress')
-      .upsert(
-        {
-          user_id: user.id,
-          username,
-          state: stateObj,
-          updated_at: new Date().toISOString()
-        },
-        { onConflict: 'user_id' }
-      );
-    if (error) {
-      console.warn('Cloud save error:', error.message);
+    if (!client || !user) return false;
+    const tok = getSavedToken();
+    if (!tok) return false;
+    const { data, error } = await client.rpc('app_save_state', {
+      p_token: tok,
+      p_state: stateObj
+    });
+    if (error || data !== true) {
+      console.warn('Cloud save error:', error ? error.message : 'invalid session');
       return false;
     }
     return true;
