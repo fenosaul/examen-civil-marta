@@ -201,11 +201,17 @@ window.CASE_ENGINE = (function () {
     }, 1200);
   }
 
+  let sharedAudioCtx = null;
+
   function playGavelSfx(host) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC || (host && !host.isSoundOn())) return;
-      const ctx = new AC();
+      if (!sharedAudioCtx) sharedAudioCtx = new AC();
+      if (sharedAudioCtx.state === 'suspended' && typeof sharedAudioCtx.resume === 'function') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      const ctx = sharedAudioCtx;
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = 'triangle';
@@ -464,9 +470,9 @@ window.CASE_ENGINE = (function () {
       { from: 'citricos', to: 'brisa', label: 'Contrato 14/09', full: 'Supuesta venta privada del 14/09/2026 del Acantilado (82% del patrimonio de la S.L.) sin Junta (art. 160.f LSC).', color: '#EF4444', show: byId.brisa.unlocked },
       { from: 'mateu', to: 'villa', label: cs.flags.mateu_aliado ? 'Pluma rota 20/09' : 'Invernadero', full: cs.flags.mateu_aliado ? 'Mateu presenció la rotura de la pluma verde el 20/09/2026 en el Invernadero y custodia el Cuaderno.' : 'Mateu lleva 40 años cuidando la Alquería y el Invernadero (Finca 4.102).', color: '#22C55E', show: byId.mateu.unlocked },
       { from: 'ines', to: 'citricos', label: 'Finanzas S.L.', full: 'Inés dirige la contabilidad, carpetas y albaranes de Cítricos y Fincas Miralles, S.L.', color: '#DC2626', show: byId.ines.unlocked },
-      { from: 'ines', to: 'brisa', label: hasEv('ev_llamada_ines') ? 'Pacto hotelero' : 'Vínculo oculto', full: hasEv('ev_llamada_ines') ? 'Inés negocia en secreto la dirección del futuro complejo hotelero tras la venta del Acantilado.' : 'Inés gestiona el expediente de la compradora Brisa Levantina.', color: '#EF4444', show: byId.ines.unlocked && byId.brisa.unlocked },
+      { from: 'ines', to: 'brisa', label: hasEv('ev_llamada_ines') ? 'Pacto hotelero' : 'Hipótesis Corcho', full: hasEv('ev_llamada_ines') ? 'Inés negocia en secreto la dirección del futuro complejo hotelero tras la venta del Acantilado.' : 'Hipótesis trazada en el Corcho vinculando a Inés con la operación de Brisa Levantina.', color: '#EF4444', show: byId.ines.unlocked && byId.brisa.unlocked && (cs.corkDone || hasEv('ev_llamada_ines')) },
       { from: 'ines', to: 'clara', label: 'Recibo 45k€ rojo', full: 'Inés gestionó el adelanto B2B de 45.000 € de Clara con una fecha añadida en bolígrafo rojo.', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_recibo45') },
-      { from: 'ines', to: 'mateu', label: 'Ticket AP-7', full: 'Inés presionó a Mateu con un supuesto ticket de peaje de la AP-7 del 14/09/2026.', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_ticket_ap7') },
+      { from: 'ines', to: 'mateu', label: 'Ticket AP-7', full: 'Inés presionó a Mateu con un supuesto ticket de peaje de la AP-7 del 14/09/2026.', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_ticket_ap7') && (cs.agendaDone || []).includes('invernadero') },
       { from: 'hector', to: 'beatriz', label: 'Ex-pareja', full: 'Héctor fue pareja de Beatriz hasta el escándalo contable de hace doce años.', color: '#EAB308', show: byId.hector.unlocked && byId.beatriz.unlocked },
       { from: 'hector', to: 'citricos', label: 'Servilleta Pepica', full: 'Héctor conserva el pacto parasocial firmado en La Pepica entre socios de Cítricos Miralles.', color: '#EAB308', show: byId.hector.unlocked && hasEv('ev_servilleta') },
       { from: 'pau', to: 'citricos', label: hasEv('ev_reverso') ? 'Albarán ago 26' : 'Investigación', full: hasEv('ev_reverso') ? 'Pau ayuda a destapar el albarán citrícola de agosto blanqueado en el reverso.' : 'Pau te asiste en la investigación registral y documental desde Russafa.', color: '#38BDF8', show: true }
@@ -644,27 +650,27 @@ window.CASE_ENGINE = (function () {
         <image href="./assets/caso/mapa-valencia.jpg" x="0" y="0" width="360" height="250" preserveAspectRatio="xMidYMid slice" />
         <!-- Distance line ONLY when pepica_pillada is solved (zero spoiler before!) -->
         ${cs.flags.pepica_pillada && hasEv('ev_pepica_map') ? `
-          <line x1="179.5" y1="165.5" x2="261.8" y2="125.3" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="4,3" />
-          <rect x="200" y="148" width="84" height="16" rx="8" fill="#DC2626" stroke="#FFF" stroke-width="1" />
-          <text x="242" y="159" text-anchor="middle" fill="#FFF" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">~4,5 km (>50 min)</text>
+          <line x1="179.5" y1="165.5" x2="261.8" y2="125.3" stroke="#DC2626" stroke-width="2.8" stroke-dasharray="4,3" />
+          <rect x="192" y="147" width="98" height="18" rx="9" fill="#DC2626" stroke="#FFF" stroke-width="1.1" />
+          <text x="241" y="159.5" text-anchor="middle" fill="#FFF" font-size="8.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">~4 km (>45 min)</text>
         ` : ''}
         <!-- Exact GPS City Pins -->
         ${cityPins.map(p => {
           const isSel = p.id === active.id;
           const col = pinColor(p.status);
-          const w = Math.max(58, p.label.length * 5.2 + 14);
+          const w = Math.max(66, p.label.length * 6.0 + 16);
           return `
             <g class="caso-map-pin" data-map-pin="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
-              <line x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}" stroke="#1E293B" stroke-width="1" stroke-opacity="0.55" />
+              <line x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}" stroke="#1E293B" stroke-width="1.1" stroke-opacity="0.6" />
               ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.32" />` : ''}
               <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 8.5 : 7}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
-              <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '•'}</text>
-              <rect x="${p.lx - w / 2}" y="${p.ly - 8}" width="${w}" height="15" rx="7" fill="#1E293B" fill-opacity="0.92" stroke="${isSel ? '#FFD166' : '#FFF'}" stroke-width="${isSel ? 1.6 : 0.9}" />
-              <text x="${p.lx}" y="${p.ly + 2.5}" text-anchor="middle" fill="#FFFDF8" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
+              <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="7.8" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '•'}</text>
+              <rect x="${p.lx - w / 2}" y="${p.ly - 9}" width="${w}" height="18" rx="9" fill="#1E293B" fill-opacity="0.94" stroke="${isSel ? '#FFD166' : '#FFF'}" stroke-width="${isSel ? 1.7 : 1}" />
+              <text x="${p.lx}" y="${p.ly + 3.2}" text-anchor="middle" fill="#FFFDF8" font-size="9.2" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
             </g>
           `;
         }).join('')}
-        <text x="354" y="245" text-anchor="end" fill="#334155" font-size="6.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">© Esri · Cartografía real València</text>
+        <text x="354" y="245" text-anchor="end" fill="#334155" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">© Esri · València</text>
       </svg>
     `;
 
@@ -674,27 +680,27 @@ window.CASE_ENGINE = (function () {
         <!-- Exact GPS AP-7 Route Overlay (Valencia -> Sueca -> Gandia -> Ondara -> Altea) -->
         <path d="M 150.5,49.1 L 159.4,96.5 L 177.1,137.8 L 199.5,162.2 L 194.8,202.4" fill="none" stroke="#1E293B" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
         <path d="M 150.5,49.1 L 159.4,96.5 L 177.1,137.8 L 199.5,162.2 L 194.8,202.4" fill="none" stroke="#F59E0B" stroke-width="2.8" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" />
-        <rect x="218" y="96" width="128" height="20" rx="10" fill="#1E293B" fill-opacity="0.92" stroke="#FFD166" stroke-width="1.2" />
-        <text x="282" y="109" text-anchor="middle" fill="#FFD166" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-          ${cs.flags.ap7_pillado ? '🛣️ AP-7 · LIBRE DE PEAJE (2020)' : '🛣️ AP-7 · ~130 km (~2h coche)'}
+        <rect x="206" y="95" width="144" height="22" rx="11" fill="#1E293B" fill-opacity="0.94" stroke="#FFD166" stroke-width="1.3" />
+        <text x="278" y="109.5" text-anchor="middle" fill="#FFD166" font-size="8.6" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
+          ${cs.flags.ap7_pillado ? '🛣️ AP-7 · SIN PEAJE (2020)' : '🛣️ AP-7 · ~130 km (~2h)'}
         </text>
         <!-- Exact GPS Coast Pins -->
         ${coastPins.map(p => {
           const isSel = p.id === active.id;
           const col = pinColor(p.status);
-          const w = Math.max(92, p.label.length * 4.8 + 16);
+          const w = Math.max(104, p.label.length * 5.6 + 16);
           return `
             <g class="caso-map-pin" data-map-pin="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
               <line x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}" stroke="#1E293B" stroke-width="1.2" stroke-opacity="0.7" />
               ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.32" />` : ''}
               <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 7.5}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
               <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="8" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '🏡'}</text>
-              <rect x="${p.lx - w / 2}" y="${p.ly - 8}" width="${w}" height="16" rx="8" fill="#1E293B" fill-opacity="0.94" stroke="${isSel ? '#FFD166' : '#FFF'}" stroke-width="${isSel ? 1.6 : 1}" />
-              <text x="${p.lx}" y="${p.ly + 2.8}" text-anchor="middle" fill="#FFFDF8" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
+              <rect x="${p.lx - w / 2}" y="${p.ly - 9.5}" width="${w}" height="19" rx="9.5" fill="#1E293B" fill-opacity="0.95" stroke="${isSel ? '#FFD166' : '#FFF'}" stroke-width="${isSel ? 1.7 : 1}" />
+              <text x="${p.lx}" y="${p.ly + 3.2}" text-anchor="middle" fill="#FFFDF8" font-size="9" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
             </g>
           `;
         }).join('')}
-        <text x="354" y="245" text-anchor="end" fill="#334155" font-size="6.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">© Esri · Cartografía real Comunitat Valenciana</text>
+        <text x="354" y="245" text-anchor="end" fill="#334155" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">© Esri · Comunitat Valenciana</text>
       </svg>
     `;
 
@@ -860,9 +866,6 @@ window.CASE_ENGINE = (function () {
 
       const closeBtn = sheetRoot.querySelector('#caso-sheet-close');
       closeBtn.addEventListener('click', () => closeSheet(null));
-      sheetRoot.addEventListener('click', e => {
-        if (e.target === sheetRoot) closeSheet(null);
-      });
       sheetRoot.querySelectorAll('[data-stab]').forEach(b => {
         b.addEventListener('click', () => {
           stopAudio();
@@ -912,6 +915,9 @@ window.CASE_ENGINE = (function () {
       }
     }
 
+    sheetRoot.addEventListener('click', e => {
+      if (e.target === sheetRoot) closeSheet(null);
+    });
     draw();
     document.body.appendChild(sheetRoot);
     const initialClose = sheetRoot.querySelector('#caso-sheet-close');
@@ -1227,7 +1233,7 @@ window.CASE_ENGINE = (function () {
       let dynDialog = step.dialog || null;
       let dynSceneLead = step.sceneLead;
       if (step.id === 'act3_preliminares' && cs.audit.q_masc_cautelares && !cs.audit.q_masc_cautelares.ok) {
-        dynSceneLead = 'Miércoles 28 de octubre de 2026, 01:20h. Llueve suavemente sobre Russafa. El juzgado ha puesto objeciones de trámite a tu escrito del lunes y toca recomponer la estrategia: antes de formalizar la demanda en forma, necesitas ver el contrato ORIGINAL del 14 de septiembre, no una fotocopia.';
+        dynSceneLead = 'Miércoles 28 de octubre de 2026, 01:20h. Llueve suavemente sobre Russafa. La jugada procesal del lunes dejó flancos abiertos y toca recomponer la estrategia: antes de formalizar la demanda en forma, Clara —como socia mayoritaria del 85%— necesita ver el contrato ORIGINAL del 14 de septiembre en poder de la sociedad.';
       }
       if (step.id === 'act5_apertura') {
         const proposedProof = cs.flags.mateu_aliado
@@ -2110,6 +2116,7 @@ window.CASE_ENGINE = (function () {
           if (closingSubmitted || cs.closingDone) return;
           closingSubmitted = true;
           sub.disabled = true;
+          container.querySelectorAll('[data-pil]').forEach(b => { b.disabled = true; });
           let hits = 0;
           step.pillars.forEach(p => {
             const opt = p.options[cs.closingPicked[p.id]];
@@ -2131,7 +2138,7 @@ window.CASE_ENGINE = (function () {
     // ---------- 8. ENDING + FULL DETAILED AUTOPSY ----------
     const endCode = computeEnding(cs);
     const ending = DATA.ENDINGS[endCode];
-    const rankOrder = { S: 5, A: 4, B: 3, C: 2, D: 1 };
+    const rankOrder = { S: 5, B: 4, A: 3, C: 2, D: 1 };
     if (!cs.bestEnding || rankOrder[endCode] > rankOrder[cs.bestEnding]) {
       cs.bestEnding = endCode;
       host.saveState();
@@ -2205,7 +2212,7 @@ window.CASE_ENGINE = (function () {
             <strong style="font-size:13.8px;color:#22183A;">🤝 Aliados y Hallazgos Especiales</strong>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
               <span class="caso-status-pill ${cs.flags.clara_confeso ? 'open' : 'done'}">${cs.flags.clara_confeso ? '✅ Carta en Tinta Negra' : '❌ Sin Carta en Tinta Negra'}</span>
-              <span class="caso-status-pill ${cs.flags.mateu_aliado ? 'open' : 'done'}">${cs.flags.mateu_aliado ? (wentToTrial ? '✅ Mateu declaró en sala' : '🤝 Mateu aliado (sin vista)') : '❌ Mateu no colaboró'}</span>
+              <span class="caso-status-pill ${cs.flags.mateu_aliado && !cs.flags.prueba_inadmitida_apertura ? 'open' : 'done'}">${cs.flags.mateu_aliado ? (wentToTrial ? (cs.flags.prueba_inadmitida_apertura ? '⚠️ Testifical de Mateu inadmitida (285.2)' : '✅ Mateu declaró en sala') : '🤝 Mateu aliado (sin vista)') : '❌ Mateu no colaboró'}</span>
               <span class="caso-status-pill ${cs.flags.hector_aliado ? 'open' : 'done'}">${cs.flags.hector_aliado ? (wentToTrial ? '✅ Héctor declaró en sala' : '🤝 Héctor aliado (sin vista)') : '❌ Héctor no colaboró'}</span>
               <span class="caso-status-pill ${cs.flags.lph_pillado ? 'open' : 'done'}">${cs.flags.lph_pillado ? '✅ Acta LPH 17.8 detectada' : '🔎 Acta LPH sin revisar'}</span>
             </div>

@@ -266,7 +266,7 @@ window.CASE_DATA = (function () {
         prompt: 'Pau abre la carpeta de estrategia societaria: «¿Cómo calificamos a Brisa Levantina tras 14 meses desde su escritura sin inscribirse?»',
         options: [
           {
-            text: 'Sociedad irregular (>1 año): rige el régimen de la sociedad colectiva y sus socios efectivos responden personal y solidariamente (art. 39 LSC).',
+            text: 'Sociedad irregular tras superar el año: rige el régimen de la sociedad colectiva y sus socios efectivos responden personal y solidariamente ex art. 39 LSC.',
             correct: true,
             cred: +10,
             bal: +8,
@@ -425,7 +425,7 @@ window.CASE_DATA = (function () {
             autopsyReason: 'Al revés en ambos puntos: el aval a primer requerimiento es abstracto (no permite oponer excepciones del contrato subyacente salvo fraude), y el 7%/15 cuotas es para la SEGUNDA mitad (1ª mitad = 3%/12 cuotas, art. 24 LCCI).'
           },
           {
-            text: 'En la permuta solo tiene crédito (sin tercería), su hipoteca en 1ª mitad vence al 3% o 12 cuotas, y en gananciales no cabe 1438 CC ni hipoteca como carga.',
+            text: 'En la permuta solo tiene crédito sin tercería, su hipoteca en 1ª mitad vence al 3% o 12 cuotas, y en gananciales no cabe 1438 CC ni hipoteca como carga.',
             correct: true,
             cred: +10,
             bal: +8,
@@ -438,7 +438,7 @@ window.CASE_DATA = (function () {
             cred: -6,
             bal: -5,
             reaction: 'Apuntas ese encaje en tus notas y sales hacia la calle Colón reflexionando sobre el papel silencioso que juega Inés detrás de Álvaro.',
-            autopsyReason: 'Error de Palmira Trelis: las indemnizaciones por daños personales son PRIVATIVAS (art. 1346.6º CC), y la hipoteca nunca es carga del matrimonio sino pasivo patrimonial al 50%.'
+            autopsyReason: 'Error en régimen económico matrimonial: las indemnizaciones por daños personales son PRIVATIVAS (art. 1346.6º CC), y la hipoteca nunca es carga del matrimonio sino pasivo patrimonial al 50%.'
           }
         ]
       }
@@ -487,21 +487,21 @@ window.CASE_DATA = (function () {
             autopsyReason: 'Incorrecto: los pactos parasociales son plenamente válidos y exigibles entre firmantes (art. 1255 CC) aunque no estén en escritura ni inscritos; solo son inoponibles frente a la sociedad.'
           },
           {
-            text: 'Acumular la acción contractual de incumplimiento del pacto parasocial ante el Juzgado de lo Mercantil como petición principal frente a la propia sociedad.',
+            text: 'Acumular la acción contractual de incumplimiento del pacto parasocial ante la Sección de lo Mercantil como petición principal frente a la propia sociedad.',
             correct: false,
             cred: -6,
             bal: -4,
-            reaction: 'Héctor se encoge de hombros: «Suena combativo, Marta, aunque me temo que nos discutirán la competencia desde el primer minuto. De momento me quedo tras la barra».',
-            autopsyReason: 'Error competencial: el incumplimiento de un pacto parasocial corresponde al Juzgado de Primera Instancia (civil), mientras que la impugnación de acuerdos sociales va al Juzgado de lo Mercantil.'
+            reaction: 'Héctor se encoge de hombros: «Suena combativo, Marta, aunque me temo que nos discutirán la legitimación y el cauce desde el primer minuto. De momento me quedo tras la barra».',
+            autopsyReason: 'Error procesal: el pacto parasocial es inoponible frente a la sociedad (art. 29 LSC), de modo que la acción contractual de cumplimiento se ejercita entre los socios firmantes en la Sección Civil y no como acción directa contra la sociedad.'
           },
           {
-            text: 'Tratar el pacto como inoponible a la sociedad (exigible en civil) y atacar la venta por falta de junta sobre activo esencial (160.f LSC) y velo.',
+            text: 'Tratar el pacto como inoponible a la sociedad, exigible entre firmantes, y atacar la venta por falta de junta sobre activo esencial del art. 160.f LSC.',
             correct: true,
             cred: +10,
             bal: +8,
             flag: 'hector_aliado',
             reaction: 'Héctor se reclina y sonríe de verdad por primera vez: «Por fin alguien que juega al mismo nivel que Beatriz. Si me necesitas en la Sala 4, cuenta conmigo: subiré al estrado».',
-            autopsyReason: 'Impecable: el pacto parasocial es inoponible a la sociedad (art. 29 LSC, STS 103/2016) y se exige entre firmantes en 1ª Instancia; por su parte, la venta del 82% del activo (presunción de esencialidad >25%, art. 160.f LSC) sin Junta frente a adquirente sin buena fe se ataca en vía civil por ineficacia/nulidad (y en pieza separada Mercantil si hubiera acuerdo social impugnable ex art. 204 LSC).'
+            autopsyReason: 'Impecable: el pacto parasocial es inoponible a la sociedad (art. 29 LSC, STS 103/2016) y se exige entre firmantes en la Sección Civil; por su parte, la venta del 82% del patrimonio (activo esencial, art. 160.f LSC) sin Junta frente a adquirente sin buena fe se ataca por ineficacia por falta de poder (y en la Sección de lo Mercantil si hubiera acuerdo social impugnable ex art. 204 LSC).'
           }
         ]
       }
@@ -540,7 +540,7 @@ window.CASE_DATA = (function () {
             autopsyReason: 'Al revés: tras la reforma LAU de octubre de 2026 (RDL 29/2026), la calificación no depende del rótulo, exige causa temporal justificada y la carga de la prueba recae sobre el ARRENDADOR.'
           },
           {
-            text: 'Que tiene sólida defensa como vivienda habitual (RDL 29/2026: más de dos contratos seguidos sin causa probada por arrendador) y sigue vigente la Ley 3/2013 CV.',
+            text: 'Que tiene sólida defensa como vivienda habitual bajo el RDL 29/2026 por encadenar más de dos contratos sin causa probada y sigue vigente la Ley 3/2013 CV.',
             correct: true,
             cred: +10,
             bal: +10,
@@ -548,7 +548,7 @@ window.CASE_DATA = (function () {
             evidenceGrant: ['ev_cuaderno_pluma'],
             unlockAudio: 'mateu',
             reaction: 'Mateu agradece tu franqueza técnica, sonríe aliviado y te entrega el <strong>Cuaderno del Invernadero</strong> junto con la pluma verde partida: «Gracias por no venderme humo y defender mi alquiler aparte, Marta. Grábeme esto ahora mismo en su teléfono por si hace falta en la vista».',
-            autopsyReason: 'Exacto (Cardós Elena + BOE RDL 29/2026, en vigor el 8/10/2026 y aplicable a la renovación del 15/10/2026 conforme a la DT 8.ª LAU): al ser alquiler independiente con renta (no vivienda de cargo del art. 5.a LAU), encadenar más de dos contratos temporales consecutivos sin causa temporal real acreditada por el arrendador fundamenta su calificación como vivienda habitual. Además, la Ley 3/2013 LCRJA (per arrovat) es la única ley civil foral valenciana vigente.'
+            autopsyReason: 'Exacto (Cardós Elena + BOE RDL 29/2026, en vigor el 8/10/2026 y aplicable a la renovación del 15/10/2026 conforme a la DT 8.ª LAU): al ser alquiler independiente con renta (no vivienda de cargo del art. 5.a LAU), encadenar más de dos contratos temporales consecutivos sin causa temporal real acreditada por el arrendador fundamenta su calificación como vivienda habitual. Además, la Ley 3/2013 LCRJA (per arrovat) es la única ley civil valenciana del ciclo foral 2007–2013 que sobrevivió a las STC de 2016 (junto a la histórica Ley 6/1986 de Arrendamientos Históricos).'
           },
           {
             text: 'Que le conviene firmar hoy mismo una cláusula de renuncia anticipada al tanteo y retracto para negociar con Inés una prórroga voluntaria de dos años.',
@@ -564,7 +564,7 @@ window.CASE_DATA = (function () {
             cred: -6,
             bal: -4,
             reaction: 'Mateu te mira extrañado cerrando el cuaderno: «¿Anulada? Qué raro, en la cooperativa todos pesamos per arrovat… mejor me guardo el cuaderno hasta estar seguro».',
-            autopsyReason: 'Trampa favorita de Cardós: la Ley 3/2013 de Contratos Agrarios de la Comunitat Valenciana es precisamente la ÚNICA ley civil foral valenciana que NO fue anulada por el TC en 2016.'
+            autopsyReason: 'Trampa favorita de Cardós: la Ley 3/2013 de Contratos Agrarios de la Comunitat Valenciana es la única de las leyes civiles valencianas recientes (2007–2013) que NO fue anulada por el TC en 2016 (permaneciendo vigente junto a la Ley 6/1986 de Arrendamientos Históricos).'
           }
         ]
       }
@@ -606,7 +606,7 @@ window.CASE_DATA = (function () {
             autopsyReason: 'Error de examen (Duyos Q16): cuando hay heredero único sin legitimarios ni persona autorizada para adjudicar (art. 14 LH), NO hay partición; basta el título sucesorio con instancia privada legitimada.'
           },
           {
-            text: 'Rechazas la exigencia: al ser heredera única sin legitimarios ni adjudicador basta título sucesorio e instancia legitimada (art. 14 LH).',
+            text: 'Rechazas la exigencia: al ser heredera única sin legitimarios ni adjudicador basta título sucesorio e instancia legitimada ex art. 14 LH.',
             correct: true,
             cred: +10,
             bal: +8,
@@ -614,7 +614,7 @@ window.CASE_DATA = (function () {
             autopsyReason: 'Impecable (Duyos Q16 + art. 14 LH): al no existir legitimarios (ni descendientes, ni ascendientes, ni cónyuge ex art. 807 CC) ni persona autorizada para adjudicar, el heredero único inscribe acompañando el título sucesorio (testamento, defunción y últimas voluntades) a una instancia privada con firma legitimada notarialmente.'
           },
           {
-            text: 'Propones nombrar un contador-partidor dativo ante notario (alcanzando el 75% del haber hereditario) para superar el veto registral de los sobrinos.',
+            text: 'Propones nombrar un contador-partidor dativo ante notario reuniendo el 75% del haber hereditario para superar el veto registral de los sobrinos.',
             correct: false,
             cred: -8,
             bal: -6,
@@ -716,7 +716,7 @@ window.CASE_DATA = (function () {
           autopsyReason: 'Doble error de Duyos: en el proceso civil las medidas cautelares rigen por principio de justicia rogada (art. 721.2 LEC, no de oficio salvo contadas excepciones en procesos especiales) y como regla general requieren ofrecimiento de caución (art. 728.3 LEC).'
         },
         {
-          text: 'Pedir cautelares previas (anotación preventiva con fumus, periculum y caución, exentas de MASC) y activar el MASC en paralelo para demandar en plazo legal.',
+          text: 'Pedir cautelares previas de anotación preventiva con fumus, periculum y caución, exentas de MASC, y activar el MASC paralelo para demandar en plazo legal.',
           correct: true,
           cred: +10,
           trust: +8,
@@ -806,7 +806,7 @@ window.CASE_DATA = (function () {
         hint: 'Puedes comprobar ambos puntos reales en Google Maps antes de responder.',
         options: [
           { text: 'La declaración encaja geográficamente porque el Restaurante La Pepica está justo enfrente de la Ciutat de la Justícia.', correct: false },
-          { text: 'La declaración es físicamente imposible: entre Av. López Piñero 14 y La Pepica (Malvarrosa) hay ~4,5 km (>50 min a pie).', correct: true },
+          { text: 'La declaración es físicamente imposible: entre Av. López Piñero 14 y La Pepica en la Malvarrosa hay ~4 km y más de 45 min a pie.', correct: true },
           { text: 'La declaración es falsa porque el Restaurante La Pepica está situado en el puerto deportivo de Alacant y no en València.', correct: false }
         ],
         reaction: 'Anotas tu observación geográfica en la libreta sin mover un músculo. Beatriz hace girar su estilográfica negra y dorada con frialdad: «Nos vemos en València, Marta».',
@@ -852,7 +852,7 @@ window.CASE_DATA = (function () {
           autopsyReason: 'Error: la prueba anticipada exige temor fundado de que no pueda practicarse en juicio y da 2 meses (art. 295.3 LEC), no 6. Para exhibición de documentos societarios al socio proceden diligencias preliminares (art. 256.1.4º LEC).'
         },
         {
-          text: 'Diligencias preliminares del art. 256.1.4º LEC (exhibición de documentos societarios al socio; caución en 3 días y demanda en 1 mes para no perderla).',
+          text: 'Diligencias preliminares del art. 256.1.4º LEC de exhibición de documentos societarios al socio, con caución en 3 días y demanda en 1 mes para no perderla.',
           correct: true,
           cred: +10,
           bal: +8,
@@ -980,7 +980,7 @@ window.CASE_DATA = (function () {
           charB: 'clara',
           label: 'Hilo 2 · ¿Cómo demostrarás físicamente en sala el montaje documental del 14/09 y de cualquier anexo posterior en tinta verde?',
           options: [
-            { text: 'El reverso al trasluz prueba el fraude del 14/09 (albarán de agosto), y la pluma verde rota el 20/09 desmiente cualquier firma verde posterior.', correct: true },
+            { text: 'El reverso al trasluz prueba el fraude del 14/09 sobre albarán de agosto, y la pluma verde rota el 20/09 desmiente cualquier firma verde posterior.', correct: true },
             { text: 'Solicitando la nulidad automática del contrato privado porque las compraventas inmobiliarias sin escritura pública carecen de validez.', correct: false },
             { text: 'Alegando que un documento con interlineado irregular presume falsedad de firma aunque no exista ninguna prueba sobre la tinta usada.', correct: false }
           ]
@@ -993,7 +993,7 @@ window.CASE_DATA = (function () {
           options: [
             { text: 'Ejecutar la servilleta de La Pepica directamente ante el Registro Mercantil para bloquear el cambio de titularidad del acantilado.', correct: false },
             { text: 'Instar la reducción obligatoria de capital por pérdidas del art. 327 LSC para suspender cautelarmente las facultades de la dirección.', correct: false },
-            { text: 'Activo esencial sin acuerdo de Junta (art. 160.f LSC) + responsabilidad personal solidaria por sociedad irregular >1 año (art. 39 LSC).', correct: true }
+            { text: 'Activo esencial sin Junta ex art. 160.f LSC y responsabilidad solidaria por sociedad irregular de más de un año ex art. 39 LSC.', correct: true }
           ]
         }
       ]
@@ -1067,7 +1067,7 @@ window.CASE_DATA = (function () {
           autopsyReason: 'Error táctico en negociación: enseñar tu prueba sorpresa antes del juicio si no vas a pactar regala al rival tiempo para blindarse en sala (+2 Alerta Rival).'
         },
         {
-          text: 'Rechazar ambos acuerdos sin enseñar tus cartas, respetar la confidencialidad MASC (art. 9) y vencer en juicio solo con prueba lícita.',
+          text: 'Rechazar ambos acuerdos sin enseñar tus cartas, respetar la confidencialidad MASC del art. 9 y vencer en juicio solo con prueba lícita.',
           correct: true,
           cred: +12,
           trust: +8,
@@ -1104,7 +1104,7 @@ window.CASE_DATA = (function () {
           autopsyReason: 'Trampa real del examen UV (Q18): si no recurres en reposición oral ni formulas protesta contra la inadmisión de un medio de prueba (art. 285.2 LEC), pierdes la prueba en sala y el derecho a reproducirla en segunda instancia.'
         },
         {
-          text: 'Formular recurso de reposición in voce (resuelto en el acto) contra la inadmisión de prueba y, si se desestima, protesta (art. 285.2 LEC).',
+          text: 'Formular recurso de reposición in voce resuelto en el acto contra la inadmisión de prueba y, si se desestima, protesta ex art. 285.2 LEC.',
           correct: true,
           cred: +12,
           bal: +12,
@@ -1280,7 +1280,7 @@ window.CASE_DATA = (function () {
           autopsyReason: 'Error táctico y de carga de la prueba: la firma de Clara en el recibo B2B SÍ era auténtica (la manipulación estaba en la fecha añadida en rojo). Negar un hecho verificable daña tu credibilidad.'
         },
         {
-          text: 'Mantener el rigor probatorio (art. 217 LEC): asumir el recibo B2B con fecha adulterada en rojo, sostener tus pruebas lícitas y pasar a conclusiones definitivas.',
+          text: 'Mantener el rigor probatorio del art. 217 LEC: asumir el recibo B2B con fecha adulterada en rojo, sostener tus pruebas lícitas y pasar a conclusiones.',
           correct: true,
           cred: +12,
           trust: +12,
@@ -1290,7 +1290,7 @@ window.CASE_DATA = (function () {
           autopsyReason: 'Cierre impecable de oficio y técnica procesal (art. 217 LEC): asumes con rigor el contexto real del recibo B2B con fecha adulterada, mantienes el foco en las pruebas lícitas practicadas y pasas con solvencia a conclusiones.'
         },
         {
-          text: 'Solicitar ahora diligencias finales (art. 435 LEC) para aportar pruebas ordinarias que ya conocías antes del juicio y que olvidaste proponer en la Audiencia Previa.',
+          text: 'Solicitar ahora diligencias finales del art. 435 LEC para aportar pruebas ordinarias que ya conocías antes del juicio y olvidaste proponer en la Audiencia Previa.',
           correct: false,
           cred: -12,
           bal: -10,
@@ -1316,7 +1316,7 @@ window.CASE_DATA = (function () {
           label: 'Pilar 1 · Nulidad del Contrato del 14/09 y Titularidad de las Fincas',
           options: [
             { text: 'Acción reivindicatoria posesoria sobre la Alquería y anulabilidad relativa por mero error aritmético en el precio del Acantilado.', correct: false },
-            { text: 'Nulidad radical por abuso de firma en blanco y falta de junta en activo esencial (160.f LSC) + declarativa en Alquería (348 CC).', correct: true },
+            { text: 'Nulidad por abuso de firma en blanco e ineficacia por falta de junta del art. 160.f LSC más declarativa en la Alquería ex art. 348 CC.', correct: true },
             { text: 'Acción resolutoria del art. 1124 CC solicitando moderación judicial equitativa de la cláusula penal por retraso del art. 1154 CC.', correct: false }
           ]
         },
@@ -1326,14 +1326,14 @@ window.CASE_DATA = (function () {
           options: [
             { text: 'Exclusión inmediata de socios por mayoría ordinaria sin necesidad de resolución judicial firme aunque superen el 25% social.', correct: false },
             { text: 'Eficacia directa frente a la sociedad del pacto parasocial de La Pepica para anular de pleno derecho el acuerdo impugnado.', correct: false },
-            { text: 'Responsabilidad personal solidaria de los socios efectivos por sociedad irregular >1 año (art. 39 LSC) una vez acreditados.', correct: true }
+            { text: 'Responsabilidad personal solidaria de los socios efectivos por sociedad irregular de más de un año ex art. 39 LSC una vez acreditados.', correct: true }
           ]
         },
         {
           id: 'p3',
           label: 'Pilar 3 · Inscripción Hereditaria de Clara y Defensa Paralela de Mateu',
           options: [
-            { text: 'Inscripción de heredera única con título e instancia legitimada (art. 14 LH) y defensa paralela de Mateu (RDL 29/2026).', correct: true },
+            { text: 'Inscripción de heredera única con título e instancia legitimada ex art. 14 LH y defensa paralela de Mateu bajo el RDL 29/2026.', correct: true },
             { text: 'Escritura pública obligatoria de cuaderno particional para heredera única y prórroga forzosa de contrato temporal de 11 meses.', correct: false },
             { text: 'Indemnización por trabajo doméstico del art. 1438 CC aplicable en gananciales y cómputo del voto presunto sobre rechazo LPH.', correct: false }
           ]

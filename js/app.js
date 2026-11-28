@@ -329,9 +329,12 @@
         (c.agendaDone ? c.agendaDone.length * 2 : 0) +
         (c.started ? 1 : 0);
     };
-    const rankOrder = { S: 5, A: 4, B: 3, C: 2, D: 1 };
+    const rankOrder = { S: 5, B: 4, A: 3, C: 2, D: 1 };
     const ca = a.caso || null;
     const cb = b.caso || null;
+    const resetA = Number(a.resetAt || 0);
+    const resetB = Number(b.resetAt || 0);
+    const latestReset = Math.max(resetA, resetB);
     let chosenCaso = null;
     if (ca && cb) {
       const ta = Number(ca.updatedAt || 0);
@@ -348,9 +351,13 @@
         chosenCaso.bestEnding = rb >= ra ? cb.bestEnding : ca.bestEnding;
       }
     } else {
-      chosenCaso = ca ? JSON.parse(JSON.stringify(ca)) : (cb ? JSON.parse(JSON.stringify(cb)) : null);
+      const single = ca || cb;
+      if (single && (!latestReset || Number(single.updatedAt || 0) > latestReset)) {
+        chosenCaso = JSON.parse(JSON.stringify(single));
+      }
     }
     if (chosenCaso) merged.caso = chosenCaso;
+    if (latestReset) merged.resetAt = latestReset;
 
     return merged;
   }
@@ -2122,6 +2129,7 @@
       if (confirm('¿Seguro que quieres borrar TODO tu progreso (respuestas del tren, rachas, simulacros y también tu partida del Modo Caso)?')) {
         state = defaultState();
         state.seenIntro = true;
+        state.resetAt = Date.now();
         saveState(true);
         render();
       }

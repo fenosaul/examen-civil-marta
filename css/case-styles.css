@@ -1543,3 +1543,15 @@
   line-height: 1.45;
   color: #2A1B3D;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .caso-shake,
+  .caso-objection-banner,
+  .caso-vn-bubble,
+  .caso-vn-audio-wrap,
+  .caso-vn-stage-note,
+  .caso-audio-box.playing .caso-audio-wave span {
+    animation: none !important;
+    transition: none !important;
+  }
+}
