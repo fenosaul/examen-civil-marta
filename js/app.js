@@ -311,14 +311,48 @@
   function mergeStates(base, incoming) {
     const a = Object.assign(defaultState(), base || {});
     const b = Object.assign(defaultState(), incoming || {});
-    const casoScore = s => {
-      const c = s && s.caso;
+
+    // 1. Reconcile Train / Quiz progress independently of Modo Caso
+    const trainScore = s =>
+      Object.keys(s.answers || {}).length +
+      Object.keys(s.extrasDone || {}).length +
+      (s.simulacros ? s.simulacros.length * 3 : 0);
+    const chosenTrain = trainScore(b) >= trainScore(a) ? b : a;
+    const merged = Object.assign(defaultState(), JSON.parse(JSON.stringify(chosenTrain)));
+
+    // 2. Reconcile Modo Caso independently via updatedAt (respects deliberate rewinds/restarts)
+    const casoScore = c => {
       if (!c) return 0;
-      return (c.stepIdx || 0) * 3 + (c.evidence ? c.evidence.length : 0) + Object.keys(c.audit || {}).length * 2 + (c.agendaDone ? c.agendaDone.length * 2 : 0);
+      return (c.stepIdx || 0) * 3 +
+        (c.evidence ? c.evidence.length : 0) +
+        Object.keys(c.audit || {}).length * 2 +
+        (c.agendaDone ? c.agendaDone.length * 2 : 0) +
+        (c.started ? 1 : 0);
     };
-    const aCount = Object.keys(a.answers || {}).length + Object.keys(a.extrasDone || {}).length + casoScore(a);
-    const bCount = Object.keys(b.answers || {}).length + Object.keys(b.extrasDone || {}).length + casoScore(b);
-    return bCount >= aCount ? b : a;
+    const rankOrder = { S: 5, A: 4, B: 3, C: 2, D: 1 };
+    const ca = a.caso || null;
+    const cb = b.caso || null;
+    let chosenCaso = null;
+    if (ca && cb) {
+      const ta = Number(ca.updatedAt || 0);
+      const tb = Number(cb.updatedAt || 0);
+      if (ta > 0 || tb > 0) {
+        chosenCaso = tb >= ta ? cb : ca;
+      } else {
+        chosenCaso = casoScore(cb) >= casoScore(ca) ? cb : ca;
+      }
+      chosenCaso = JSON.parse(JSON.stringify(chosenCaso));
+      const ra = rankOrder[ca.bestEnding] || 0;
+      const rb = rankOrder[cb.bestEnding] || 0;
+      if (ra > 0 || rb > 0) {
+        chosenCaso.bestEnding = rb >= ra ? cb.bestEnding : ca.bestEnding;
+      }
+    } else {
+      chosenCaso = ca ? JSON.parse(JSON.stringify(ca)) : (cb ? JSON.parse(JSON.stringify(cb)) : null);
+    }
+    if (chosenCaso) merged.caso = chosenCaso;
+
+    return merged;
   }
 
   function updateSyncPill() {

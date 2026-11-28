@@ -7,6 +7,7 @@ window.CASE_ENGINE = (function () {
 
   let activeAudioEl = null;
   let activeAudioBox = null;
+  let activeAudioSrc = null;
 
   function stopAudio() {
     if (activeAudioEl) {
@@ -22,11 +23,13 @@ window.CASE_ENGINE = (function () {
       if (btn) btn.textContent = '▶';
       activeAudioBox = null;
     }
+    activeAudioSrc = null;
   }
 
   function defaultCaseState() {
     return {
       started: false,
+      updatedAt: 0,
       stepIdx: 0,
       cred: 50,
       trust: 55,
@@ -42,6 +45,7 @@ window.CASE_ENGINE = (function () {
       agendaActiveLoc: null,
       agendaSubPhase: 'intro',
       lightboxFound: {},
+      lightboxMisclicks: {},
       lightboxBacklit: false,
       corkPicked: {},
       corkDone: false,
@@ -122,7 +126,7 @@ window.CASE_ENGINE = (function () {
     return DATA.IDEAL_AUTOPSY_CHECKLIST.filter(c => cs.audit[c.id] && cs.audit[c.id].ok).length;
   }
 
-  // Strict, consistent 5-ending evaluator (no S without core procedural mastery, no contradiction with cred/bal!)
+  // Strict, consistent 5-ending evaluator (no S without core procedural mastery, OSINT >= 2, and zero illicit evidence attempts!)
   function computeEnding(cs) {
     if (cs.flags.pacto_pasillo_aceptado) return 'A';
     const passed = passedAuditCount(cs);
@@ -130,6 +134,8 @@ window.CASE_ENGINE = (function () {
     const closeOk = (cs.closingHits || 0) >= 2;
     const mascOk = !!(cs.audit.q_masc_cautelares && cs.audit.q_masc_cautelares.ok);
     const art285Ok = !!(cs.audit.q_art285 && cs.audit.q_art285.ok);
+    const osintOk = osintCount(cs) >= 2;
+    const noIllicit = !cs.flags.intento_prueba_ilicita;
 
     if (passed < 4 || cs.cred < 38 || cs.bal <= -14) return 'D';
     if (passed < 6 || cs.bal < 6 || (cs.alertaRival >= 2 && !cs.flags.clara_confeso)) return 'C';
@@ -138,6 +144,8 @@ window.CASE_ENGINE = (function () {
       passed >= 9 &&
       mascOk &&
       art285Ok &&
+      osintOk &&
+      noIllicit &&
       cs.cred >= 65 &&
       cs.bal >= 16 &&
       !!cs.flags.clara_confeso &&
@@ -155,17 +163,20 @@ window.CASE_ENGINE = (function () {
   function missingForIdeal(cs, endCode) {
     if (endCode === 'S') return [];
     if (cs.flags.pacto_pasillo_aceptado) {
-      return ['Firmaste el acuerdo extrajudicial de 600.000 € en el Acto IV antes de entrar a la Sala 4. Rebobina al Acto IV para rechazar el cheque y ganar el juicio completo.'];
+      return ['Elegiste la salida transaccional legítima de 600.000 € en el Acto IV antes de entrar a la Sala 4. Rebobina al Acto IV si quieres rechazar el cheque e intentar ganar el juicio completo.'];
     }
     const reasons = [];
     const passed = passedAuditCount(cs);
+    const osintOk = osintCount(cs);
     if (passed < 9) reasons.push(`Acertaste ${passed}/11 decisiones jurídicas clave (el Final S exige al menos 9/11).`);
     if (!(cs.audit.q_masc_cautelares && cs.audit.q_masc_cautelares.ok)) reasons.push('Fallaste la jugada procesal inicial del Acto I (Cautelares previas sin MASC + MASC paralelo).');
-    if (!(cs.audit.q_art285 && cs.audit.q_art285.ok)) reasons.push('Fallaste la reacción obligatoria ante la inadmisión de prueba en sala (arts. 270 y 285.2 LEC).');
+    if (!(cs.audit.q_art285 && cs.audit.q_art285.ok)) reasons.push('Fallaste la reacción obligatoria ante la inadmisión de medios de prueba en sala (reposición in voce + protesta ex art. 285.2 LEC).');
+    if (cs.flags.intento_prueba_ilicita) reasons.push('Intentaste aportar en la Sala 4 la grabación telefónica obtenida por un tercero (prueba ilícita inadmitida ex art. 287 LEC).');
+    if (osintOk < 2) reasons.push(`Superaste solo ${osintOk}/3 verificaciones de campo reales (el Final S exige al menos 2/3 entre Maps, AP-7 y Fallas).`);
     if (cs.cred < 65) reasons.push(`Tu credibilidad en estrado cayó al ${cs.cred}% (demasiadas objeciones erróneas o intentos de aportar prueba ilícita en sala).`);
     if (cs.bal < 16) reasons.push('La balanza procesal en la Sala 4 quedó demasiado baja para lograr una estimación íntegra ejemplar.');
     if (!cs.flags.clara_confeso) reasons.push('No lograste que Clara confiara plenamente en ti para entregarte la Carta en Tinta Negra.');
-    if (!cs.flags.mateu_aliado) reasons.push('No blindaste el hogar de Mateu (RDL 29/2026) para que subiera al estrado con el Cuaderno del Invernadero.');
+    if (!cs.flags.mateu_aliado) reasons.push('No ofreciste una defensa sólida del alquiler independiente de Mateu (RDL 29/2026) para que subiera al estrado con el Cuaderno del Invernadero.');
     if (cs.flags.pacto_turbio_ines || cs.etica < 0) reasons.push('Cruzaste una línea ética o de confidencialidad que Doña Amparo censuró en sala.');
     if (cs.alertaRival >= 2) reasons.push('Enseñaste tus cartas antes de tiempo, permitiendo a Beatriz anticipar tu estrategia.');
     if ((cs.corkHits || 0) < 2) reasons.push(`Fijaste solo ${cs.corkHits || 0}/3 hilos acertados en el Corcho del Despacho.`);
@@ -246,14 +257,27 @@ window.CASE_ENGINE = (function () {
       if (playBtn) {
         playBtn.addEventListener('click', () => {
           const src = box.dataset.audioSrc;
-          if (activeAudioBox === box && activeAudioEl && !activeAudioEl.paused) {
-            stopAudio();
+          // True pause & resume when tapping the same audio box!
+          if (activeAudioBox === box && activeAudioEl && activeAudioSrc === src) {
+            if (!activeAudioEl.paused) {
+              activeAudioEl.pause();
+              box.classList.remove('playing');
+              playBtn.textContent = '▶';
+            } else {
+              box.classList.add('playing');
+              playBtn.textContent = '⏸';
+              activeAudioEl.play().catch(() => {
+                if (trEl) trEl.classList.remove('hidden');
+                stopAudio();
+              });
+            }
             return;
           }
           stopAudio();
           const a = new Audio(src);
           activeAudioEl = a;
           activeAudioBox = box;
+          activeAudioSrc = src;
           box.classList.add('playing');
           playBtn.textContent = '⏸';
           a.play().catch(() => {
@@ -391,12 +415,248 @@ window.CASE_ENGINE = (function () {
     `;
   }
 
-  // Keyboard-accessible Expediente & Evidence Picker Sheet!
+  // ==================== VISUAL EXPEDIENTE (GRAFO SVG + MAPA SVG + CARDS) ====================
+  function renderCaseGraphHtml(cs, selectedNodeId) {
+    const DATA = window.CASE_DATA;
+    const met = new Set(Array.isArray(cs.metCharacters) && cs.metCharacters.length ? cs.metCharacters : ['marta', 'pau', 'clara']);
+    const hasEv = id => cs.evidence.includes(id);
+
+    const nodes = [
+      { id: 'villa', kind: 'entity', label: 'Villa Miralles', sub: 'Fincas 4.102 & 4.103', x: 180, y: 138, r: 26, color: '#F59E0B', icon: '🏡', unlocked: true, bio: 'Patrimonio en disputa en Altea: Alquería e Invernadero (Finca 4.102, personal de Consuelo) + Acantilado (Finca 4.103, 82% del activo de Cítricos Miralles, S.L., tasado en 14 M€).', evs: ['ev_testamento', 'ev_fotocopia', 'ev_reverso'] },
+      { id: 'brisa', kind: 'entity', label: 'Brisa Levantina', sub: hasEv('ev_irregular') ? 'Irregular >1 año' : 'Compradora S.L.', x: 292, y: 204, r: 22, color: '#EF4444', icon: '🏢', unlocked: hasEv('ev_fotocopia'), bio: hasEv('ev_irregular') ? 'Sociedad devenida irregular (art. 39 LSC): escritura de agosto de 2025 sin inscribir tras 14 meses. Sus socios efectivos responden solidariamente.' : 'Mercantil compradora que figura en la fotocopia del 14/09/2026 por apenas 1,8 M€.', evs: ['ev_irregular', 'ev_fotocopia'] },
+      { id: 'clara', kind: 'char', x: 72, y: 74, r: 22, color: '#10B981', unlocked: met.has('clara'), evs: ['ev_testamento', 'ev_recibo45', 'ev_carpeta_negra'] },
+      { id: 'pau', kind: 'char', x: 180, y: 42, r: 19, color: '#38BDF8', unlocked: met.has('pau'), evs: ['ev_irregular', 'ev_reverso'] },
+      { id: 'mateu', kind: 'char', x: 64, y: 196, r: 21, color: '#22C55E', unlocked: met.has('mateu'), evs: ['ev_cuaderno_pluma', 'ev_ticket_ap7'] },
+      { id: 'alvaro', kind: 'char', x: 288, y: 74, r: 22, color: '#F97316', unlocked: met.has('alvaro') || cs.stepIdx >= 1, evs: ['ev_fotocopia', 'ev_mascleta'] },
+      { id: 'ines', kind: 'char', x: 180, y: 236, r: 22, color: '#DC2626', unlocked: met.has('ines'), evs: ['ev_recibo45', 'ev_ticket_ap7', 'ev_acta_lph', 'ev_llamada_ines'] },
+      { id: 'beatriz', kind: 'char', x: 304, y: 138, r: 21, color: '#A855F7', unlocked: met.has('beatriz'), evs: ['ev_pepica_map'] },
+      { id: 'hector', kind: 'char', x: 72, y: 252, r: 19, color: '#EAB308', unlocked: met.has('hector'), evs: ['ev_servilleta'] }
+    ];
+
+    const byId = {};
+    nodes.forEach(n => { byId[n.id] = n; });
+
+    const edges = [
+      { from: 'clara', to: 'villa', label: 'Heredera única', color: '#10B981', show: true },
+      { from: 'alvaro', to: 'villa', label: 'Venta 1,8 M€', color: '#F97316', show: byId.alvaro.unlocked },
+      { from: 'beatriz', to: 'alvaro', label: 'Abogada rival', color: '#A855F7', show: byId.beatriz.unlocked },
+      { from: 'alvaro', to: 'brisa', label: 'Contrato 14/09', color: '#EF4444', show: byId.alvaro.unlocked && byId.brisa.unlocked },
+      { from: 'mateu', to: 'villa', label: cs.flags.mateu_aliado ? 'Pluma rota 20/09' : 'Invernadero', color: '#22C55E', show: byId.mateu.unlocked },
+      { from: 'ines', to: 'brisa', label: hasEv('ev_llamada_ines') ? 'Pacto hotelero' : 'Finanzas S.L.', color: '#EF4444', show: byId.ines.unlocked && byId.brisa.unlocked },
+      { from: 'ines', to: 'clara', label: 'Recibo 45k€ rojo', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_recibo45') },
+      { from: 'ines', to: 'mateu', label: 'Ticket AP-7', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_ticket_ap7') },
+      { from: 'hector', to: 'beatriz', label: 'Ex-pareja', color: '#EAB308', show: byId.hector.unlocked && byId.beatriz.unlocked },
+      { from: 'hector', to: 'villa', label: 'Servilleta Pepica', color: '#EAB308', show: byId.hector.unlocked && hasEv('ev_servilleta') },
+      { from: 'pau', to: 'villa', label: hasEv('ev_reverso') ? 'Albarán ago 26' : 'Investigación', color: '#38BDF8', show: true }
+    ].filter(e => e.show);
+
+    const active = byId[selectedNodeId] && byId[selectedNodeId].unlocked ? byId[selectedNodeId] : byId.villa;
+    const activeChar = active.kind === 'char' ? DATA.CHARACTERS[active.id] : null;
+    const activeEvs = (active.evs || []).filter(id => hasEv(id)).map(id => DATA.EVIDENCE[id]).filter(Boolean);
+    const metCount = Object.keys(DATA.CHARACTERS).filter(id => met.has(id)).length;
+
+    const svgDefs = nodes.filter(n => n.kind === 'char' && n.unlocked).map(n => `
+      <clipPath id="clip-${n.id}"><circle cx="${n.x}" cy="${n.y}" r="${n.r - 2}" /></clipPath>
+    `).join('');
+
+    const svgEdges = edges.map(e => {
+      const a = byId[e.from];
+      const b = byId[e.to];
+      const mx = Math.round((a.x + b.x) / 2);
+      const my = Math.round((a.y + b.y) / 2);
+      return `
+        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${e.color}" stroke-width="2" stroke-opacity="0.72" stroke-dasharray="${e.color === '#F43F5E' ? '4,3' : ''}" />
+        <rect x="${mx - 36}" y="${my - 8}" width="72" height="15" rx="7" fill="#171126" fill-opacity="0.88" stroke="${e.color}" stroke-width="0.8" />
+        <text x="${mx}" y="${my + 3}" text-anchor="middle" fill="#FFFDF8" font-size="7.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${e.label}</text>
+      `;
+    }).join('');
+
+    const svgNodes = nodes.map(n => {
+      const isSel = n.id === active.id;
+      if (!n.unlocked) {
+        return `
+          <g opacity="0.35">
+            <circle cx="${n.x}" cy="${n.y}" r="${n.r - 2}" fill="#2E2246" stroke="#6D5A8F" stroke-width="1.5" stroke-dasharray="3,3" />
+            <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#B9A9D1" font-size="12">🔒</text>
+          </g>
+        `;
+      }
+      if (n.kind === 'entity') {
+        return `
+          <g class="caso-graph-node" data-graph-node="${n.id}" role="button" tabindex="0" aria-label="${n.label}">
+            <circle cx="${n.x}" cy="${n.y}" r="${n.r + (isSel ? 3 : 0)}" fill="#261B3E" stroke="${isSel ? '#FFD166' : n.color}" stroke-width="${isSel ? 3.2 : 2.2}" />
+            <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="16">${n.icon}</text>
+            <text x="${n.x}" y="${n.y + n.r + 12}" text-anchor="middle" fill="#FFF8EC" font-size="8.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${n.label}</text>
+          </g>
+        `;
+      }
+      const ch = DATA.CHARACTERS[n.id];
+      const firstName = ch.name.split(' ')[0];
+      return `
+        <g class="caso-graph-node" data-graph-node="${n.id}" role="button" tabindex="0" aria-label="${ch.name}">
+          <circle cx="${n.x}" cy="${n.y}" r="${n.r + (isSel ? 2.5 : 0)}" fill="#1B1526" stroke="${isSel ? '#FFD166' : n.color}" stroke-width="${isSel ? 3.2 : 2.2}" />
+          <image href="${ch.img}" x="${n.x - n.r + 2}" y="${n.y - n.r + 2}" width="${(n.r - 2) * 2}" height="${(n.r - 2) * 2}" clip-path="url(#clip-${n.id})" preserveAspectRatio="xMidYMid slice" />
+          <text x="${n.x}" y="${n.y + n.r + 11}" text-anchor="middle" fill="#FFFDF8" font-size="8.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${firstName}</text>
+        </g>
+      `;
+    }).join('');
+
+    return `
+      <div class="caso-visual-board">
+        <div class="caso-visual-head">
+          <strong>🕸️ Red de Relaciones y Pruebas</strong>
+          <span>Conocidos: ${metCount}/${Object.keys(DATA.CHARACTERS).length} · Toca un nodo</span>
+        </div>
+        <svg class="caso-visual-svg" viewBox="0 0 360 286" aria-label="Grafo visual del caso Villa Miralles">
+          <defs>${svgDefs}</defs>
+          ${svgEdges}
+          ${svgNodes}
+        </svg>
+        <div class="caso-legend-row">
+          <span><i class="caso-legend-dot" style="background:#10B981;"></i>Defensa / Herencia</span>
+          <span><i class="caso-legend-dot" style="background:#EF4444;"></i>Sospecha / Conflicto</span>
+          <span><i class="caso-legend-dot" style="background:#A855F7;"></i>Rival / Litigio</span>
+          <span><i class="caso-legend-dot" style="background:#EAB308;"></i>Vínculo clave</span>
+        </div>
+      </div>
+      <div class="caso-visual-detail">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:6px;">
+          ${activeChar
+            ? `<img src="${activeChar.img}" alt="${activeChar.name}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #830065;flex-shrink:0;" />`
+            : `<div style="width:46px;height:46px;border-radius:12px;background:#FEF3C7;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${active.icon}</div>`
+          }
+          <div>
+            <strong style="font-size:14.5px;color:#22183A;">${activeChar ? activeChar.name : active.label}</strong>
+            <div style="font-size:11.5px;font-weight:700;color:#830065;">${activeChar ? activeChar.role : active.sub}</div>
+          </div>
+        </div>
+        <p style="margin:0 0 8px;font-size:12.6px;line-height:1.45;color:#3E324D;">${activeChar ? activeChar.bio : active.bio}</p>
+        ${activeEvs.length ? `
+          <div style="font-size:11px;font-weight:800;color:#6B5D7A;margin-bottom:4px;">PRUEBAS VINCULADAS EN TU EXPEDIENTE:</div>
+          <div class="caso-ev-pills">
+            ${activeEvs.map(e => `<span class="caso-ev-pill ${e.id === 'ev_llamada_ines' ? 'danger' : ''}">${e.icon} ${e.title}</span>`).join('')}
+          </div>
+        ` : '<div style="font-size:11.5px;color:#7B6C8D;">Aún no tienes pruebas específicas vinculadas a este nodo.</div>'}
+      </div>
+    `;
+  }
+
+  function renderCaseMapHtml(cs, selectedPinId) {
+    const DATA = window.CASE_DATA;
+    const done = id => (cs.agendaDone || []).includes(id);
+    const hasEv = id => cs.evidence.includes(id);
+
+    const pins = [
+      { id: 'russafa', x: 96, y: 66, label: 'Russafa', sub: 'Despacho de Marta', city: 'València', status: done('russafa') ? 'done' : 'open', img: './assets/caso/escena-despacho-dia.jpg', desc: 'Tu despacho y base de operaciones. Aquí llega Clara desde Altea (2h por AP-7), Pau trae las carpetas de Brisa Levantina y analizas el original al trasluz.', evs: ['ev_fotocopia', 'ev_irregular', 'ev_reverso'] },
+      { id: 'carme', x: 56, y: 42, label: 'El Carme', sub: 'Bar El Fondillón', city: 'València', status: done('carme') ? 'done' : 'open', img: './assets/caso/escena-bar-carme.jpg', desc: 'Bar de jazz de Héctor Miralles, sobrino desterrado de la familia y antigua pareja de Beatriz Valls. Guarda la Servilleta de La Pepica.', evs: ['ev_servilleta'] },
+      { id: 'colon', x: 138, y: 54, label: 'Calle Colón', sub: 'Sede Cítricos S.L.', city: 'València', status: done('colon') ? 'done' : 'open', img: './assets/caso/escena-calle-colon.jpg', desc: 'Sede social de Cítricos y Fincas Miralles, S.L. (domicilio que fija el fuero civil de València, art. 51 LEC). Despacho de Álvaro, Inés y escenario del MASC.', evs: ['ev_mascleta', 'ev_llamada_ines'] },
+      { id: 'justicia', x: 146, y: 102, label: 'Ciutat Justícia', sub: 'Sala 4 · Av. López Piñero 14', city: 'València', status: cs.stepIdx >= 10 ? 'done' : 'court', img: './assets/caso/escena-ciudad-justicia.jpg?v=amparo', desc: 'Juzgado de Primera Instancia (Magistrada Doña Amparo Seguí Pons). A casi 4,5 km de la playa de la Malvarrosa.', evs: ['ev_pepica_map'] },
+      { id: 'pepica', x: 248, y: 74, label: 'La Pepica', sub: 'Malvarrosa (~4,5 km)', city: 'València', status: cs.flags.pepica_pillada ? 'done' : 'clue', img: './assets/caso/escena-epilogo-atardecer.jpg', desc: 'Passeig de Neptú 6 (Playa de la Malvarrosa). A más de 50 minutos a pie desde la Ciutat de la Justícia: imposible ir en 2 minutos cruzando la acera.', evs: ['ev_pepica_map'], hidden: !hasEv('ev_pepica_map') },
+      { id: 'altea', x: 222, y: 204, label: 'Villa Miralles', sub: 'Altea · 130 km (~2h AP-7)', city: 'Alacant', status: (done('invernadero') && done('clara_altea')) ? 'done' : 'open', img: './assets/caso/escena-villa-miralles.jpg', desc: 'Finca completa en Altea (Alacant): Alquería e Invernadero de Mateu (Finca 4.102, personal de Consuelo), Casa-Taller de Clara y Acantilado (Finca 4.103, 82% de la S.L.).', evs: ['ev_testamento', 'ev_cuaderno_pluma', 'ev_carpeta_negra'] }
+    ].filter(p => !p.hidden);
+
+    const active = pins.find(p => p.id === selectedPinId) || pins[pins.length - 1];
+    const activeEvs = active.evs.filter(id => hasEv(id)).map(id => DATA.EVIDENCE[id]).filter(Boolean);
+
+    const pinColor = st => st === 'done' ? '#10B981' : st === 'court' ? '#830065' : st === 'clue' ? '#0284C7' : '#F59E0B';
+
+    return `
+      <div class="caso-map-board">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#0C4A6E;margin-bottom:6px;">
+          <strong>🗺️ Mapa Operativo · València ↔ Altea</strong>
+          <span>Toca un punto para detalles</span>
+        </div>
+        <svg class="caso-visual-svg" viewBox="0 0 360 242" style="background:transparent;" aria-label="Mapa València a Altea">
+          <!-- Sea & Land -->
+          <rect x="0" y="0" width="360" height="242" rx="12" fill="#BAE6FD" />
+          <path d="M 0,0 L 258,0 C 266,42 252,78 242,108 C 232,140 245,172 258,205 L 236,242 L 0,242 Z" fill="#FBF5E6" stroke="#D6C49A" stroke-width="2" />
+          <text x="308" y="132" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="800" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif">MAR</text>
+          <text x="308" y="145" text-anchor="middle" fill="#0369A1" font-size="9" font-weight="700" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif">MEDITERRÁNEO</text>
+
+          <!-- Zone Boxes -->
+          <rect x="20" y="14" width="164" height="106" rx="10" fill="rgba(131,0,101,0.06)" stroke="#C4B5D9" stroke-dasharray="4,3" />
+          <text x="28" y="27" fill="#7E0060" font-size="8.5" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">VALÈNCIA CIUDAD</text>
+
+          <!-- AP-7 Highway -->
+          <path d="M 146,108 C 156,144 184,174 220,202" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="6,4" />
+          <rect x="118" y="145" width="112" height="18" rx="9" fill="#1E293B" />
+          <text x="174" y="157" text-anchor="middle" fill="#FFD166" font-size="8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
+            ${cs.flags.ap7_pillado ? '🛣️ AP-7 · SIN PEAJE (2020)' : '🛣️ AP-7 · 130 km (~2h)'}
+          </text>
+
+          <!-- La Pepica distance line when unlocked -->
+          ${hasEv('ev_pepica_map') ? `
+            <line x1="146" y1="102" x2="248" y2="74" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,3" />
+            <rect x="176" y="79" width="56" height="14" rx="7" fill="#DC2626" />
+            <text x="204" y="89" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">~4,5 km (50m)</text>
+          ` : ''}
+
+          <!-- Pins -->
+          ${pins.map(p => {
+            const isSel = p.id === active.id;
+            const col = pinColor(p.status);
+            return `
+              <g class="caso-map-pin" data-map-pin="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
+                ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.24" />` : ''}
+                <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 7.5}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
+                <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="8" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '•'}</text>
+                <rect x="${p.x - 35}" y="${p.y + 11}" width="70" height="14" rx="6" fill="#FFFDF8" fill-opacity="0.95" stroke="${isSel ? '#830065' : '#CBD5E1'}" stroke-width="${isSel ? 1.5 : 0.9}" />
+                <text x="${p.x}" y="${p.y + 21}" text-anchor="middle" fill="#1E293B" font-size="8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      </div>
+      <div class="caso-visual-detail" style="display:flex;gap:11px;align-items:flex-start;">
+        <img src="${active.img}" alt="${active.label}" style="width:70px;height:70px;border-radius:10px;object-fit:cover;flex-shrink:0;border:1.5px solid #DFD4EB;" />
+        <div style="flex:1;">
+          <strong style="font-size:14px;color:#22183A;">📍 ${active.label} · ${active.sub}</strong>
+          <div style="font-size:11px;font-weight:700;color:#830065;margin-bottom:4px;">${active.city}</div>
+          <p style="margin:0 0 6px;font-size:12.3px;line-height:1.42;color:#3E324D;">${active.desc}</p>
+          ${activeEvs.length ? `
+            <div class="caso-ev-pills">
+              ${activeEvs.map(e => `<span class="caso-ev-pill">${e.icon} ${e.title}</span>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  // Keyboard-accessible Visual Expediente & Evidence Picker Sheet!
   function renderExpedienteSheet(cs, onClose, pickMode) {
     const DATA = window.CASE_DATA;
+    const prevFocus = document.activeElement;
     const sheetRoot = document.createElement('div');
     sheetRoot.className = 'caso-sheet-backdrop';
-    let tab = 'pruebas';
+    let tab = pickMode ? 'pruebas' : 'grafo';
+    let selectedGraphNode = 'villa';
+    let selectedMapPin = 'altea';
+
+    function closeSheet(result) {
+      stopAudio();
+      document.removeEventListener('keydown', onKeyDown);
+      sheetRoot.remove();
+      if (prevFocus && typeof prevFocus.focus === 'function') {
+        try { prevFocus.focus(); } catch (e) {}
+      }
+      if (onClose) onClose(result);
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeSheet(null);
+      }
+    }
+    document.addEventListener('keydown', onKeyDown);
+
+    function pillClassForEv(ev) {
+      if (ev.id === 'ev_llamada_ines') return 'danger';
+      if (/Campo|Autopista/i.test(ev.tag)) return 'field';
+      if (/Forense|Invernadero/i.test(ev.tag)) return 'forensic';
+      return '';
+    }
 
     function draw() {
       const evHtml = cs.evidence.length
@@ -404,61 +664,39 @@ window.CASE_ENGINE = (function () {
             const ev = DATA.EVIDENCE[id];
             if (!ev) return '';
             const isLetter = id === 'ev_carpeta_negra' && !pickMode;
+            const isIllicit = id === 'ev_llamada_ines';
             if (pickMode) {
               return `
                 <button type="button" class="caso-ev-btn" data-pick-ev="${ev.id}">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
                     <strong style="font-size:14px;color:#22183A;">${ev.icon} ${ev.title}</strong>
-                    <span style="font-size:10.5px;font-weight:800;background:#F3E8FF;color:#7E0060;padding:2px 8px;border-radius:999px;">${ev.tag}</span>
+                    <span class="caso-ev-pill ${pillClassForEv(ev)}">${ev.tag}</span>
                   </div>
-                  <p style="margin:0;font-size:12.8px;line-height:1.45;color:#4B3D5C;">${ev.summary}</p>
+                  <p style="margin:0;font-size:12.6px;line-height:1.42;color:#4B3D5C;">${ev.summary}</p>
                   <div style="margin-top:7px;font-size:12px;font-weight:900;color:#DC2626;">⚡ Elegir esta prueba para ¡OBJECIÓN!</div>
                 </button>
               `;
             }
             return `
-              <div class="caso-ev-item">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-                  <strong style="font-size:14px;color:#22183A;">${ev.icon} ${ev.title}</strong>
-                  <span style="font-size:10.5px;font-weight:800;background:#F3E8FF;color:#7E0060;padding:2px 8px;border-radius:999px;">${ev.tag}</span>
+              <div class="caso-ev-card ${isIllicit ? 'is-illicit' : ''}">
+                <div class="caso-ev-icon-box">${ev.icon}</div>
+                <div style="flex:1;">
+                  <div class="caso-ev-pills">
+                    <span class="caso-ev-pill ${pillClassForEv(ev)}">${ev.tag}</span>
+                    ${isIllicit ? '<span class="caso-ev-pill danger">⛔ ILÍCITA EN SALA (ART. 287 LEC)</span>' : ''}
+                  </div>
+                  <strong style="font-size:13.8px;color:#22183A;display:block;margin-bottom:3px;">${ev.title}</strong>
+                  <p style="margin:0;font-size:12.4px;line-height:1.42;color:#4B3D5C;">${ev.summary}</p>
+                  ${isLetter ? `<div style="margin-top:10px;">${renderLetterCard()}</div>` : ''}
                 </div>
-                <p style="margin:0;font-size:12.8px;line-height:1.45;color:#4B3D5C;">${ev.summary}</p>
-                ${isLetter ? `<div style="margin-top:10px;">${renderLetterCard()}</div>` : ''}
               </div>
             `;
           }).join('')
         : '<p style="font-size:13.5px;color:#6B5D7A;">Todavía no has incorporado pruebas al expediente.</p>';
 
-      const audHtml = cs.audiosUnlocked.map(id => renderAudioWidget(id)).join('');
-
-      const metSet = new Set(Array.isArray(cs.metCharacters) && cs.metCharacters.length ? cs.metCharacters : ['marta', 'pau', 'clara']);
-      const allChars = Object.values(DATA.CHARACTERS);
-      const metCount = allChars.filter(c => metSet.has(c.id)).length;
-      const charsHtml = `
-        <div style="font-size:12px;color:#6B5D7A;margin-bottom:8px;">Personajes conocidos hasta ahora: <strong>${metCount}/${allChars.length}</strong> (se desbloquean conforme aparecen en escena).</div>
-      ` + allChars.map(c => {
-        if (!metSet.has(c.id)) {
-          return `
-            <div class="caso-ev-item caso-char-locked" style="display:flex;gap:11px;align-items:center;">
-              <div style="width:52px;height:52px;border-radius:50%;background:#E7DFEE;color:#6B5D7A;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🔒</div>
-              <div>
-                <strong style="font-size:13.5px;color:#5B4D6B;">Personaje por conocer</strong>
-                <div style="font-size:11.5px;color:#7B6C8D;">Avanza en la investigación para descubrir quién es y qué papel juega en Villa Miralles.</div>
-              </div>
-            </div>
-          `;
-        }
-        return `
-          <div class="caso-ev-item" style="display:flex;gap:11px;align-items:center;">
-            <img src="${c.img}" alt="${c.name}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #830065;flex-shrink:0;" />
-            <div>
-              <strong style="font-size:14px;color:#22183A;">${c.name}</strong>
-              <div style="font-size:11.5px;font-weight:700;color:#830065;">${c.role}</div>
-              <p style="margin:3px 0 0;font-size:12.5px;color:#4B3D5C;line-height:1.38;">${c.bio}</p>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const audHtml = cs.audiosUnlocked.length
+        ? cs.audiosUnlocked.map(id => renderAudioWidget(id)).join('')
+        : '<p style="font-size:13.5px;color:#6B5D7A;">Los audios que escuches durante la investigación quedarán archivados aquí.</p>';
 
       const notesHtml = Object.keys(cs.audit || {}).length
         ? Object.entries(cs.audit).map(([aid, rec]) => `
@@ -469,37 +707,37 @@ window.CASE_ENGINE = (function () {
           `).join('')
         : '<p style="font-size:13.5px;color:#6B5D7A;">Tus decisiones quedarán registradas aquí. Su valoración jurídica completa se revelará tras la Sentencia.</p>';
 
+      let bodyHtml = evHtml;
+      if (!pickMode) {
+        if (tab === 'grafo') bodyHtml = renderCaseGraphHtml(cs, selectedGraphNode);
+        else if (tab === 'mapa') bodyHtml = renderCaseMapHtml(cs, selectedMapPin);
+        else if (tab === 'audios') bodyHtml = audHtml;
+        else if (tab === 'notas') bodyHtml = notesHtml;
+      }
+
       sheetRoot.innerHTML = `
         <div class="caso-sheet" role="dialog" aria-modal="true" aria-label="Expediente del Caso">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <strong style="font-size:16px;color:#22183A;">${pickMode ? '⚖️ Elige la prueba para ¡OBJECIÓN!' : '📁 Expediente · Villa Miralles'}</strong>
+            <strong style="font-size:16px;color:#22183A;">${pickMode ? '⚖️ Elige la prueba para ¡OBJECIÓN!' : '📁 Expediente Visual · Villa Miralles'}</strong>
             <button type="button" class="caso-hud-btn" style="background:#22183A;color:#FFF;" id="caso-sheet-close">✕ Cerrar</button>
           </div>
           ${!pickMode ? `
             <div class="caso-sheet-tabs">
+              <button type="button" class="caso-sheet-tab ${tab === 'grafo' ? 'active' : ''}" data-stab="grafo">🕸️ Grafo</button>
+              <button type="button" class="caso-sheet-tab ${tab === 'mapa' ? 'active' : ''}" data-stab="mapa">🗺️ Mapa</button>
               <button type="button" class="caso-sheet-tab ${tab === 'pruebas' ? 'active' : ''}" data-stab="pruebas">📄 Pruebas (${cs.evidence.length})</button>
               <button type="button" class="caso-sheet-tab ${tab === 'audios' ? 'active' : ''}" data-stab="audios">🎙️ Audios (${cs.audiosUnlocked.length})</button>
-              <button type="button" class="caso-sheet-tab ${tab === 'personas' ? 'active' : ''}" data-stab="personas">👥 Personajes</button>
               <button type="button" class="caso-sheet-tab ${tab === 'notas' ? 'active' : ''}" data-stab="notas">📝 Decisiones (${decisionsTakenCount(cs)})</button>
             </div>
-          ` : '<div class="caso-guide-box">Selecciona la prueba concreta que desmiente la afirmación que el testigo acaba de hacer en pantalla.</div>'}
-          <div>
-            ${tab === 'pruebas' ? evHtml : tab === 'audios' ? audHtml : tab === 'personas' ? charsHtml : notesHtml}
-          </div>
+          ` : '<div class="caso-guide-box">Selecciona la prueba lícita concreta que desmiente la afirmación en pantalla.</div>'}
+          <div>${bodyHtml}</div>
         </div>
       `;
 
-      sheetRoot.querySelector('#caso-sheet-close').addEventListener('click', () => {
-        stopAudio();
-        sheetRoot.remove();
-        if (onClose) onClose(null);
-      });
+      const closeBtn = sheetRoot.querySelector('#caso-sheet-close');
+      closeBtn.addEventListener('click', () => closeSheet(null));
       sheetRoot.addEventListener('click', e => {
-        if (e.target === sheetRoot) {
-          stopAudio();
-          sheetRoot.remove();
-          if (onClose) onClose(null);
-        }
+        if (e.target === sheetRoot) closeSheet(null);
       });
       sheetRoot.querySelectorAll('[data-stab]').forEach(b => {
         b.addEventListener('click', () => {
@@ -508,14 +746,25 @@ window.CASE_ENGINE = (function () {
           draw();
         });
       });
+      sheetRoot.querySelectorAll('[data-graph-node]').forEach(el => {
+        const select = () => {
+          selectedGraphNode = el.dataset.graphNode;
+          draw();
+        };
+        el.addEventListener('click', select);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+      });
+      sheetRoot.querySelectorAll('[data-map-pin]').forEach(el => {
+        const select = () => {
+          selectedMapPin = el.dataset.mapPin;
+          draw();
+        };
+        el.addEventListener('click', select);
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+      });
       if (pickMode) {
         sheetRoot.querySelectorAll('[data-pick-ev]').forEach(el => {
-          el.addEventListener('click', () => {
-            const evId = el.dataset.pickEv;
-            stopAudio();
-            sheetRoot.remove();
-            if (onClose) onClose(evId);
-          });
+          el.addEventListener('click', () => closeSheet(el.dataset.pickEv));
         });
       }
       if (tab === 'audios') wireAudioWidgets(sheetRoot);
@@ -523,6 +772,10 @@ window.CASE_ENGINE = (function () {
 
     draw();
     document.body.appendChild(sheetRoot);
+    const initialClose = sheetRoot.querySelector('#caso-sheet-close');
+    if (initialClose && typeof initialClose.focus === 'function') {
+      try { initialClose.focus(); } catch (e) {}
+    }
   }
 
   function renderHUD(cs, step) {
@@ -640,12 +893,14 @@ window.CASE_ENGINE = (function () {
 
     function persistAndRedraw() {
       stopAudio();
+      if (host.state.caso) host.state.caso.updatedAt = Date.now();
       host.saveState();
       render(container, host);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function softRedraw() {
+      if (host.state.caso) host.state.caso.updatedAt = Date.now();
       host.saveState();
       render(container, host);
     }
@@ -681,7 +936,7 @@ window.CASE_ENGINE = (function () {
           <div class="caso-card">
             <div style="font-weight:800;font-size:13.5px;color:#7E0060;margin-bottom:8px;">🧭 CÓMO SE JUEGA (3 pasos sencillos)</div>
             <div class="caso-guide-box" style="margin-bottom:8px;">
-              <strong>1. Lee los diálogos y escucha los audios:</strong> abre tu <strong>📁 Expediente</strong> arriba en cualquier momento para consultar la Nota Simple, tus pruebas, grabaciones y fichas de personajes.
+              <strong>1. Lee, escucha y usa tu Expediente Visual:</strong> pulsa <strong>📁 Expediente</strong> arriba en cualquier momento para ver el <strong>🕸️ Grafo interactivo</strong> de personajes y relaciones, el <strong>🗺️ Mapa València–Altea</strong> y tus pruebas gráficas.
             </div>
             <div class="caso-guide-box" style="margin-bottom:8px;">
               <strong>2. Investiga y deduce:</strong> examina papeles reales en la Mesa de Luz, contrasta si quieres las coartadas de València y Alacant fuera del juego y fija tu teoría en el Corcho.
@@ -828,21 +1083,24 @@ window.CASE_ENGINE = (function () {
       const chosenOpt = answered ? step.options[chosenIdx] : null;
 
       let dynDialog = step.dialog || null;
+      let dynSceneLead = step.sceneLead;
+      if (step.id === 'act3_preliminares' && cs.audit.q_masc_cautelares && !cs.audit.q_masc_cautelares.ok) {
+        dynSceneLead = 'Miércoles 28 de octubre de 2026, 01:20h. Llueve suavemente sobre Russafa. El juzgado ha puesto objeciones de trámite a tu escrito del lunes y toca recomponer la estrategia: antes de formalizar la demanda en forma, necesitas ver el contrato ORIGINAL del 14 de septiembre, no una fotocopia.';
+      }
       if (step.id === 'act5_apertura') {
-        const lateProofs = [];
-        if (cs.flags.mateu_aliado) lateProofs.push('el Cuaderno del Invernadero entregado tarde por Mateu');
-        if (cs.flags.clara_confeso) lateProofs.push('la Carta Lacrada en tinta negra que Clara desbloqueó después');
-        const proofStr = lateProofs.length ? lateProofs.join(' y ') : 'la ampliación pericial sobrevenida tras presentar la demanda';
+        const proposedProof = cs.flags.mateu_aliado
+          ? 'la testifical del jardinero Mateu Llopis y la pericial documental sobre el reverso al trasluz'
+          : 'la pericial documental sobre el reverso al trasluz y la testifical del personal de la finca';
         dynDialog = [
           { audio: 'amparo', caption: '⚖️ <strong>En directo desde el estrado:</strong> la Magistrada Doña Amparo Seguí Pons abre la sesión en la Sala 4 (pulsa ▶ o abre la transcripción).' },
           { speaker: 'alvaro', text: '«(Susurrando a Beatriz desde la bancada) ¿Estás segura de que esto se cierra hoy, Bea? Inés está demasiado callada.»' },
-          { speaker: 'beatriz', text: '«¡Con la venia, Señoría! Impugno de plano que la actora pretenda aportar hoy ' + proofStr + '. Preclusión absoluta ex art. 265 LEC: debieron acompañar la demanda inicial.»' }
+          { speaker: 'beatriz', text: '«¡Con la venia, Señoría! Impugno como impertinente e inútil (art. 283 LEC) la admisión de ' + proposedProof + ': el contrato lleva firma auténtica de Doña Consuelo y todo lo demás es dilatorio.»' }
         ];
         if (cs.flags.hector_aliado) {
           dynDialog.push({ speaker: 'hector', text: '«(Desde la primera fila del público, cruzando la mirada con Beatriz) Qué puntual como siempre, Bea… aunque hoy vienes con media baraja trucada.»' });
         }
         if (cs.alertaRival >= 2) {
-          dynDialog.push({ speaker: 'beatriz', text: '«Por cierto, Marta: gracias por enseñarme ayer tus cartas en Calle Colón. Esta mañana vengo preparada para cada paso que des.»' });
+          dynDialog.push({ speaker: 'beatriz', text: '«Por cierto, Marta: gracias por enseñarme en Calle Colón tus cartas antes de tiempo. Esta mañana vengo preparada para cada paso que des.»' });
         }
         if (cs.flags.pacto_turbio_ines) {
           dynDialog.push({ speaker: 'ines', text: '«(Mirándote de reojo con una sonrisa helada) Recuerda lo que hablamos en el pasillo, Marta… y fíjate que tu pasante Pau ni siquiera ha querido sentarse hoy detrás de ti.»' });
@@ -857,7 +1115,7 @@ window.CASE_ENGINE = (function () {
         <div class="caso-root">
           ${renderHUD(cs, step)}
           ${renderStage(step.scene, hasDialog ? null : step.speaker, step.locLabel)}
-          ${renderContextBar(step.sceneLead)}
+          ${renderContextBar(dynSceneLead)}
           <div class="caso-card">
             ${step.audio ? renderAudioWidget(step.audio) : ''}
             ${dlg.html}
@@ -904,6 +1162,7 @@ window.CASE_ENGINE = (function () {
             if (step.auditId) {
               cs.audit[step.auditId] = {
                 ok: !!opt.correct,
+                isStrategicSettlement: !!opt.isStrategicSettlement,
                 title: step.actTitle,
                 chosen: opt.text,
                 autopsyReason: opt.autopsyReason,
@@ -1283,8 +1542,15 @@ window.CASE_ENGINE = (function () {
             }
           } else {
             btn.classList.add('decoy-tapped');
+            if (!cs.lightboxMisclicks) cs.lightboxMisclicks = {};
+            cs.lightboxMisclicks[lbKey] = (cs.lightboxMisclicks[lbKey] || 0) + 1;
+            cs.updatedAt = Date.now();
+            host.saveState();
             if (host.sfxTap) host.sfxTap();
-            if (fbEl) fbEl.innerHTML = `<div class="caso-feedback">🔎 ${hs.decoyMsg}</div>`;
+            const warnTxt = cs.lightboxMisclicks[lbKey] >= 3
+              ? ' <em>(Consejo forense: evita tocar párrafos al azar; busca fechas, porcentajes societarios o signos físicos anómalos).</em>'
+              : '';
+            if (fbEl) fbEl.innerHTML = `<div class="caso-feedback">🔎 ${hs.decoyMsg}${warnTxt}</div>`;
           }
         });
       });
@@ -1525,15 +1791,18 @@ window.CASE_ENGINE = (function () {
             if (!evId) return;
             const mainValid = st.contradictionEvidence || [];
             const partialValid = st.partialEvidence || [];
-            const illicitList = st.illicitEvidence || [];
+            const isIllicit = evId === 'ev_llamada_ines' || (st.illicitEvidence || []).includes(evId);
 
-            if (illicitList.includes(evId)) {
+            if (isIllicit) {
               if (host.sfxTap) host.sfxTap();
               cs.cred = clamp(cs.cred - 8, 0, 100);
               cs.bal = clamp(cs.bal - 6, -50, 50);
+              cs.flags.intento_prueba_ilicita = true;
+              cs.updatedAt = Date.now();
+              host.saveState();
               const errEl = container.querySelector('#caso-cross-err');
               if (errEl) {
-                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 ¡TRES GOLPES DEL LÁPIZ VERDE! Doña Amparo te frena: «¡Inadmitida ex <strong>art. 287 LEC</strong>, letrada! Una grabación de llamada ajena obtenida por un tercero vulnera el secreto de las comunicaciones. Pruebe la irregularidad societaria o documental con <strong>prueba lícita</strong> de su expediente.»</div>`;
+                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 ¡TRES GOLPES DEL LÁPIZ VERDE! Doña Amparo te frena: «¡Inadmitida ex <strong>art. 287 LEC</strong>, letrada! Una grabación de llamada ajena obtenida por un tercero vulnera el secreto de las comunicaciones. Pruebe los hechos con <strong>prueba lícita</strong> de su expediente.»</div>`;
               }
             } else if (mainValid.includes(evId)) {
               playGavelSfx(host);
@@ -1545,11 +1814,15 @@ window.CASE_ENGINE = (function () {
               cst.solvedText = st.customSuccessText || step.successText;
               cs.cred = clamp(cs.cred + 8, 0, 100);
               cs.bal = clamp(cs.bal + 10, -50, 50);
+              cs.updatedAt = Date.now();
+              host.saveState();
               setTimeout(() => softRedraw(), 420);
             } else if (partialValid.includes(evId)) {
               const reqFlag = st.partialFlagMap && st.partialFlagMap[evId];
               if (reqFlag && !cs.flags[reqFlag]) {
                 if (host.sfxTap) host.sfxTap();
+                cs.updatedAt = Date.now();
+                host.saveState();
                 const errEl = container.querySelector('#caso-cross-err');
                 if (errEl) {
                   errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo arquea la ceja: «Presenta ese documento, pero en su instrucción no supo demostrar qué dato real lo contradecía. Pruebe con otra prueba sólida de su expediente.»</div>`;
@@ -1564,12 +1837,16 @@ window.CASE_ENGINE = (function () {
                 }
                 const customTxt = (st.partialTextByEv && st.partialTextByEv[evId]) || st.partialText;
                 cst.partialMsg = { title: st.partialTitle, text: customTxt };
+                cs.updatedAt = Date.now();
+                host.saveState();
                 setTimeout(() => softRedraw(), 380);
               }
             } else {
               if (host.sfxTap) host.sfxTap();
               cs.cred = clamp(cs.cred - 6, 0, 100);
               cs.bal = clamp(cs.bal - 5, -50, 50);
+              cs.updatedAt = Date.now();
+              host.saveState();
               const errEl = container.querySelector('#caso-cross-err');
               if (errEl) {
                 errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo golpea con el lápiz verde: «Esa prueba no contradice directamente esta declaración concreta, letrada. Revise qué documento prueba exactamente esta fecha o afirmación.»</div>`;
@@ -1719,8 +1996,9 @@ window.CASE_ENGINE = (function () {
 
           ${DATA.IDEAL_AUTOPSY_CHECKLIST.map(item => {
             const rec = cs.audit[item.id];
-            const status = !rec ? 'partial' : rec.ok ? 'ok' : 'miss';
-            const icon = !rec ? '⏭️ No visitado' : rec.ok ? '✅ Acierto' : '❌ Error decisivo';
+            const isStrategic = !!(rec && rec.isStrategicSettlement);
+            const status = !rec || isStrategic ? 'partial' : rec.ok ? 'ok' : 'miss';
+            const icon = !rec ? '⏭️ No visitado' : isStrategic ? '🤝 Decisión estratégica' : rec.ok ? '✅ Acierto' : '❌ Error decisivo';
             return `
               <div class="caso-autopsy-row ${status}">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">
@@ -1729,7 +2007,7 @@ window.CASE_ENGINE = (function () {
                 </div>
                 ${rec ? `<div style="font-size:12.3px;color:#4B3D5C;margin-bottom:4px;"><strong>Tu decisión:</strong> <em>«${rec.chosen}»</em></div>` : ''}
                 ${rec && rec.autopsyReason ? `<div style="font-size:12.5px;line-height:1.45;color:#241B30;margin-bottom:4px;"><strong>Análisis jurídico:</strong> ${rec.autopsyReason}</div>` : ''}
-                ${(!rec || !rec.ok) ? `<div style="font-size:12.3px;line-height:1.45;color:#166534;"><strong>Ruta Ideal (Final S):</strong> ${item.ideal}</div>` : ''}
+                ${(!rec || !rec.ok) ? `<div style="font-size:12.3px;line-height:1.45;color:#166534;"><strong>Ruta hacia el Final S:</strong> ${item.ideal}</div>` : ''}
                 <span class="caso-law-chip">📚 ${item.law}</span>
               </div>
             `;
@@ -1820,6 +2098,7 @@ window.CASE_ENGINE = (function () {
         host.state.caso.checkpointActEntered = actNum;
         host.state.caso.bestEnding = best;
         host.state.caso.started = true;
+        host.state.caso.updatedAt = Date.now();
         persistAndRedraw();
       });
     });
@@ -1830,6 +2109,7 @@ window.CASE_ENGINE = (function () {
       host.state.caso = defaultCaseState();
       host.state.caso.bestEnding = best;
       host.state.caso.started = true;
+      host.state.caso.updatedAt = Date.now();
       saveCheckpoint(host.state.caso, 1, 'story');
       persistAndRedraw();
     });

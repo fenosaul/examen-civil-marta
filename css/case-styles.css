@@ -1235,12 +1235,12 @@
 }
 
 .caso-doc-cramped {
-  font-size: 11.4px !important;
-  line-height: 1.16 !important;
-  letter-spacing: -0.2px;
-  padding-top: 3px !important;
-  padding-bottom: 2px !important;
-  border-top: 1px dotted rgba(120, 80, 30, 0.28);
+  font-size: 12.2px !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.15px;
+  padding-top: 4px !important;
+  padding-bottom: 3px !important;
+  border-top: 1px dotted rgba(120, 80, 30, 0.35);
 }
 
 /* Narrative Context & Clear GUI Help Bars */
@@ -1348,4 +1348,144 @@
 
 .caso-loc-card.is-done:hover {
   border-color: #830065;
+}
+
+/* ==================== EXPEDIENTE GRÁFICO (GRAFO + MAPA + CARDS) ==================== */
+.caso-visual-board {
+  background: radial-gradient(circle at 50% 35%, #2A1F43 0%, #171126 100%);
+  border: 1.5px solid #44316B;
+  border-radius: 16px;
+  padding: 10px;
+  color: #FFFDF8;
+  margin-bottom: 10px;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.caso-visual-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+  color: #DED5E8;
+}
+
+.caso-visual-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.caso-graph-node {
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+
+.caso-graph-node:hover {
+  opacity: 0.92;
+}
+
+.caso-visual-detail {
+  background: #FFFDF8;
+  border: 1.5px solid #DFD4EB;
+  border-left: 4px solid #830065;
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+  color: #22183A;
+}
+
+.caso-map-board {
+  background: linear-gradient(160deg, #E0F2FE 0%, #F0F9FF 48%, #FEF9E7 100%);
+  border: 1.5px solid #BAE6FD;
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.caso-map-pin {
+  cursor: pointer;
+}
+
+.caso-ev-card {
+  background: #FFF;
+  border: 1.5px solid #E5DCEF;
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.caso-ev-card.is-illicit {
+  border-color: #FCA5A5;
+  background: #FEF2F2;
+}
+
+.caso-ev-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #F4EFFA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.caso-ev-card.is-illicit .caso-ev-icon-box {
+  background: #FEE2E2;
+}
+
+.caso-ev-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.caso-ev-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #F3E8FF;
+  color: #7E0060;
+}
+
+.caso-ev-pill.danger {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.caso-ev-pill.field {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.caso-ev-pill.forensic {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.caso-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 10.5px;
+  color: #CFC3DF;
+}
+
+.caso-legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
 }
