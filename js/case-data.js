@@ -88,7 +88,7 @@ window.CASE_DATA = (function () {
       title: '🎙️ Nota de voz de Clara (Altea · 08:14)',
       speaker: 'clara',
       src: './assets/caso/audio/audio-01-clara.mp3',
-      transcript: '«Marta, perdona que te mande un audio tan rápido, estoy temblando desde Villa Miralles en Altea. Hace tres semanas que falleció mi abuela Consuelo y hoy mi tío Álvaro ha aparecido con un contrato para vender todo el acantilado en setenta y dos horas a una sociedad que nadie conoce, Brisa Levantina. Dice que si no firmo, me arruinan. Por favor, nos vemos en tu despacho de Russafa esta mañana.»'
+      transcript: '«Hola Marta, perdona que te mande un audio tan rápido, estoy en Villa Miralles en Altea y necesito tu ayuda. Hace tres semanas que falleció mi abuela Consuelo y hoy mi tío Álvaro ha aparecido con un contrato para vender todo el acantilado en setenta y dos horas a una sociedad que nadie conoce, Brisa Levantina. Dice que si no firmo, me arruinan. Por favor, nos vemos en tu despacho de Russafa esta mañana.»'
     },
     pau: {
       id: 'pau',
@@ -116,7 +116,7 @@ window.CASE_DATA = (function () {
       title: '📞 Grabación filtrada · Llamada de Inés Benavent (20:51)',
       speaker: 'ines',
       src: './assets/caso/audio/audio-05-ines.mp3',
-      transcript: '«Escúchame bien, que solo tengo treinta segundos antes de volver a la junta. Álvaro no tiene ni idea de que el fondo me ha prometido la dirección del resort cuando firmemos el traspaso del acantilado. La chica de Altea ya está atada con el recibo en blanco, el viejo del invernadero no abrirá la boca tras enseñarle el ticket de la AP-7, y la abogada de la calle Colón solo ve los papeles que yo le pongo en la carpeta. El viernes cerramos.»'
+      transcript: '«Escúchame bien, que solo tengo treinta segundos antes de volver a la junta. Álvaro no tiene ni idea de que el fondo inversor me ha prometido la dirección del complejo hotelero cuando firmemos el traspaso del acantilado. La chica de Altea ya está atada con el recibo en blanco, el jardinero del invernadero no abrirá la boca tras enseñarle el recibo de la autopista, y la abogada de la calle Colón solo ve los papeles que yo le pongo en la carpeta. El viernes cerramos.»'
     },
     mateu: {
       id: 'mateu',
