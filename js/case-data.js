@@ -39,7 +39,7 @@ window.CASE_DATA = (function () {
       name: 'Beatriz «Bea» Valls Roca',
       role: 'Abogada rival · Despacho de élite en Calle Colón',
       img: './assets/caso/ret-beatriz.jpg',
-      bio: 'Letrada implacable, antigua alumna brillante de Doña Amparo y expareja de Héctor hace quince años. No tolera que sus clientes le mientan.'
+      bio: 'Letrada implacable y antigua alumna brillante de Doña Amparo. Exige expedientes impecables y no tolera que sus clientes le mientan.'
     },
     mateu: {
       id: 'mateu',
@@ -1137,6 +1137,7 @@ window.CASE_DATA = (function () {
           id: 'st3',
           text: '«El jardinero Mateu tampoco puede desmentir nada: su propio comprobante de peaje de la AP-7 del 14 de septiembre demuestra sus desplazamientos.»',
           press: 'Marta: «¿Ratifica bajo juramento que ese recibo de peaje de la AP-7 entre Altea y València corresponde al 14 de septiembre de 2024?» Inés duda una décima de segundo: «Consta en contabilidad, letrada.»',
+          partialFlagMap: { ev_ticket_ap7: 'ap7_pillado' },
           partialEvidence: ['ev_ticket_ap7'],
           partialTitle: '¡PRIMER GOLPE EN SALA · PEAJE IMPOSIBLE!',
           partialText: 'Proyectas el ticket: «Señoría, la autopista AP-7 entre Alicante y Tarragona dejó de ser de peaje el 1 de enero de 2020. Ese comprobante de 2024 es un montaje manipulado». Álvaro mira atónito a Inés mientras Doña Amparo toma nota. ¡Aún falta rematar el anexo del 2 de octubre!'
@@ -1166,9 +1167,10 @@ window.CASE_DATA = (function () {
           id: 'b_st1',
           text: '«Señoría, incluso si hubiera defectos formales, mi cliente Álvaro Miralles actuó siempre de buena fe junto a su directora financiera para salvar doscientas nóminas.»',
           pressedText: '«Mi cliente Álvaro Miralles y Dª Inés Benavent jamás han tenido intereses ocultos ni pactos paralelos con ningún fondo hotelero sobre Villa Miralles.»',
-          press: 'Marta: «¿Asegura usted, compañera, que Inés Benavent no negociaba la dirección de un complejo hotelero a espaldas de Álvaro y de usted misma?» Beatriz levanta la barbilla: «Mi expediente está limpio, Marta: jamás existió pacto paralelo alguno.»',
+          press: 'Marta: «¿Asegura usted, compañera, que Inés Benavent y Brisa Levantina actuaron de forma limpia y transparente, sin ocultar maniobras societarias a Álvaro ni a usted misma?» Beatriz levanta la barbilla: «Mi expediente está limpio, Marta: ni una sola irregularidad registral ni documental.»',
           requirePress: true,
-          contradictionEvidence: ['ev_llamada_ines', 'ev_irregular']
+          illicitEvidence: ['ev_llamada_ines'],
+          contradictionEvidence: ['ev_irregular', 'ev_reverso']
         },
         {
           id: 'b_st2',
@@ -1182,9 +1184,14 @@ window.CASE_DATA = (function () {
           id: 'b_st3',
           text: '«Y sobre la salud mental de Doña Consuelo, D. Álvaro declaró que estuvieron juntos el 20 de marzo en la Mascletà de València acordando la reestructuración.»',
           press: 'Álvaro traga saliva desde la bancada cuando Marta abre su libreta de campo…',
+          partialFlagMap: { ev_mascleta: 'mascleta_pillada', ev_pepica_map: 'pepica_pillada' },
           partialEvidence: ['ev_mascleta', 'ev_pepica_map'],
           partialTitle: '¡COARTADA REAL DESMONTADA EN DIRECTO!',
-          partialText: 'Marta cita el calendario y el mapa real de València: ni existe Mascletà el 20 de marzo (Fallas acaban el 19 con la Cremà) ni se camina en dos minutos de la Ciutat de la Justícia a La Pepica. Álvaro baja la cabeza rojo de vergüenza mientras Doña Amparo arquea las cejas admirada. ¡Ahora remata la contradicción principal!'
+          partialTextByEv: {
+            ev_mascleta: 'Marta abre el calendario real de València: «Señoría, las Fallas terminan el 19 de marzo con la Cremà: el 20 de marzo de 2024 NO existió ninguna Mascletà en la Plaza del Ayuntamiento». Álvaro enrojece en su asiento mientras Doña Amparo asiente admirada. ¡Ahora remata la contradicción principal!',
+            ev_pepica_map: 'Marta despliega el plano real de València: «Señoría, su testigo juró caminar en dos minutos desde esta Ciutat de la Justícia hasta La Pepica en la Malvarrosa: son casi 4,5 kilómetros». Beatriz frunce el ceño al ver desmoronarse sus coartadas. ¡Ahora remata la contradicción principal!'
+          },
+          partialText: 'Marta contrasta las fechas y distancias reales de València dejando en evidencia las coartadas de la defensa rival. ¡Ahora remata la contradicción principal!'
         }
       ],
       successTitle: '¡FRACTURA TOTAL EN LA BANCADA RIVAL!',

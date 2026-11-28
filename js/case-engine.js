@@ -129,6 +129,9 @@ window.CASE_ENGINE = (function () {
   }
 
   function missingForIdeal(cs) {
+    if (cs.flags.pacto_pasillo_aceptado) {
+      return ['Firmaste el acuerdo extrajudicial de 600.000 € en el Acto IV antes de entrar a la Sala 4. Rebobina al Acto IV para rechazar el cheque y ganar el juicio completo.'];
+    }
     const reasons = [];
     const passed = passedAuditCount(cs);
     if (passed < 9) reasons.push(`Acertaste ${passed}/11 decisiones jurídicas clave (el Final S exige al menos 9/11).`);
@@ -664,7 +667,18 @@ window.CASE_ENGINE = (function () {
 
     // ---------- 1. STORY STEP (WITH VISUAL NOVEL DIALOGUE!) ----------
     if (step.type === 'story') {
-      const dlg = renderDialogBlock(step.dialog, step.id, cs);
+      let storyDialog = step.dialog;
+      if (step.id === 'act4_negociacion_intro' && storyDialog && storyDialog.length) {
+        const deducedInes = cs.corkPicked && cs.corkPicked.slot1 === 1;
+        storyDialog = storyDialog.slice();
+        storyDialog[0] = {
+          speaker: 'pau',
+          text: deducedInes
+            ? '«¡Marta, clavaste tu deducción anoche en el Corcho! Un antiguo compañero de la gestoría me ha pasado esta grabación telefónica de Inés Benavent que lo confirma todo. Escúchala antes de entrar.»'
+            : '«¡Marta, giro total respecto a lo que marcamos anoche en el Corcho! Un antiguo compañero de la gestoría me ha pasado esta grabación telefónica de Inés Benavent: era ella quien movía los hilos. Escúchala antes de entrar.»'
+        };
+      }
+      const dlg = renderDialogBlock(storyDialog, step.id, cs);
       container.innerHTML = `
         <div class="caso-root">
           ${renderHUD(cs, step)}
@@ -710,6 +724,12 @@ window.CASE_ENGINE = (function () {
         ];
         if (cs.flags.hector_aliado) {
           dynDialog.push({ speaker: 'hector', text: '«(Desde la primera fila del público, cruzando la mirada con Beatriz) Qué puntual como siempre, Bea… aunque hoy vienes con media baraja trucada.»' });
+        }
+        if (cs.alertaRival >= 2) {
+          dynDialog.push({ speaker: 'beatriz', text: '«Por cierto, Marta: gracias por enseñarme ayer tus cartas en Calle Colón. Esta mañana vengo preparada para cada paso que des.»' });
+        }
+        if (cs.flags.pacto_turbio_ines) {
+          dynDialog.push({ speaker: 'ines', text: '«(Mirándote de reojo con una sonrisa helada) Recuerda lo que hablamos en el pasillo, Marta… y fíjate que tu pasante Pau ni siquiera ha querido sentarse hoy detrás de ti.»' });
         }
       }
 
@@ -1362,8 +1382,17 @@ window.CASE_ENGINE = (function () {
             if (!evId) return;
             const mainValid = st.contradictionEvidence || [];
             const partialValid = st.partialEvidence || [];
+            const illicitList = st.illicitEvidence || [];
 
-            if (mainValid.includes(evId)) {
+            if (illicitList.includes(evId)) {
+              if (host.sfxTap) host.sfxTap();
+              cs.cred = clamp(cs.cred - 8, 0, 100);
+              cs.bal = clamp(cs.bal - 6, -50, 50);
+              const errEl = container.querySelector('#caso-cross-err');
+              if (errEl) {
+                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 ¡TRES GOLPES DEL LÁPIZ VERDE! Doña Amparo te frena: «¡Inadmitida ex <strong>art. 287 LEC</strong>, letrada! Una grabación de llamada ajena obtenida por un tercero vulnera el secreto de las comunicaciones. Pruebe la irregularidad societaria o documental con <strong>prueba lícita</strong> de su expediente.»</div>`;
+              }
+            } else if (mainValid.includes(evId)) {
               playGavelSfx(host);
               showObjectionSplash('¡CONTRADICCIÓN!');
               const rootEl = container.querySelector('#caso-cross-root');
@@ -1373,15 +1402,25 @@ window.CASE_ENGINE = (function () {
               cs.bal = clamp(cs.bal + 10, -50, 50);
               setTimeout(() => softRedraw(), 420);
             } else if (partialValid.includes(evId)) {
-              playGavelSfx(host);
-              showObjectionSplash('¡IMPACTO EN SALA!');
-              if (!cst.partialDone[st.id]) {
-                cst.partialDone[st.id] = true;
-                cs.cred = clamp(cs.cred + 6, 0, 100);
-                cs.bal = clamp(cs.bal + 6, -50, 50);
+              const reqFlag = st.partialFlagMap && st.partialFlagMap[evId];
+              if (reqFlag && !cs.flags[reqFlag]) {
+                if (host.sfxTap) host.sfxTap();
+                const errEl = container.querySelector('#caso-cross-err');
+                if (errEl) {
+                  errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo arquea la ceja: «Presenta ese documento pero en su instrucción no supo demostrar qué dato real lo contradecía. Pruebe con otra prueba sólida de su expediente.»</div>`;
+                }
+              } else {
+                playGavelSfx(host);
+                showObjectionSplash('¡IMPACTO EN SALA!');
+                if (!cst.partialDone[st.id]) {
+                  cst.partialDone[st.id] = true;
+                  cs.cred = clamp(cs.cred + 6, 0, 100);
+                  cs.bal = clamp(cs.bal + 6, -50, 50);
+                }
+                const customTxt = (st.partialTextByEv && st.partialTextByEv[evId]) || st.partialText;
+                cst.partialMsg = { title: st.partialTitle, text: customTxt };
+                setTimeout(() => softRedraw(), 380);
               }
-              cst.partialMsg = { title: st.partialTitle, text: st.partialText };
-              setTimeout(() => softRedraw(), 380);
             } else {
               if (host.sfxTap) host.sfxTap();
               cs.cred = clamp(cs.cred - 6, 0, 100);
