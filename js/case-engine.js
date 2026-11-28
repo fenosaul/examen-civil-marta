@@ -568,7 +568,7 @@ window.CASE_ENGINE = (function () {
 
     const cityPins = [
       {
-        id: 'carme', x: 108, y: 78, label: 'El Carme', sub: 'Bar El Fondillón', city: 'Ciutat Vella · València',
+        id: 'carme', x: 111.2, y: 83.8, lx: 111, ly: 66, label: 'El Carme', sub: 'Bar El Fondillón', city: 'Ciutat Vella · València',
         status: done('carme') ? 'done' : 'open', img: './assets/caso/escena-bar-carme.jpg',
         desc: done('carme')
           ? 'Bar de jazz de Héctor Miralles (antigua pareja de Beatriz Valls). Te entregó la Servilleta de La Pepica y reveló cómo actúa Beatriz cuando sus clientes le mienten.'
@@ -576,7 +576,7 @@ window.CASE_ENGINE = (function () {
         evs: ['ev_servilleta']
       },
       {
-        id: 'colon', x: 152, y: 112, label: 'Calle Colón', sub: 'Sede Cítricos S.L.', city: 'Ensanche · València',
+        id: 'colon', x: 135.8, y: 118.1, lx: 174, ly: 108, label: 'Calle Colón', sub: 'Sede Cítricos S.L.', city: 'Ensanche · València',
         status: done('colon') ? 'done' : 'open', img: './assets/caso/escena-calle-colon.jpg',
         desc: done('colon')
           ? 'Sede social de Cítricos y Fincas Miralles, S.L. (domicilio que fundamenta el fuero civil de València ex arts. 51 y 53 LEC). Despacho de Álvaro e Inés y sede de la negociación MASC.'
@@ -584,7 +584,7 @@ window.CASE_ENGINE = (function () {
         evs: ['ev_mascleta', 'ev_llamada_ines']
       },
       {
-        id: 'russafa', x: 132, y: 152, label: 'Russafa', sub: 'Despacho de Marta', city: 'L’Eixample · València',
+        id: 'russafa', x: 129.7, y: 141.1, lx: 84, ly: 158, label: 'Russafa', sub: 'Despacho de Marta', city: 'L’Eixample · València',
         status: done('russafa') ? 'done' : 'open', img: './assets/caso/escena-despacho-dia.jpg',
         desc: done('russafa')
           ? 'Tu despacho en Russafa. Aquí recibes a Clara, revisas las carpetas que trajo Pau (Brisa Levantina irregular y dosier contable) y examinas el contrato original al trasluz.'
@@ -592,7 +592,7 @@ window.CASE_ENGINE = (function () {
         evs: ['ev_fotocopia', 'ev_irregular', 'ev_reverso']
       },
       {
-        id: 'justicia', x: 204, y: 178, label: 'Ciutat Justícia', sub: 'Av. Prof. López Piñero 14', city: 'Junto al Jardín del Turia · València',
+        id: 'justicia', x: 179.5, y: 165.5, lx: 179, ly: 186, label: 'Ciutat Justícia', sub: 'Av. Prof. López Piñero 14', city: 'Junto al Jardín del Turia · València',
         status: cs.stepIdx >= 10 ? 'done' : 'court', img: './assets/caso/escena-ciudad-justicia.jpg?v=amparo',
         desc: cs.flags.pepica_pillada
           ? 'Sección Civil del Tribunal de Instancia (Sala 4 · Doña Amparo Seguí Pons). Situada junto a la Ciutat de les Arts, a ~4,5 km (>50 min a pie) de la Playa de la Malvarrosa.'
@@ -600,7 +600,7 @@ window.CASE_ENGINE = (function () {
         evs: ['ev_pepica_map']
       },
       {
-        id: 'pepica', x: 304, y: 88, label: 'La Pepica', sub: 'Passeig de Neptú 6', city: 'Playa de la Malvarrosa · València',
+        id: 'pepica', x: 261.8, y: 125.3, lx: 294, ly: 106, label: 'La Pepica', sub: 'Passeig de Neptú 6', city: 'Playa de la Malvarrosa · València',
         status: cs.flags.pepica_pillada ? 'done' : 'clue', img: './assets/caso/escena-epilogo-atardecer.jpg',
         desc: cs.flags.pepica_pillada
           ? 'Restaurante histórico en el paseo marítimo de la Malvarrosa (~4,5 km y >50 minutos a pie desde la Ciutat de la Justícia: imposible ir en 2 minutos cruzando la acera).'
@@ -612,13 +612,13 @@ window.CASE_ENGINE = (function () {
 
     const coastPins = [
       {
-        id: 'valencia_hub', x: 146, y: 56, label: 'València', sub: 'Russafa · Colón · Carme · Sala 4', city: 'Golfo de València',
+        id: 'valencia_hub', x: 150.5, y: 49.1, lx: 214, ly: 44, label: 'València (Sede y Sala 4)', sub: 'Russafa · Colón · Carme · Sala 4', city: 'Golfo de València',
         status: (done('russafa') && done('colon') && done('carme')) ? 'done' : 'court', img: './assets/caso/escena-ciudad-justicia.jpg?v=amparo',
         desc: 'Capital del pleito: tu despacho en Russafa, la sede social de Cítricos Miralles en Calle Colón, el bar de Héctor en El Carme y la Ciutat de la Justícia.',
         evs: ['ev_fotocopia', 'ev_irregular', 'ev_reverso']
       },
       {
-        id: 'altea', x: 204, y: 212, label: 'Altea · Villa Miralles', sub: '130 km al sur (~2h por AP-7)', city: 'Marina Baixa · Alacant',
+        id: 'altea', x: 194.8, y: 202.4, lx: 266, ly: 208, label: 'Altea · Villa Miralles', sub: '130 km al sur (~2h por AP-7)', city: 'Marina Baixa · Alacant',
         status: (done('invernadero') && done('clara_altea')) ? 'done' : 'open', img: './assets/caso/escena-villa-miralles.jpg',
         desc: (done('invernadero') || done('clara_altea'))
           ? 'Finca completa en la bahía de Altea: Alquería e Invernadero de Mateu (Finca 4.102, personal de Consuelo), Casa-Taller de Clara y el Acantilado (Finca 4.103, 82% del patrimonio de la S.L.).'
@@ -633,108 +633,61 @@ window.CASE_ENGINE = (function () {
     const pinColor = st => st === 'done' ? '#10B981' : st === 'court' ? '#830065' : st === 'clue' ? '#0284C7' : '#F59E0B';
 
     const valenciaSvg = `
-      <svg class="caso-visual-svg" viewBox="0 0 360 250" style="background:transparent;" aria-label="Plano urbano real de València">
-        <!-- Base urban fabric & Mediterranean Sea on East -->
-        <rect x="0" y="0" width="360" height="250" rx="12" fill="#F8F3E6" />
-        <!-- Sea on the right (East) -->
-        <path d="M 314,0 L 360,0 L 360,250 L 298,250 C 304,216 312,186 314,154 C 316,112 314,52 314,0 Z" fill="#93C5FD" />
-        <!-- Golden Beach strip (Malvarrosa / Cabanyal) -->
-        <path d="M 306,0 L 315,0 C 315,52 317,112 315,148 L 304,148 C 306,105 306,45 306,0 Z" fill="#FDE68A" />
-        <!-- Port of Valencia basin (SE) -->
-        <path d="M 294,158 L 330,164 L 326,214 L 292,208 Z" fill="#60A5FA" stroke="#3B82F6" stroke-width="1" />
-        <text x="312" y="191" text-anchor="middle" fill="#EFF6FF" font-size="6.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">PORT</text>
-        <text x="339" y="64" text-anchor="middle" fill="#1D4ED8" font-size="8" font-weight="800" opacity="0.7" transform="rotate(90 339 64)" font-family="Plus Jakarta Sans, sans-serif">MAR MEDITERRÁNEO</text>
-
-        <!-- Major Valencia avenues (faint street grid for realism) -->
-        <g stroke="#E2D7C0" stroke-width="1.3" fill="none">
-          <path d="M 154,104 L 304,88" /> <!-- Blasco Ibáñez / Av. del Puerto -->
-          <path d="M 164,132 L 298,144" /> <!-- Av. del Puerto -->
-          <path d="M 96,120 L 222,126" /> <!-- Gran Via Marqués del Túria -->
-          <path d="M 122,86 L 136,192" /> <!-- Calle Russafa / Peris y Valero -->
-          <path d="M 86,68 C 110,60 144,72 152,110 C 154,128 134,136 106,130 C 86,124 78,94 86,68 Z" stroke="#D5C6A8" stroke-width="1.6" /> <!-- Ronda Ciutat Vella -->
-        </g>
-
-        <!-- ICONIC JARDÍN DEL TURIA (green curving riverbed around north & SE toward Ciutat de les Arts!) -->
-        <path d="M 0,104 C 32,90 66,64 106,52 C 146,40 176,60 186,98 C 194,132 208,158 242,174 C 264,184 282,188 294,190" fill="none" stroke="#86EFAC" stroke-width="15" stroke-linecap="round" />
-        <path d="M 0,104 C 32,90 66,64 106,52 C 146,40 176,60 186,98 C 194,132 208,158 242,174 C 264,184 282,188 294,190" fill="none" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="4,4" opacity="0.7" />
-        <text x="150" y="50" text-anchor="middle" fill="#166534" font-size="7.5" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">JARDÍN DEL TURIA</text>
-        <text x="252" y="168" text-anchor="middle" fill="#166534" font-size="6.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Ciutat de les Arts</text>
-        <text x="274" y="64" text-anchor="middle" fill="#92400E" font-size="7" font-weight="700" opacity="0.75" font-family="Plus Jakarta Sans, sans-serif">El Cabanyal / Malvarrosa</text>
-        <text x="112" y="103" text-anchor="middle" fill="#78716C" font-size="6.8" font-weight="700" opacity="0.8" font-family="Plus Jakarta Sans, sans-serif">Ciutat Vella</text>
-
+      <svg class="caso-visual-svg" viewBox="0 0 360 250" style="background:#E2E8F0;" aria-label="Mapa cartográfico real de València">
+        <image href="./assets/caso/mapa-valencia.jpg" x="0" y="0" width="360" height="250" preserveAspectRatio="xMidYMid slice" />
         <!-- Distance line ONLY when pepica_pillada is solved (zero spoiler before!) -->
         ${cs.flags.pepica_pillada && hasEv('ev_pepica_map') ? `
-          <line x1="204" y1="178" x2="304" y2="88" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4,3" />
-          <rect x="218" y="122" width="76" height="16" rx="8" fill="#DC2626" />
-          <text x="256" y="133" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">~4,5 km (>50 min)</text>
+          <line x1="179.5" y1="165.5" x2="261.8" y2="125.3" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="4,3" />
+          <rect x="200" y="148" width="84" height="16" rx="8" fill="#DC2626" stroke="#FFF" stroke-width="1" />
+          <text x="242" y="159" text-anchor="middle" fill="#FFF" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">~4,5 km (>50 min)</text>
         ` : ''}
-
-        <!-- Compass Rose -->
-        <g transform="translate(26,222)">
-          <circle cx="0" cy="0" r="14" fill="#FFFDF8" fill-opacity="0.9" stroke="#CBD5E1" />
-          <text x="0" y="-4" text-anchor="middle" fill="#830065" font-size="8" font-weight="900">N</text>
-          <text x="0" y="9" text-anchor="middle" fill="#64748B" font-size="7" font-weight="700">▲</text>
-        </g>
-
-        <!-- City Pins -->
+        <!-- Exact GPS City Pins -->
         ${cityPins.map(p => {
           const isSel = p.id === active.id;
           const col = pinColor(p.status);
+          const w = Math.max(58, p.label.length * 5.2 + 14);
           return `
             <g class="caso-map-pin" data-map-pin="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
-              ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.25" />` : ''}
-              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 7.5}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
-              <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="8" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '•'}</text>
-              <rect x="${p.x - 36}" y="${p.y + 11}" width="72" height="14" rx="6" fill="#FFFDF8" fill-opacity="0.96" stroke="${isSel ? '#830065' : '#CBD5E1'}" stroke-width="${isSel ? 1.6 : 0.9}" />
-              <text x="${p.x}" y="${p.y + 21}" text-anchor="middle" fill="#1E293B" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
+              <line x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}" stroke="#1E293B" stroke-width="1" stroke-opacity="0.55" />
+              ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.32" />` : ''}
+              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 8.5 : 7}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
+              <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '•'}</text>
+              <rect x="${p.lx - w / 2}" y="${p.ly - 8}" width="${w}" height="15" rx="7" fill="#1E293B" fill-opacity="0.92" stroke="${isSel ? '#FFD166' : '#FFF'}" stroke-width="${isSel ? 1.6 : 0.9}" />
+              <text x="${p.lx}" y="${p.ly + 2.5}" text-anchor="middle" fill="#FFFDF8" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
             </g>
           `;
         }).join('')}
+        <text x="354" y="245" text-anchor="end" fill="#334155" font-size="6.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">© Esri · Cartografía real València</text>
       </svg>
     `;
 
     const coastSvg = `
-      <svg class="caso-visual-svg" viewBox="0 0 360 250" style="background:transparent;" aria-label="Mapa real de la costa de la Comunitat Valenciana: València a Altea">
-        <!-- Mediterranean Sea -->
-        <rect x="0" y="0" width="360" height="250" rx="12" fill="#93C5FD" />
-        <!-- Realistic East Coast of Spain: Sagunt -> Valencia -> Albufera -> Cullera -> Gandia -> Denia -> Cap de la Nau (east bulge!) -> Calp/Ifach -> Bahia de Altea -> Benidorm -> Alacant -->
-        <path d="M 0,0 L 176,0 C 166,22 158,42 154,58 C 152,74 156,88 164,102 C 174,118 190,130 212,140 C 234,150 258,154 274,162 C 282,168 282,178 272,186 C 254,196 236,204 218,210 C 204,215 192,226 174,238 L 156,250 L 0,250 Z" fill="#FBF5E6" stroke="#CBB78E" stroke-width="2" />
-
-        <!-- L'Albufera de València (iconic coastal lagoon just south of Valencia!) -->
-        <ellipse cx="144" cy="84" rx="10" ry="12" fill="#60A5FA" stroke="#3B82F6" stroke-width="1" opacity="0.85" />
-        <text x="115" y="88" text-anchor="end" fill="#1E40AF" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">L’Albufera</text>
-
-        <!-- Real coastal landmarks -->
-        <text x="180" y="106" fill="#78716C" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Cullera</text>
-        <text x="208" y="133" fill="#78716C" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Gandia</text>
-        <text x="256" y="150" fill="#78716C" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Dénia</text>
-        <text x="292" y="176" fill="#0C4A6E" font-size="7.2" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Cap de la Nau</text>
-        <text x="242" y="218" fill="#0C4A6E" font-size="7" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Bahía de Altea</text>
-        <text x="152" y="244" fill="#78716C" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Alacant</text>
-        <text x="298" y="76" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="800" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif">GOLFO DE</text>
-        <text x="298" y="89" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="800" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif">VALÈNCIA</text>
-
-        <!-- Real inland AP-7 Highway route (Valencia -> Sueca -> Gandia -> Ondara -> Altea) -->
-        <path d="M 146,56 C 132,84 146,118 176,138 C 204,156 232,166 226,184 C 222,196 212,204 204,212" fill="none" stroke="#F59E0B" stroke-width="3.4" stroke-dasharray="6,4" />
-        <rect x="64" y="144" width="124" height="19" rx="9.5" fill="#1E293B" />
-        <text x="126" y="156.5" text-anchor="middle" fill="#FFD166" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
+      <svg class="caso-visual-svg" viewBox="0 0 360 250" style="background:#BAE6FD;" aria-label="Mapa cartográfico real de la costa Comunitat Valenciana: València a Altea">
+        <image href="./assets/caso/mapa-costa-cv.jpg" x="0" y="0" width="360" height="250" preserveAspectRatio="xMidYMid slice" />
+        <!-- Exact GPS AP-7 Route Overlay (Valencia -> Sueca -> Gandia -> Ondara -> Altea) -->
+        <path d="M 150.5,49.1 L 159.4,96.5 L 177.1,137.8 L 199.5,162.2 L 194.8,202.4" fill="none" stroke="#1E293B" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+        <path d="M 150.5,49.1 L 159.4,96.5 L 177.1,137.8 L 199.5,162.2 L 194.8,202.4" fill="none" stroke="#F59E0B" stroke-width="2.8" stroke-dasharray="6,4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="218" y="96" width="128" height="20" rx="10" fill="#1E293B" fill-opacity="0.92" stroke="#FFD166" stroke-width="1.2" />
+        <text x="282" y="109" text-anchor="middle" fill="#FFD166" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
           ${cs.flags.ap7_pillado ? '🛣️ AP-7 · LIBRE DE PEAJE (2020)' : '🛣️ AP-7 · ~130 km (~2h coche)'}
         </text>
-
-        <!-- Coast Pins -->
+        <!-- Exact GPS Coast Pins -->
         ${coastPins.map(p => {
           const isSel = p.id === active.id;
           const col = pinColor(p.status);
+          const w = Math.max(92, p.label.length * 4.8 + 16);
           return `
             <g class="caso-map-pin" data-map-pin="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
-              ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.25" />` : ''}
-              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9.5 : 8}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
+              <line x1="${p.x}" y1="${p.y}" x2="${p.lx}" y2="${p.ly}" stroke="#1E293B" stroke-width="1.2" stroke-opacity="0.7" />
+              ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.32" />` : ''}
+              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 7.5}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
               <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="8" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '🏡'}</text>
-              <rect x="${p.x - 48}" y="${p.y - 26}" width="96" height="15" rx="7" fill="#FFFDF8" fill-opacity="0.96" stroke="${isSel ? '#830065' : '#CBD5E1'}" stroke-width="${isSel ? 1.6 : 0.9}" />
-              <text x="${p.x}" y="${p.y - 16}" text-anchor="middle" fill="#1E293B" font-size="8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
+              <rect x="${p.lx - w / 2}" y="${p.ly - 8}" width="${w}" height="16" rx="8" fill="#1E293B" fill-opacity="0.94" stroke="${isSel ? '#FFD166' : '#FFF'}" stroke-width="${isSel ? 1.6 : 1}" />
+              <text x="${p.lx}" y="${p.ly + 2.8}" text-anchor="middle" fill="#FFFDF8" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
             </g>
           `;
         }).join('')}
+        <text x="354" y="245" text-anchor="end" fill="#334155" font-size="6.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">© Esri · Cartografía real Comunitat Valenciana</text>
       </svg>
     `;
 
