@@ -8,6 +8,44 @@
   const STORAGE_KEY = 'tren_civil_marta_v1';
   const LETTERS = ['A', 'B', 'C', 'D'];
 
+  const PARTIES_META = {
+    psoe: {
+      id: 'psoe',
+      sigla: 'PSOE',
+      nombre: 'Partido Socialista Ocasionalmente Español',
+      color: '#e30613',
+      logo: './assets/logo-psoe.svg'
+    },
+    pp: {
+      id: 'pp',
+      sigla: 'PP',
+      nombre: 'Partido del Pasado',
+      color: '#1e4b8f',
+      logo: './assets/logo-pp.svg'
+    },
+    fox: {
+      id: 'fox',
+      sigla: 'FOX',
+      nombre: 'FOX',
+      color: '#63BE21',
+      logo: './assets/logo-fox.svg'
+    },
+    frente: {
+      id: 'frente',
+      sigla: 'Frente Estrecho',
+      nombre: 'Frente Estrecho',
+      color: '#e61e54',
+      logo: './assets/logo-frente.svg'
+    },
+    podiamos: {
+      id: 'podiamos',
+      sigla: 'Podíamos',
+      nombre: 'Podíamos',
+      color: '#6B1F5F',
+      logo: './assets/logo-podiamos.svg'
+    }
+  };
+
   const VAGON_META = [
     {
       num: 1,
@@ -1094,17 +1132,28 @@
     const pct = Math.round(((session.index + (session.answeredCurrent ? 1 : 0)) / session.questions.length) * 100);
     const isStarred = state.starred.includes(q.id);
     const diffLabel = q.dificultad === 'trampa' ? '🔥 Trampa' : q.dificultad === 'base' ? '📘 Base' : '⚖️ Examen';
+    const party = q.partido && PARTIES_META[q.partido] ? PARTIES_META[q.partido] : null;
 
     let html = `
       <div class="quiz-progress-header">
         <div class="quiz-meta-bar">
-          <span class="quiz-counter">Pregunta ${session.index + 1} de ${session.questions.length} · <span style="color:var(--plum);">${q.id}</span></span>
+          <span class="quiz-counter">Pregunta ${session.index + 1} de ${session.questions.length} · <span style="color:${party ? party.color : 'var(--plum)'};">${q.id}</span></span>
           ${session.useTimer ? `<span class="quiz-timer">⏱ <span id="quiz-timer-val">${formatTime(session.secondsLeft)}</span></span>` : `<span class="quiz-counter">${pct}%</span>`}
         </div>
-        <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;"></div></div>
+        <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%;${party ? `background:${party.color};` : ''}"></div></div>
       </div>
 
-      <article class="question-card">
+      ${party ? `
+        <div class="party-q-banner" style="background:${party.color};">
+          <img src="${party.logo}" alt="${esc(party.sigla)}" class="party-q-logo" />
+          <div>
+            <div class="party-q-kicker">🗳️ Especial Elecciones · Papeleta ${esc(party.sigla)}</div>
+            <div class="party-q-name">${esc(party.nombre)}</div>
+          </div>
+        </div>
+      ` : ''}
+
+      <article class="question-card" ${party ? `style="border-color:${party.color}55;border-width:2px;"` : ''}>
         <div class="q-tags-row">
           <span class="tag tag-tema">${esc(q.tema)}</span>
           <span class="tag tag-prof">👩‍🏫 ${esc(q.profesor)}</span>
@@ -1253,13 +1302,21 @@
     const stars = pct >= 85 ? 3 : pct >= 65 ? 2 : pct >= 45 ? 1 : 0;
     const failed = session.results.filter(r => !r.correct);
 
-    // Breakdown by professor if simulacro
+    // Breakdown by professor & by party (if Especial Elecciones)
     const byProf = {};
+    const byParty = {};
     for (const r of session.results) {
       const p = r.q.profesor;
       if (!byProf[p]) byProf[p] = { ok: 0, tot: 0 };
       byProf[p].tot++;
       if (r.correct) byProf[p].ok++;
+
+      if (r.q.partido && PARTIES_META[r.q.partido]) {
+        const pk = r.q.partido;
+        if (!byParty[pk]) byParty[pk] = { ok: 0, tot: 0 };
+        byParty[pk].tot++;
+        if (r.correct) byParty[pk].ok++;
+      }
     }
 
     const msg = pct >= 85
@@ -1276,6 +1333,28 @@
         <div style="font-size:15px;font-weight:700;opacity:0.95;">${pct}% de acierto · Nota: ${nota10} / 10</div>
         <p style="margin:10px 0 0;font-size:13.5px;opacity:0.9;">${msg}</p>
       </section>
+
+      ${Object.keys(byParty).length > 0 ? `
+        <section class="info-card">
+          <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">🗳️ Escrutinio por partido</h3>
+          ${Object.entries(byParty).map(([pk, d]) => {
+            const pm = PARTIES_META[pk];
+            const pp = Math.round((d.ok / d.tot) * 100);
+            return `
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img src="${pm.logo}" alt="${esc(pm.sigla)}" style="width:36px;height:36px;border-radius:9px;flex-shrink:0;" />
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+                    <span>${esc(pm.nombre)}</span>
+                    <span style="color:${pm.color};">${d.ok}/${d.tot} (${pp}%)</span>
+                  </div>
+                  <div class="mini-bar"><div class="mini-bar-fill" style="width:${pp}%;background:${pm.color};"></div></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </section>
+      ` : ''}
 
       ${Object.keys(byProf).length > 1 ? `
         <section class="info-card">
@@ -1578,6 +1657,10 @@
   }
 
   function renderSimulacro(container) {
+    const elec = DATA.elecciones;
+    const elecQs = elec && elec.preguntas ? elec.preguntas : [];
+    const partyOrder = ['psoe', 'pp', 'fox', 'frente', 'podiamos'];
+
     container.innerHTML = `
       <section class="hero-card">
         <img src="./assets/tren-renfe-parado.jpg" alt="Simulacro oficial UV" class="hero-img" />
@@ -1589,21 +1672,56 @@
       </section>
 
       <section class="info-card">
-        <h3 style="margin:0;font-family:var(--font-display);font-size:19px;">Elige modalidad de simulacro</h3>
+        <h3 style="margin:0;font-family:var(--font-display);font-size:19px;">Simulacro Oficial UV</h3>
         <p style="margin:0;font-size:13.5px;color:var(--ink-muted);line-height:1.45;">
-          Cada simulacro selecciona <strong>40 preguntas aleatorias</strong> respetando el peso real de cada profesor (Cardós, Romero Bella, Duyos, Primo, Sendra/Colomer, López Guardiola/Tortajada y Trelis), con desglose final de nota sobre 10.
+          Selecciona <strong>40 preguntas aleatorias</strong> respetando el peso real de cada profesor (Cardós, Romero Bella, Duyos, Primo, Sendra/Colomer, López Guardiola/Tortajada y Trelis), con desglose final de nota sobre 10.
         </p>
         <button class="btn-primary" id="btn-sim-timed" type="button">⏱️ Simulacro Oficial (40 preg. · 60 min)</button>
         <button class="btn-secondary" id="btn-sim-free" type="button">☕ Simulacro sin reloj (40 preg. a tu ritmo)</button>
         <button class="btn-secondary" id="btn-sim-express" type="button">⚡ Mini-Examen Exprés (20 preg. · igual que 5/12/2024)</button>
       </section>
 
+      ${elecQs.length ? `
+        <section class="hero-card" style="margin-top:4px;">
+          <img src="./assets/elecciones-banner.svg" alt="Especial Elecciones" class="hero-img" />
+          <div class="hero-badge" style="background:rgba(31,25,43,0.88);">🗳️ Boletín Extra · 40 Preguntas</div>
+          <div class="hero-overlay">
+            <h2 class="hero-title">Especial Elecciones</h2>
+            <p class="hero-sub">PSOE · PP · FOX · Frente Estrecho · Podíamos — ¡Repartimos estopa a los 5 por igual!</p>
+          </div>
+        </section>
+
+        <section class="info-card">
+          <h3 style="margin:0;font-family:var(--font-display);font-size:19px;">🗳️ Boletín «Especial Elecciones» (40 preg.)</h3>
+          <p style="margin:0;font-size:13px;color:var(--ink-muted);line-height:1.45;">
+            <strong>40 preguntas inéditas</strong> de nivel examen UV (8 de cada bloque y 8 por partido, 10/10/10/10 sin sesgos) parodiando casos de corrupción y polémicas de todos los partidos. ¡Pulsa un logo para jugar solo sus 8 preguntas o dale al boletín completo!
+          </p>
+          <div class="party-strip">
+            ${partyOrder.map(pk => {
+              const pm = PARTIES_META[pk];
+              return `
+                <button class="party-mini-btn" data-party="${pk}" type="button" style="border-color:${pm.color}33;">
+                  <img src="${pm.logo}" alt="${esc(pm.sigla)}" class="party-mini-logo" />
+                  <span class="party-mini-name">${esc(pm.sigla)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <button class="btn-primary" id="btn-elec-all" type="button" style="background:linear-gradient(135deg,#D71920,#0066B3 52%,#6B2D91);">
+            🗳️ Jugar Especial Elecciones (40 preguntas)
+          </button>
+          <button class="btn-secondary" id="btn-elec-timed" type="button">
+            ⏱️ Especial Elecciones con reloj (40 preg. · 60 min)
+          </button>
+        </section>
+      ` : ''}
+
       ${state.simulacros.length ? `
         <section class="info-card">
           <h3 style="margin:0;font-family:var(--font-display);font-size:18px;">Historial de simulacros</h3>
           ${state.simulacros.map(s => `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;background:var(--bg-soft);font-size:13px;">
-              <span>📅 ${esc(s.date)} · ${s.score}/${s.total}</span>
+              <span>📅 ${esc(s.date)} ${s.label ? `· ${esc(s.label)} ` : ''}· ${s.score}/${s.total}</span>
               <strong style="color:${s.pct >= 50 ? 'var(--green)' : 'var(--red)'};">Nota ${s.nota10} (${s.pct}%)</strong>
             </div>
           `).join('')}
@@ -1644,14 +1762,60 @@
         mode: 'simulacro'
       });
     });
+
+    const elecAllBtn = document.getElementById('btn-elec-all');
+    if (elecAllBtn) {
+      elecAllBtn.addEventListener('click', () => {
+        sfxWhistle();
+        startQuizSession({
+          kicker: '🗳️ ESPECIAL ELECCIONES',
+          title: '40 preguntas · 5 partidos',
+          questions: elecQs,
+          returnTo: 'home',
+          mode: 'simulacro'
+        });
+      });
+    }
+
+    const elecTimedBtn = document.getElementById('btn-elec-timed');
+    if (elecTimedBtn) {
+      elecTimedBtn.addEventListener('click', () => {
+        sfxWhistle();
+        startQuizSession({
+          kicker: '🗳️ ESPECIAL ELECCIONES',
+          title: '40 preguntas · 60 min',
+          questions: shuffle(elecQs),
+          returnTo: 'home',
+          mode: 'simulacro',
+          seconds: 60 * 60
+        });
+      });
+    }
+
+    container.querySelectorAll('.party-mini-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxTap();
+        const pk = btn.dataset.party;
+        const pm = PARTIES_META[pk];
+        const subset = elecQs.filter(q => q.partido === pk);
+        startQuizSession({
+          kicker: `🗳️ PAPELETA ${pm.sigla}`,
+          title: pm.nombre,
+          questions: subset,
+          returnTo: 'home',
+          mode: 'study'
+        });
+      });
+    });
   }
 
   // =========================================================
   // TAB 3: CUADERNO DE MARTA (FALLOS, GUARDADAS, BOE, PROFESORES)
   // =========================================================
   function renderCuaderno(container) {
-    const failedQs = DATA.allQuestions.filter(q => state.wrongPool.includes(q.id));
-    const starredQs = DATA.allQuestions.filter(q => state.starred.includes(q.id));
+    const combinedQs = DATA.allQuestions.concat((DATA.elecciones && DATA.elecciones.preguntas) || []);
+    const failedQs = combinedQs.filter(q => state.wrongPool.includes(q.id));
+    const starredQs = combinedQs.filter(q => state.starred.includes(q.id));
 
     let contentHtml = '';
     if (cuadernoSubtab === 'fallos') {

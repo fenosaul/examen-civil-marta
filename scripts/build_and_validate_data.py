@@ -162,11 +162,46 @@ for e in errors:
 if errors:
     sys.exit(1)
 
+# Optional Especial Elecciones 40-question ballot
+elecciones_data = None
+elec_fp = os.path.join(DATA_DIR, 'elecciones.json')
+if os.path.exists(elec_fp):
+    with open(elec_fp, 'r', encoding='utf-8') as f:
+        eraw = json.load(f)
+    eqs = []
+    ecounts = Counter()
+    eparties = Counter()
+    ecorr, edist = [], []
+    ecurios = 0
+    for q in eraw.get('preguntas', []):
+        nq = normalize_question(q, 0)
+        nq['partido'] = q.get('partido', '')
+        nq['bloque'] = q.get('bloque', 0)
+        eqs.append(nq)
+        c = nq['correcta']
+        ecounts[c] += 1
+        eparties[nq['partido']] += 1
+        ecorr.append(len(nq['opciones'][c]))
+        edist.append(sum(len(nq['opciones'][j]) for j in range(4) if j != c) / 3.0)
+        if nq['curiosidad']:
+            ecurios += 1
+    eratio = (sum(ecorr) / len(ecorr)) / (sum(edist) / len(edist)) if ecorr else 0
+    print(f'ELECCIONES: {len(eqs)} Qs | dist={dict(sorted(ecounts.items()))} | parties={dict(eparties)} | len_ratio={eratio:.4f} | curiosidades={ecurios}')
+    if len(eqs) != 40 or any(ecounts[k] != 10 for k in range(4)) or not (0.94 <= eratio <= 1.06):
+        print('ERROR: Especial Elecciones failed balance/length validation!')
+        sys.exit(1)
+    elecciones_data = {
+        'titulo': eraw.get('titulo', 'Especial Elecciones'),
+        'subtitulo': eraw.get('subtitulo', ''),
+        'preguntas': eqs
+    }
+
 os.makedirs(os.path.dirname(OUT_JS), exist_ok=True)
 payload = {
     'generated': '2026-11-28',
     'vagones': vagones,
     'allQuestions': all_questions,
+    'elecciones': elecciones_data,
 }
 with open(OUT_JS, 'w', encoding='utf-8') as f:
     f.write('window.GAME_DATA = ')

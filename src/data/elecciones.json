@@ -1,0 +1,766 @@
+{
+  "titulo": "Especial Elecciones",
+  "subtitulo": "40 preguntas de Práctica Civil y Mercantil parodiando a los 5 partidos",
+  "preguntas": [
+    {
+      "id": "E001",
+      "partido": "psoe",
+      "bloque": 1,
+      "tema": "Acción reivindicatoria y principio de legitimación registral",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "José Luis Rodríguez Joyero —tras defender que un cofre de joyas valorado en más de un millón de euros era un «regalo institucional saudí» y regresar de sus gestiones en Venezuela— descubre que una finca rústica de su propiedad está ocupada por un tercero que, además, figura como titular inscrito en el Registro de la Propiedad. Si Joyero decide ejercitar una acción reivindicatoria frente al ocupante, ¿qué exigencia procesal resulta ineludible conforme al art. 38 de la Ley Hipotecaria?",
+      "opciones": [
+        "Acreditar la exactitud física de linderos exclusivamente con la certificación catastral y la inscripción registral previa del demandante.",
+        "Instar primero un expediente de deslinde notarial del art. 200 LH y esperar seis años de prescripción antes de acudir al declarativo.",
+        "Solicitar previa o simultáneamente la nulidad o cancelación de la inscripción registral contradictoria que consta a favor del demandado.",
+        "Ejercitar únicamente una acción meramente declarativa de dominio sin pedir restitución, pues el Registro impide reclamar la posesión."
+      ],
+      "correcta": 2,
+      "baseLegal": "Art. 348 CC y art. 38.II Ley Hipotecaria.",
+      "explicacion": "El párrafo segundo del art. 38 LH prohíbe ejercitar ninguna acción contradictoria del dominio de inmuebles inscritos a nombre de persona determinada sin que, previa o simultáneamente, se entable demanda de nulidad o cancelación de la inscripción correspondiente. Además, ni el Registro ni el Catastro garantizan por sí solos los datos físicos de la finca.",
+      "curiosidad": "Ni regalando un estuche saudí te libras del art. 38 LH: truco UV infalible → si el demandado tiene inscripción registral, SIEMPRE pide en el suplico la nulidad o cancelación del asiento junto a la reivindicatoria."
+    },
+    {
+      "id": "E002",
+      "partido": "pp",
+      "bloque": 2,
+      "tema": "Compraventa de vivienda en construcción y garantías de anticipos",
+      "profesor": "Alberto Miguel Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "Una promotora vinculada a la vieja trama valenciana de Paco Trajes y Eduardo Zarpana vende viviendas sobre plano en la costa y recibe 60.000 € anticipados de cada comprador sin entregarles aval bancario ni seguro de caución; el banco acepta los ingresos en una cuenta ordinaria conociendo que proceden de compradores de viviendas. Quebrada la promotora, ¿cuál es el régimen aplicable conforme a la DA 1ª de la LOE?",
+      "opciones": [
+        "La entidad de crédito responde frente a los compradores si admitió anticipos conociendo su origen sin exigir cuenta especial y garantía legal.",
+        "Los compradores solo pueden reclamar contra la promotora concursada porque el banco nunca responde si no suscribió una póliza de aval expreso.",
+        "El deber de garantizar cantidades anticipadas mediante aval o seguro de caución solo nace cuando la promotora obtiene la licencia de primera ocupación.",
+        "Los anticipos quedan protegidos automáticamente por el Registro de la Propiedad aunque falte cuenta especial y no exista aval bancario alguno."
+      ],
+      "correcta": 0,
+      "baseLegal": "Disposición Adicional 1ª de la Ley 38/1999 (LOE) y jurisprudencia del Tribunal Supremo.",
+      "explicacion": "La DA 1ª LOE obliga al promotor a garantizar la devolución de las cantidades anticipadas más intereses legales mediante seguro de caución o aval solidario bancario, ingresándolas en una cuenta especial separada. Si la entidad de crédito admite esos ingresos conociendo su origen sin exigir la cuenta especial ni la garantía, asume responsabilidad legal directa.",
+      "curiosidad": "Aunque Paco Trajes jure que el dinero era solo para americanas, en la UV cae fijo: el banco que traga anticipos de pisos sobre plano sin controlar la cuenta especial ni el aval acaba pagando la fiesta."
+    },
+    {
+      "id": "E003",
+      "partido": "fox",
+      "bloque": 3,
+      "tema": "Vivienda familiar en custodia compartida y convivencia con nueva pareja",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "pregunta": "Un dirigente regional de FOX —forjado junto a Santiago Afascal en tres fundaciones públicas autonómicas antes de saber qué es una nómina privada— se divorcia acordándose custodia compartida y atribuyéndosele el uso temporal de la vivienda familiar por ser el progenitor más necesitado; ocho meses después introduce a vivir en el inmueble a su nueva pareja sentimental. ¿Cuál es la doctrina aplicable?",
+      "opciones": [
+        "El uso en custodia compartida dura automáticamente hasta que el hijo menor alcance los 25 años y la nueva convivencia nunca altera ese derecho.",
+        "En custodia compartida la ley prohíbe atribuir la vivienda al progenitor más necesitado, debiendo procederse siempre a su venta en subasta.",
+        "La entrada de una nueva pareja extingue ipso iure el uso de la vivienda sin necesidad de acudir al juzgado ni tramitar modificación de medidas.",
+        "La atribución temporal en custodia compartida tiene límite máximo jurisprudencial de tres años y la nueva pareja permite extinguirla vía art. 775 LEC."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 96 CC (reforma Ley 8/2021), art. 775 LEC y doctrina del Tribunal Supremo.",
+      "explicacion": "En custodia compartida, la atribución del uso de la vivienda familiar al progenitor más necesitado tiene carácter temporal (con límite máximo jurisprudencial de 3 años). Además, la convivencia estable con una nueva pareja desnaturaliza el carácter familiar de la vivienda y constituye causa de extinción del derecho de uso mediante modificación de medidas (art. 775 LEC).",
+      "curiosidad": "Hasta el discurso más patriótico pincha ante el art. 96 CC: recuerda la regla de oro de Romero Bella → custodia monoparental = hasta los 18 años; custodia compartida = máx. 3 años; nueva pareja = adiós vivienda vía 775 LEC."
+    },
+    {
+      "id": "E004",
+      "partido": "frente",
+      "bloque": 4,
+      "tema": "Disolución por pérdidas cualificadas y responsabilidad de administradores",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "pregunta": "Una sociedad limitada de consultoría ecológica apadrinada por Yolanda Días —quien repite sonriente que «los datos van como un cohete» mientras su coalición se parte cada martes— sufre pérdidas que reducen su patrimonio neto por debajo de la mitad del capital social. Su administrador único no convoca Junta General en dos meses ni pide disolución judicial ni concurso. ¿Qué consecuencia establece el art. 367 LSC?",
+      "opciones": [
+        "El administrador queda exonerado de responsabilidad personal porque las deudas mercantiles siempre se limitan al patrimonio de la sociedad limitada.",
+        "El administrador responde solidariamente de las obligaciones sociales posteriores a la causa legal, presumiéndose posteriores salvo prueba en contrario.",
+        "El administrador responde únicamente frente a los socios que representen el 25% del capital y solo por las deudas nacidas antes de las pérdidas.",
+        "La sociedad queda disuelta de pleno derecho al día siguiente de cerrarse el balance, cancelándose de oficio sus asientos en el Registro Mercantil."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 363.1.e, 365, 366 y 367 de la Ley de Sociedades de Capital (LSC).",
+      "explicacion": "Cuando las pérdidas dejan el patrimonio neto por debajo de la mitad del capital social (art. 363.1.e LSC), los administradores deben convocar Junta en 2 meses (y pedir disolución judicial o concurso en otros 2 meses si no se celebra o rechaza). Su incumplimiento genera responsabilidad solidaria por las obligaciones sociales posteriores al acaecimiento de la causa, que se presumen posteriores salvo prueba en contrario (art. 367 LSC).",
+      "curiosidad": "Aunque en rueda de prensa digan que la sociedad va como un cohete, si el patrimonio neto baja de la mitad del capital tienes 2 meses para convocar Junta o el art. 367 LSC te convierte en pagador solidario."
+    },
+    {
+      "id": "E005",
+      "partido": "podiamos",
+      "bloque": 5,
+      "tema": "Prueba anticipada y aseguramiento de la prueba",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "trampa",
+      "pregunta": "En plena guerra civil orgánica entre Podíamos y Frente Estrecho, el equipo jurídico de Pablo Iglesías solicita antes de demandar la declaración testifical anticipada de un excontable del Caso Neurona que se traslada definitivamente al Caribe junto a Juan Carlos Monederos. Practicada dicha prueba anticipada, ¿qué plazo existe para presentar la demanda y cabe declinatoria en este incidente?",
+      "opciones": [
+        "La demanda debe interponerse en el plazo de veinte días hábiles desde la práctica de la prueba, admitiéndose declinatoria del futuro demandado.",
+        "La demanda debe presentarse en el plazo de un mes desde el auto judicial, y el futuro demandado puede recurrir en apelación la práctica acordada.",
+        "La demanda debe interponerse en el plazo de dos meses desde la práctica de la prueba anticipada, controlándose de oficio la competencia sin declinatoria.",
+        "La prueba anticipada conserva valor probatorio indefinido durante un año completo, bastando acreditar que se inició un MASC antes del traslado del testigo."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 293, 294 y 295 de la Ley de Enjuiciamiento Civil (LEC).",
+      "explicacion": "En la prueba anticipada anterior al proceso (arts. 293–295 LEC), el tribunal vigila de oficio su jurisdicción y competencia objetiva y territorial sin que sea admisible la declinatoria, y la prueba pierde valor si la demanda no se interpone en el plazo de 2 meses desde que se practicó (a diferencia del aseguramiento de la prueba del art. 297 LEC, cuyo plazo es de 20 días).",
+      "curiosidad": "Trampa clásica de Duyos para no confundir plazos: Diligencias preliminares = 1 mes; Prueba anticipada = 2 meses; Aseguramiento de prueba y Cautelares previas = 20 días."
+    },
+    {
+      "id": "E006",
+      "partido": "pp",
+      "bloque": 1,
+      "tema": "Impugnación de acuerdos de Propiedad Horizontal",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "La sede del Partido del Pasado en la calle Génova —recién reformada tras los célebres apuntes de la «caja B» de Luis Cercenas donde nadie identifica a M. Ralloy— vota en contra de un acuerdo comunitario contrario a los estatutos de la finca. Ocho meses después decide impugnarlo judicialmente pese a adeudar tres recibos ordinarios de comunidad. ¿Qué requisitos resultan determinantes conforme al art. 18 LPH?",
+      "opciones": [
+        "La acción ya ha caducado porque el plazo general es de tres meses desde la notificación del acta, siendo subsanable pagar la deuda tras la sentencia.",
+        "Está dentro del plazo de caducidad de un año desde la adopción del acuerdo, pero es insubsanable estar al corriente o consignar judicialmente antes de demandar.",
+        "Puede demandar sin abonar los recibos vencidos porque votó en contra en la junta y la impugnación suspende automáticamente la ejecutividad del acuerdo.",
+        "Debe tramitarse por juicio verbal si la cuota impugnada no supera los 15.000 €, interrumpiéndose el plazo anual mediante burofax al administrador."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 18.1, 18.2, 18.3 y 18.4 LPH; arts. 52.1.8º y 249.1.8º LEC.",
+      "explicacion": "Los acuerdos contrarios a la LPH o a los estatutos caducan al año (para los presentes, desde el día de adopción del acuerdo, no desde el acta; al ser caducidad no se interrumpe extrajudicialmente). Además, estar al corriente de todas las deudas vencidas o haberlas consignado judicialmente antes de demandar es requisito insubsanable (salvo acuerdos sobre cuotas del art. 9 LPH), tramitándose siempre por juicio ordinario.",
+      "curiosidad": "Para impugnar acuerdos en la comunidad de Génova no vale pagar en B después: el art. 18.2 LPH exige estar al día o consignar judicialmente ANTES de presentar la demanda, ¡requisito insubsanable!"
+    },
+    {
+      "id": "E007",
+      "partido": "fox",
+      "bloque": 2,
+      "tema": "Arrendamiento temporal de vivienda (RDL 29/2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Un propietario afín a Santiago Afascal alquila un piso en Madrid a unos asesores húngaros llegados del entorno de Vítor Orbanito mediante dos contratos consecutivos de «arrendamiento temporal» de seis meses cada uno sobre el mismo inmueble, sin acreditar causa temporal real en ninguno de ellos. Conforme al RDL 29/2026 recogido en el temario UV, ¿qué efecto jurídico produce esta práctica?",
+      "opciones": [
+        "Los contratos se someten íntegramente al Título III de uso distinto de vivienda, rigiendo la autonomía de la voluntad y dos meses de fianza legal.",
+        "Ambos contratos quedan válidos como alquiler temporal porque la suma total no supera los doce meses y la carga de probar el fraude es del inquilino.",
+        "El segundo contrato deviene nulo de pleno derecho por fraude de ley, debiendo el arrendatario desalojar la vivienda en el plazo de diez días naturales.",
+        "Se recalifica retroactivamente como arrendamiento de vivienda habitual sujeto al Título II, correspondiendo al arrendador probar la causa temporal."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 2.3 y 9 bis LAU (redacción del RDL 29/2026, de 6 de octubre).",
+      "explicacion": "Tras el RDL 29/2026, el arrendamiento temporal (de 32 días a 12 meses) se ubica dentro del Título II y exige causa justificada y acreditable expresa cuya carga de la prueba recae sobre el arrendador. Sin causa, superando 12 meses sin causa o encadenando 2 o más contratos consecutivos entre las mismas partes y sobre la misma vivienda, pasa retroactivamente a ser vivienda habitual.",
+      "curiosidad": "Novedad estrella del temario 2026 de Cardós Elena: en el RDL 29/2026, dos temporales seguidos (≥2 contratos consecutivos) = vivienda habitual retroactivamente. ¡Y la prueba de la causa le toca al casero!"
+    },
+    {
+      "id": "E008",
+      "partido": "frente",
+      "bloque": 3,
+      "tema": "Medidas provisionales previas y coetáneas en familia",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "pregunta": "Un asesor del entorno de Mónica Garçía en Frente Estrecho interpone solicitud de medidas provisionales previas a la demanda de divorcio (art. 771 LEC). Su cónyuge pretende presentar contestación escrita cinco días antes de la comparecencia y, además, anuncia que al recibir la demanda principal volverá a solicitar nuevas medidas provisionales del art. 773 LEC. ¿Qué reglas procesales rigen?",
+      "opciones": [
+        "Las previas duran treinta días hábiles, ninguna medida provisional se contesta por escrito —todo es verbal en vista— y no caben nuevas tras el art. 771.",
+        "El cónyuge debe contestar por escrito en diez días hábiles, las medidas del art. 771 duran dos meses y luego puede pedir nuevas provisionales coetáneas.",
+        "Las medidas previas caducan en treinta días naturales, admiten contestación escrita facultativa y su auto resolutorio es apelable en veinte días.",
+        "Ambas partes pueden formular simultáneamente solicitudes independientes de medidas provisionales previas, acumulándose junto con la pensión compensatoria."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 771, 772 y 773 LEC.",
+      "explicacion": "Los apuntes de Romero Bella insisten en tres reglas fijas de examen: (1) las medidas provisionales previas del art. 771 LEC caducan si no se presenta la demanda en 30 días hábiles; (2) NINGUNA solicitud de medidas provisionales (ni 771 ni 773) se contesta por escrito, pues todo se alega verbalmente en la vista; y (3) resueltas unas previas del 771 no se conceden nuevas provisionales (el art. 772 solo permite revisarlas de oficio).",
+      "curiosidad": "Tres avisos literales de «PREGUNTA EXAMEN» en una sola jugada: 30 días HÁBILES (771), CERO contestación escrita en provisionales y NUNCA se repiten provisionales tras un 771."
+    },
+    {
+      "id": "E009",
+      "partido": "podiamos",
+      "bloque": 4,
+      "tema": "Impugnación de acuerdos sociales abusivos",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "pregunta": "En la mercantil que gestiona la célebre Taberna Garibaldi —financiada con sucesivos crowdfundings por Pablo Iglesías—, el bloque mayoritario acuerda una ampliación de capital innecesaria con el único fin de diluir a un socio minoritario próximo a Íñigo Errón que posee el 2% del capital, sin causar perjuicio directo al patrimonio social. ¿Puede este minoritario impugnar el acuerdo?",
+      "opciones": [
+        "No puede impugnarlo porque para atacar un acuerdo social en Junta General la Ley de Sociedades de Capital exige ostentar al menos el 5% del capital.",
+        "No prosperará la acción porque el art. 204 LSC solo sanciona acuerdos contrarios al interés social cuando acreditan un daño patrimonial directo a la sociedad.",
+        "Sí puede impugnarlo con su 2% en el plazo de caducidad de un año, pues el acuerdo abusivo de la mayoría lesiona el interés social aunque no dañe el patrimonio.",
+        "Sí puede impugnarlo sin sujeción a plazo alguno porque todo acuerdo que diluye la cuota de un socio minoritario vulnera el orden público societario."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 204.1, 205.1 y 206.1 LSC.",
+      "explicacion": "El art. 204.1 LSC establece expresamente que la lesión del interés social se produce también cuando el acuerdo, aun no causando daño al patrimonio social, se impone de manera abusiva por la mayoría (sin responder a una necesidad razonable de la sociedad y en interés propio con detrimento injustificado de los demás socios). La legitimación general es del 1% del capital (art. 206.1) y el plazo de caducidad es de 1 año (art. 205.1).",
+      "curiosidad": "Ni en la Taberna Garibaldi cuela diluir al disidente: memoriza los porcentajes estrella de la LSC → 1% para impugnar acuerdos (Junta o Consejo) y 5% para convocar Junta o pedir cuentas."
+    },
+    {
+      "id": "E010",
+      "partido": "psoe",
+      "bloque": 5,
+      "tema": "Incomparecencia de las partes en Audiencia Previa y Juicio Ordinario",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "trampa",
+      "pregunta": "En un juicio ordinario sobre un contrato de suministro de mascarillas vinculado a Ámalos y Koldito, llega el día señalado para el acto del juicio y no comparece ninguna de las dos partes ni sus procuradores —ambos andaban distraídos buscando cierto despacho en Badajoz—. A diferencia de lo que ocurre en la Audiencia Previa, ¿qué debe acordar el tribunal conforme al art. 432.2 LEC?",
+      "opciones": [
+        "Declarar sin más trámites el pleito visto para sentencia, a diferencia de la Audiencia Previa donde la incomparecencia bilateral provoca el sobreseimiento.",
+        "Dictar auto de sobreseimiento y archivo definitivo del proceso con imposición de costas por mitad, igual que en la incomparecencia en la Audiencia Previa.",
+        "Tener por desistido al demandante y condenarlo en costas salvo que el procurador justifique causa de fuerza mayor dentro de los cinco días siguientes.",
+        "Suspender obligatoriamente el acto del juicio y realizar un segundo y último señalamiento con apercibimiento de multa de 180 a 600 € a ambos letrados."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 414.3 y 432.2 LEC.",
+      "explicacion": "Es la trampa procesal más celebrada del Bloque 5: en la Audiencia Previa (art. 414.3 LEC), si no comparece ninguna parte se dicta auto de sobreseimiento y archivo; en cambio, en el acto del juicio ordinario (art. 432.2 LEC), si no comparece ninguna de las partes (la falta del procurador equivale a falta de la parte), el tribunal levanta acta y declara el pleito visto para sentencia.",
+      "curiosidad": "Trampa mortal de Litigación Civil: Audiencia Previa vacía = sobreseimiento (art. 414); Juicio Ordinario vacío = ¡visto para sentencia (art. 432.2)! No caigas en la confusión."
+    },
+    {
+      "id": "E011",
+      "partido": "fox",
+      "bloque": 1,
+      "tema": "Aval bancario a primer requerimiento y exceptio doli",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Para garantizar el pago a una productora audiovisual contratada en la campaña electoral de FOX —respaldada por financiación vinculada al banco húngaro cercano a Vítor Orbanito—, se otorga un aval bancario a primer requerimiento. Tras un plantón de última hora de Santiago Afascal similar al del pódcast de Jordi Salvaje, la productora ejecuta el aval y el banco rehúsa pagar alegando incumplimientos menores del contrato subyacente. ¿Es válida la negativa?",
+      "opciones": [
+        "Sí, porque toda garantía personal comparte el carácter accesorio de la fianza del art. 1822 CC y permite oponer las excepciones de la deuda garantizada.",
+        "Sí, porque el beneficiario de un aval a primer requerimiento debe probar previamente por sentencia firme el incumplimiento grave del obligado principal.",
+        "No, porque el aval a primer requerimiento impide al banco alegar ninguna excepción en absoluto, quedando excluido incluso el supuesto de fraude manifiesto.",
+        "No, porque es una garantía abstracta e independiente cuyo único límite es la exceptio doli por fraude o abuso manifiesto, cuya prueba incumbe al garante."
+      ],
+      "correcta": 3,
+      "baseLegal": "Art. 1255 CC; STS 10/06/2014 y STS 31/05/2023.",
+      "explicacion": "El aval a primer requerimiento es una garantía autónoma, abstracta e independiente de la relación subyacente (STS 31/05/2023): el garante debe pagar al simple requerimiento sin oponer excepciones del contrato principal ni exigir prueba del incumplimiento. Su único límite es la exceptio doli (fraude o abuso manifiesto del beneficiario), cuya carga probatoria pesa sobre el garante (STS 10/06/2014).",
+      "curiosidad": "Ni con plantón en The Wild Project se frena un aval a primer requerimiento: paga primero y discute después, salvo que el GARANTE pruebe fraude manifiesto (exceptio doli)."
+    },
+    {
+      "id": "E012",
+      "partido": "frente",
+      "bloque": 2,
+      "tema": "Desahucio por impago, gran tenedor y enervación administrativa (RDL 29/2026)",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "En una superilla de la Barcelona gestionada por Ada Colao, un propietario que solo tiene dos pisos demanda el desahucio por impago contra un inquilino en vulnerabilidad sin alternativa habitacional, pese a haberle enviado burofax fehaciente 45 días antes de demandar. Según los arts. 22.6 y 439.6 LEC (actualizados por el RDL 29/2026), ¿qué debe acompañar a la demanda y qué opción tiene la Administración?",
+      "opciones": [
+        "No precisa certificación registral si manifiesta no ser gran tenedor, y el requerimiento previo de 45 días impide también la enervación administrativa.",
+        "Debe aportar certificación registral acreditando que no es gran tenedor, y la Administración puede enervar en dos meses o subrogarse pese al burofax previo.",
+        "Al tener dos viviendas se presume gran tenedor en zona tensionada y la Administración dispone de seis meses prorrogables para consignar las rentas debidas.",
+        "Basta con indicar en la demanda si cabe enervación del inquilino, quedando suspendido el lanzamiento indefinidamente hasta que exista vivienda protegida."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 22.4, 22.6 y 439.6 LEC (reforma RDL 29/2026); art. 3.k Ley 12/2023.",
+      "explicacion": "El art. 439.6 LEC exige expresar si el demandante es gran tenedor y, si declara que NO lo es, resulta obligatorio adjuntar certificación registral que lo acredite. Además, el nuevo art. 22.6 LEC (RDL 29/2026) permite a la Administración enervar excepcionalmente en casos de vulnerabilidad sin alternativa habitacional pagando/consignando en 2 meses improrrogables o quedando subrogada como deudora sin lanzamiento, incluso si medió requerimiento previo.",
+      "curiosidad": "Doble trampa LAU 2026: si NO eres gran tenedor, ¡toca demostrarlo con certificación del Registro! Y la enervación administrativa del art. 22.6 LEC se salta incluso el burofax de los 30 días."
+    },
+    {
+      "id": "E013",
+      "partido": "podiamos",
+      "bloque": 3,
+      "tema": "Contador-partidor dativo y bienes excluidos de la herencia",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "pregunta": "Fallece intestado un simpatizante de Podíamos dejando tres hijos, varios pisos y un seguro de vida cuyo beneficiario designado es un amigo de Juan Carlos Monederos. Dos hijos —que suman el 60% del haber hereditario— quieren desbloquear la partición frente al tercero, que se ha pasado a Frente Estrecho y bloquea todo acuerdo. ¿Cómo opera el contador-partidor dativo y qué pasa con el seguro de vida?",
+      "opciones": [
+        "Pueden solicitarlo ante Notario o LAJ/Juez al sumar al menos el 50% del haber, precisando aprobación salvo confirmación unánime; el seguro no entra en el caudal.",
+        "El contador-partidor dativo solo cabe en sucesiones testadas y requiere el 75% del haber hereditario, mientras la indemnización del seguro sí integra el relictum.",
+        "Pueden nombrarlo directamente los herederos que sumen más del 50% en documento privado sin intervención notarial, incluyendo el seguro de vida en el inventario.",
+        "El contador-partidor dativo está facultado para pagar libremente todas las deudas y repartir el capital del seguro de vida sin precisar aprobación posterior."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 1057.2 CC; arts. 91–92 LJV; art. 88 LCS.",
+      "explicacion": "El contador-partidor dativo (art. 1057.2 CC) procede tanto en sucesión testada como intestada mediante jurisdicción voluntaria (Notario o LAJ/Juez) a petición de herederos y legatarios que representen al menos el 50% del haber hereditario, requiriendo aprobación judicial o notarial salvo confirmación expresa de todos los herederos y legatarios. Por su parte, el capital del seguro de vida queda excluido del caudal hereditario porque nace ex novo a favor del beneficiario.",
+      "curiosidad": "Truco Duyos para sucesiones: el seguro de vida vuela directo al beneficiario (nace ex novo, fuera del caudal relicto), y con ≥50% del haber puedes pedir contador-partidor dativo para romper el bloqueo."
+    },
+    {
+      "id": "E014",
+      "partido": "psoe",
+      "bloque": 4,
+      "tema": "Modificaciones estructurales (RDL 5/2023): segregación y publicidad",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "pregunta": "Tras el sonado rescate público de 53 millones de euros a la aerolínea Plus Ultra defendido en tertulias por José Luis Rodríguez Joyero, una sociedad matriz decide traspasar en bloque una unidad económica de vuelos chárter a una sociedad beneficiaria recibiendo la propia sociedad transmitente —y no sus socios— las participaciones de la beneficiaria. Conforme al RDL 5/2023, ¿qué operación es y qué publicidad exige?",
+      "opciones": [
+        "Es una cesión global de activo y pasivo porque se transmite una unidad económica completa, exigiéndose publicidad quince días antes y paralización por acreedores.",
+        "Es una escisión parcial del art. 60 RDL 5/2023, que permite pagar hasta un 25% en dinero y exige observaciones previas hasta diez días antes de la junta.",
+        "Es una segregación (art. 61 RDL 5/2023) —la cesión global prohíbe pagar en acciones—, con publicidad un mes antes y observaciones hasta cinco días laborables antes.",
+        "Es una fusión impropia por absorción inversa que surte eficacia definitiva desde la fecha del acuerdo de la Junta General, antes de su inscripción en el Registro."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 7, 61 y 72–79 del Real Decreto-ley 5/2023, de 28 de junio.",
+      "explicacion": "En la segregación (art. 61 RDL 5/2023), una sociedad traspasa en bloque una o varias partes de su patrimonio que formen una unidad económica a otra sociedad, recibiendo a cambio acciones, participaciones o cuotas la propia sociedad segregada (no sus socios, como en la escisión parcial; y en la cesión global la contraprestación NO puede consistir en acciones/participaciones del cesionario). La publicidad se realiza 1 mes antes de la junta, cabiendo observaciones hasta 5 días laborables antes (art. 7).",
+      "curiosidad": "Regla mnemotécnica infalible del RDL 5/2023: Escisión parcial → acciones para los SOCIOS; Segregación → acciones para la SOCIEDAD; Cesión global → NUNCA acciones del cesionario."
+    },
+    {
+      "id": "E015",
+      "partido": "pp",
+      "bloque": 5,
+      "tema": "Aportación de periciales anunciadas y resoluciones judiciales decisivas",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "examen",
+      "pregunta": "En un juicio ordinario impulsado por Carlos Mazacote contra el restaurante valenciano El Ventorro a cuenta de la factura de una sobremesa interminable, su abogado anuncia en la demanda un dictamen pericial económico que aún no está concluido; además, ya celebrado el juicio y corriendo el plazo para dictar sentencia, se notifica una resolución administrativa firme decisiva para el pleito. ¿Cómo rige la aportación de ambos documentos?",
+      "opciones": [
+        "El dictamen anunciado debe aportarse treinta días después de la demanda y, cerrado el juicio, queda vedada la aportación de cualquier resolución administrativa.",
+        "El dictamen anunciado puede presentarse libremente en el acto de la Audiencia Previa, pero la resolución administrativa solo cabe mediante diligencias finales.",
+        "El dictamen anunciado debe aportarse con veinte días de antelación al juicio oral y la resolución administrativa exige iniciar un incidente de hechos nuevos.",
+        "El dictamen anunciado debe aportarse al menos cinco días antes de la Audiencia Previa, y la resolución decisiva cabe incluso dentro del plazo para dictar sentencia."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 265, 271.2 y 337.1 LEC.",
+      "explicacion": "Conforme al art. 337.1 LEC, los dictámenes periciales anunciados en la demanda o contestación deben aportarse en cuanto se disponga de ellos y, en todo caso, 5 días antes de la Audiencia Previa en el juicio ordinario (o en 30 días en el juicio verbal). Por su parte, el art. 271.2 LEC permite excepcionalmente aportar sentencias o resoluciones judiciales o administrativas decisivas incluso dentro del plazo previsto para dictar sentencia.",
+      "curiosidad": "Aunque en El Ventorro las horas pasen volando, en la LEC los plazos son sagrados: pericial anunciada = 5 días antes de la AP (Ordinario) / 30 días (Verbal), y resoluciones decisivas del 271.2 = ¡hasta en plazo de sentencia!"
+    },
+    {
+      "id": "E016",
+      "partido": "frente",
+      "bloque": 1,
+      "tema": "Viviendas de uso turístico en LPH y voto presunto del ausente",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "En una finca del Eixample barcelonés gobernado durante años por Ada Colao, la Junta de Propietarios vota una propuesta para prohibir las viviendas de uso turístico y aplicar un recargo del 20% en gastos comunes. En la reunión no se alcanza la mayoría exigida y el acuerdo resulta rechazado en sala, pero la presidenta pretende notificar el acta para sumar como votos favorables a los ausentes que callen treinta días. ¿Es conforme a la LPH?",
+      "opciones": [
+        "Sí, porque la prohibición de pisos turísticos exige mayoría simple de presentes y el silencio del ausente siempre se computa a favor de prohibirlos.",
+        "No, porque el art. 17.12 LPH exige tres quintos del total sin retroactividad y el voto presunto del ausente solo opera si la Junta aprobó el acuerdo, nunca si lo rechazó.",
+        "No, porque prohibir viviendas turísticas exige unanimidad absoluta del título constitutivo y el recargo de gastos comunes tiene un tope legal del diez por ciento.",
+        "Sí, porque el voto presunto del ausente del art. 17.8 LPH permite convertir cualquier propuesta rechazada en aprobada si transcurren treinta días hábiles sin quejas."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 17.8 y 17.12 de la Ley de Propiedad Horizontal (LPH).",
+      "explicacion": "El art. 17.12 LPH exige mayoría cualificada de 3/5 del total de propietarios y cuotas para aprobar, limitar, condicionar o prohibir viviendas de uso turístico o fijar recargos de hasta el 20% en gastos comunes (sin efectos retroactivos). Sin embargo, el voto presunto del ausente de 30 días naturales (art. 17.8 LPH) SOLO opera para alcanzar la doble mayoría cuando la Junta adoptó inicialmente el acuerdo, jamás cuando lo rechazó.",
+      "curiosidad": "Trampa finísima de Cardós Elena: el voto presunto del ausente (30 días naturales) solo suma si el acuerdo SALIÓ ADELANTE en Junta; si la Junta dijo NO, los ausentes no resucitan la propuesta."
+    },
+    {
+      "id": "E017",
+      "partido": "podiamos",
+      "bloque": 2,
+      "tema": "LCGC y TRLGDCU: contratos B2B frente a B2C y concepto de consumidor",
+      "profesor": "Alberto Miguel Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "En el entorno del célebre chalet de Galapagar de Pablo Iglesías e Irene Monedero se firman dos contratos de adhesión con cláusulas predispuestas: el primero lo suscribe la Comunidad de Propietarios de la urbanización para el mantenimiento de jardines, y el segundo lo firma una sociedad limitada audiovisual para financiar su nuevo pódcast político. ¿Qué régimen de control se aplica a cada uno según la doctrina UV?",
+      "opciones": [
+        "A la Comunidad de Propietarios —consumidora sin ánimo de lucro— se aplica LCGC y TRLGDCU con triple control; a la sociedad mercantil B2B solo la LCGC.",
+        "A ninguno de los dos contratos se aplica el TRLGDCU porque tanto las comunidades de propietarios como las sociedades limitadas carecen de condición de persona física.",
+        "A ambos contratos se aplica el control de transparencia material y abusividad del TRLGDCU siempre que las cláusulas estén redactadas en letra inferior a tres milímetros.",
+        "A la sociedad mercantil se aplica el TRLGDCU por ser una pyme adherente, mientras la Comunidad de Propietarios se rige únicamente por el Código Civil."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 1, 5 y 7 LCGC 7/1998; arts. 3, 80 y 82–90 TRLGDCU; STS 194/2014.",
+      "explicacion": "Pregunta clásica de Alberto Primo: el art. 3 TRLGDCU incluye como consumidores a las personas jurídicas y entidades sin personalidad jurídica que actúan sin ánimo de lucro en un ámbito ajeno a una actividad comercial o empresarial (como las Comunidades de Propietarios, STS 194/2014), aplicándoseles LCGC + TRLGDCU (incorporación, transparencia material y abusividad). En cambio, en contratos B2B entre empresarios solo rige el control de incorporación de la LCGC.",
+      "curiosidad": "Fija este esquema de Alberto Primo: Comunidad de Propietarios = CONSUMIDORA (sin ánimo de lucro → triple control); Empresario/SL en contrato B2B = SOLO LCGC (incorporación, nunca abusividad TRLGDCU)."
+    },
+    {
+      "id": "E018",
+      "partido": "psoe",
+      "bloque": 3,
+      "tema": "Liquidación de gananciales: disolución, bienes privativos, fiscalidad y lesión",
+      "profesor": "Palmira Trelis Martín",
+      "dificultad": "examen",
+      "pregunta": "Un antiguo gestor de ayudas vinculado a los ERE de Andalucía de la etapa de Llaves y Grinán lleva año y medio separado de hecho de su cónyuge sin resolución judicial, momento en el que cobra una indemnización por un esguince cervical de tráfico. Posteriormente liquidan la sociedad de gananciales y denuncia una lesión del 30% en su lote. ¿Qué afirmación sintetiza correctamente el régimen aplicable?",
+      "opciones": [
+        "La separación de hecho superior a un año disuelve automáticamente gananciales, la indemnización es ganancial y la liquidación no exige autoliquidación de ITPAJD.",
+        "La indemnización por daños personales es ganancial por cobrarse vigente el matrimonio y la partición ganancial es inatacable salvo nulidad absoluta por dolo.",
+        "La separación de hecho disuelve de pleno derecho el régimen económico, el ITPAJD no está sujeto y la acción rescisoria exige una lesión superior al cincuenta por ciento.",
+        "La separación de hecho de más de un año no disuelve automáticamente, la indemnización es privativa, el ITPAJD exige autoliquidación exenta y cabe rescisión por lesión >1/4."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 1346.6º, 1393.3º, 1410 y 1074 CC; STS 14/02/2000.",
+      "explicacion": "La separación de hecho superior a 1 año NO disuelve de pleno derecho los gananciales, sino que requiere resolución judicial a instancia de parte (art. 1393.3º CC; STS 14/02/2000). La indemnización por daños a la persona es privativa (art. 1346.6º CC), la liquidación ganancial está exenta de ITPAJD pero SÍ obliga a presentar autoliquidación, y cabe rescisión por lesión en más de la cuarta parte (arts. 1410 y 1074 CC).",
+      "curiosidad": "Cuatro golazos de Palmira Trelis en una sola pregunta: separación de hecho ≠ disolución automática; esguince = privativo; ITPAJD = exenta PERO se autoliquida; lesión > 1/4 = rescisión."
+    },
+    {
+      "id": "E019",
+      "partido": "pp",
+      "bloque": 4,
+      "tema": "Sociedad devenida irregular y cierre registral por cuentas anuales",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "pregunta": "El viejo compañero de travesías veraniegas en yate de Alberto Núñez Frijol —el célebre Marcial Doradito— constituye por escritura pública una SL náutica en enero y deja transcurrir catorce meses sin solicitar su inscripción en el Registro Mercantil; entretanto, su otra SL ya inscrita lleva quince meses sin depositar las cuentas anuales. ¿Qué consecuencias jurídicas sufre cada sociedad?",
+      "opciones": [
+        "La primera sigue como sociedad en formación sin responsabilidad personal de los socios, y la segunda sufre disolución automática de pleno derecho por el registrador.",
+        "La primera pasa a regirse como comunidad de bienes sin capacidad procesal, y la segunda queda bloqueada incluso para inscribir el cese de sus administradores.",
+        "La primera deviene sociedad irregular respondiendo los socios solidaria e ilimitadamente como en la colectiva, y la segunda sufre cierre registral con excepciones tasadas.",
+        "Ambas sociedades incurren en causa de nulidad del art. 56 LSC, debiendo el Instituto de Contabilidad y Auditoría de Cuentas cancelar inmediatamente su NIF."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 39, 40 y 282 LSC; art. 127 CCom.",
+      "explicacion": "Transcurrido un año desde el otorgamiento de la escritura sin solicitar la inscripción, la sociedad deviene irregular (art. 39 LSC) y, si tiene objeto mercantil, se le aplican las normas de la sociedad colectiva, respondiendo los socios personal, solidaria e ilimitadamente (art. 127 CCom). En cuanto a la sociedad inscrita, transcurrido 1 año desde el cierre sin depositar cuentas opera el cierre registral (art. 282 LSC), salvo excepciones tasadas como cese de administradores, revocación de poderes, disolución o mandatos judiciales.",
+      "curiosidad": "Navegar sin papeles acaba mal en el Registro Mercantil: más de 1 año sin inscribir = sociedad irregular (responsabilidad ilimitada); más de 1 año sin cuentas = cierre registral (aunque siempre dejan inscribir el cese del administrador)."
+    },
+    {
+      "id": "E020",
+      "partido": "fox",
+      "bloque": 5,
+      "tema": "MASC (LO 1/2025): oferta vinculante confidencial y excepciones",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "pregunta": "Tras el escándalo de la recaudación de fondos para la DANA de Valencia por la asociación juvenil Rebuelta y la filtración de sus audios internos, un donante envía una oferta vinculante confidencial reclamando 4.500 € mientras otro perjudicado pide medidas cautelares previas para bloquear las cuentas bancarias antes de demandar. Conforme a la LO 1/2025, ¿qué régimen se aplica a cada actuación?",
+      "opciones": [
+        "La oferta vinculante confidencial nunca precisa abogado sea cual sea la cuantía, pero las medidas cautelares previas exigen acreditar MASC previo bajo sanción de inadmisión.",
+        "La oferta vinculante mayor de 2.000 € exige abogado —fallida en treinta días naturales sin respuesta— y las medidas cautelares previas están exceptuadas de MASC.",
+        "Ambos trámites exigen intervención preceptiva de mediador inscrito durante un mínimo de tres meses antes de acudir a la Sección Civil del Tribunal de Instancia.",
+        "La oferta vinculante confidencial puede aportarse íntegramente con la demanda para probar mala fe y suspende durante dos años la prescripción de la acción."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 5, 7 y 17 de la Ley Orgánica 1/2025, de 2 de enero.",
+      "explicacion": "Conforme a la LO 1/2025 (en vigor desde el 3 de abril de 2025), la oferta vinculante confidencial exige intervención preceptiva de abogado cuando la cuantía supera los 2.000 € y se considera terminada sin acuerdo si transcurren 30 días naturales sin respuesta escrita. Por su parte, las medidas cautelares previas están expresamente exceptuadas del requisito de procedibilidad MASC (art. 5.3 LO 1/2025).",
+      "curiosidad": "Regla de oro LO 1/2025 para el examen UV: umbral de 2.000 € → abogado obligatorio en oferta vinculante confidencial (igual que la postulación en verbal). Y cautelares previas, ejecutivas y diligencias preliminares = ¡EXENTAS de MASC!"
+    },
+    {
+      "id": "E021",
+      "partido": "podiamos",
+      "bloque": 1,
+      "tema": "Vencimiento anticipado LCCI y reparto de gastos hipotecarios",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Al revisar la hipoteca a treinta años firmada para adquirir el famoso chalet de Galapagar por Pablo Iglesías e Irene Monedero bajo la vigencia de la Ley 5/2019 (LCCI), se consulta qué incumplimiento habilita el vencimiento anticipado en el décimo año del préstamo y a quién corresponden los gastos de formalización hipotecaria. ¿Qué respuesta es jurídicamente exacta?",
+      "opciones": [
+        "En la primera mitad exige impago del 3% del capital o doce cuotas más requerimiento previo de un mes; el banco paga notaría, registro, gestoría e IAJD y el cliente la tasación.",
+        "En la primera mitad basta el impago de tres cuotas mensuales con requerimiento de quince días; el consumidor asume notaría, tasación e IAJD y el banco solo el registro.",
+        "En cualquier tramo del préstamo exige el 7% del capital o quince cuotas impagadas tras burofax de dos meses; todos los gastos notariales y registrales se dividen al 50%.",
+        "En la primera mitad exige el 5% del capital o diez cuotas vencidas sin requerimiento previo; el banco soporta íntegramente todos los gastos incluida la tasación y copias."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 24 Ley 5/2019 (LCCI), art. 129 bis LH y RDL 17/2018.",
+      "explicacion": "El art. 24 LCCI y el art. 129 bis LH fijan un régimen imperativo para préstamos inmobiliarios residenciales a personas físicas: mora + requerimiento previo concediendo al menos 1 mes + impago en la 1ª mitad del 3% del capital concedido o 12 cuotas (7% o 15 cuotas en la 2ª mitad). Desde 2019/RDL 17/2018, el banco asume notaría, registro, gestoría e IAJD, mientras el consumidor paga la tasación y las copias que solicite.",
+      "curiosidad": "Para no mezclar los números del vencimiento anticipado (art. 24 LCCI): 1ª mitad = 3% o 12 cuotas; 2ª mitad = 7% o 15 cuotas; requerimiento = 1 mes. Y en gastos, el consumidor solo paga tasación y sus copias."
+    },
+    {
+      "id": "E022",
+      "partido": "psoe",
+      "bloque": 2,
+      "tema": "Arrendamiento para uso distinto: cesión e indemnización por clientela",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "David Sanches encuentra al fin un local en Badajoz arrendado para uso distinto de vivienda —sin cláusula prohibitiva de cesión— donde explota durante seis años una tienda de partituras abierta al público. Si decide ceder el contrato a un tercero y, alternativamente, si al extinguirse el plazo reclama indemnización por clientela, ¿qué prevén los arts. 32 y 34 LAU?",
+      "opciones": [
+        "La cesión exige consentimiento escrito del arrendador como en vivienda habitual, y la indemnización por clientela nace automáticamente al superar tres años de contrato.",
+        "Puede ceder sin consentimiento notificándolo en dos meses con subida de renta del diez por ciento, y la indemnización exige comunicar renovación con dos meses de antelación.",
+        "Puede ceder sin consentimiento notificándolo en un mes —pudiendo el casero subir la renta un 20%—; la indemnización exige venta al público ≥5 años y aviso ≥4 meses para renovar ≥5 años.",
+        "El arrendador puede resolver automáticamente el contrato ante cualquier cesión de local, y la indemnización por clientela solo rige en locales situados en zonas tensionadas."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 32 y 34 de la Ley de Arrendamientos Urbanos (LAU 29/1994).",
+      "explicacion": "En arrendamientos para uso distinto de vivienda (Título III), salvo pacto en contra, el arrendatario puede ceder o subarrendar sin consentimiento del arrendador notificándolo en 1 mes; el arrendador tiene derecho a elevar la renta un 10% en subarriendo parcial y un 20% en cesión o subarriendo total (art. 32 LAU). La indemnización por clientela (art. 34 LAU) exige actividad comercial de venta al público durante los últimos 5 años y manifestar con 4 meses de antelación voluntad de renovar por mínimo 5 años más a renta de mercado.",
+      "curiosidad": "Regla fácil para el Título III LAU: 10% subarriendo parcial / 20% cesión o total (aviso 1 mes). Clientela = la triple cifra 5–4–5 (5 años abierto, aviso 4 meses antes, renovar 5 años)."
+    },
+    {
+      "id": "E023",
+      "partido": "pp",
+      "bloque": 3,
+      "tema": "Pensión compensatoria, art. 1438 CC y ejecutabilidad pese a apelación",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "pregunta": "En el divorcio contencioso de un veterano estratega de José María Azar —que aún insiste en haber visto armas de destrucción masiva tras la foto de las Azores—, casado en separación de bienes, su esposa reclama conjuntamente pensión compensatoria e indemnización del art. 1438 CC por dieciocho años de dedicación exclusiva al hogar. Concedidas ambas en sentencia, él apela para suspender el pago. ¿Qué regla es exacta?",
+      "opciones": [
+        "Ambas prestaciones son incompatibles entre sí debiendo elegirse una sola en la demanda, y la apelación suspende el pago de la compensatoria hasta que resuelva la Audiencia.",
+        "Son compatibles en separación de bienes —el art. 1438 CC solo cabe en este régimen, nunca en gananciales— y el recurso de apelación no suspende la ejecución de las medidas.",
+        "La indemnización del art. 1438 CC exige acreditar hijos menores y enriquecimiento del otro cónyuge, pudiendo concederse de oficio aunque no la solicite la parte interesada.",
+        "La pensión compensatoria solo procede en régimen de sociedad de gananciales y el plazo para interponer el recurso de apelación es de diez días hábiles desde la sentencia."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 97 y 1438 CC; art. 774.5 LEC.",
+      "explicacion": "La pensión compensatoria (art. 97 CC, justicia rogada) cabe en cualquier régimen económico y es plenamente compatible con la indemnización por trabajo para la casa del art. 1438 CC, la cual SOLO procede en régimen de separación de bienes (nunca en gananciales) y no exige hijos ni probar enriquecimiento. Además, conforme al art. 774.5 LEC, los recursos contra las medidas definitivas no suspenden su eficacia ni su ejecución inmediata.",
+      "curiosidad": "Tres «PREGUNTA EXAMEN» literales de Romero Bella: 97 CC vale en cualquier régimen; 1438 CC SOLO en separación de bienes; y apelar en familia NO congela la ejecución (art. 774.5 LEC)."
+    },
+    {
+      "id": "E024",
+      "partido": "fox",
+      "bloque": 4,
+      "tema": "Junta General de SA: complemento de convocatoria, quórum y mayorías",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "pregunta": "Un grupo de inversores entusiastas de Donald Trampa y de FOX constituye una Sociedad Anónima de medios de comunicación en España. Un accionista con el 6% del capital solicita en plazo un complemento de convocatoria y, reunida la Junta en segunda convocatoria con asistencia del 35% del capital con derecho a voto, se somete a votación una modificación de estatutos. ¿Cuál es el régimen exacto en la SA?",
+      "opciones": [
+        "El complemento de convocatoria es común a SA y SRL para socios con el 1% del capital, y en segunda convocatoria basta mayoría simple de los asistentes para modificar estatutos.",
+        "El complemento solo corresponde a socios con el 10% del capital en la SA, y para modificar estatutos en segunda convocatoria se exige un quórum mínimo del 50% del capital.",
+        "La modificación de estatutos en SA exige siempre el voto favorable de más de la mitad del capital social total, resultando irrelevante si la junta es en primera o segunda convocatoria.",
+        "El complemento de convocatoria es exclusivo de la SA para socios con ≥5% en cinco días —su omisión anula la junta— y con quórum del 25% al 50% en segunda exige dos tercios de presentes."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 172, 194 y 201.2 LSC.",
+      "explicacion": "El derecho al complemento de convocatoria (art. 172 LSC) existe únicamente en la SA para accionistas con al menos el 5% del capital (plazo de 5 días desde la publicación; su omisión causa la nulidad de la junta). Para modificar estatutos en SA, el art. 194 exige quórum del 50% en 1ª convocatoria y del 25% en 2ª; si en 2ª convocatoria concurre entre el 25% y el 50%, el art. 201.2 LSC exige mayoría reforzada de 2/3 del capital presente o representado.",
+      "curiosidad": "Cuadro maestro de JLLG que vale oro en Mercantil: SA en 2ª convocatoria para estatutos con 25%–50% de quórum = ¡2/3 de presentes! Y el complemento de convocatoria (5%) es exclusivo de la SA."
+    },
+    {
+      "id": "E025",
+      "partido": "frente",
+      "bloque": 5,
+      "tema": "Juicio Verbal tras LO 1/2025: prueba escrita e incomparecencia",
+      "profesor": "Rosa Sendra Morera / Pilar Colomer Garrido",
+      "dificultad": "examen",
+      "pregunta": "Una asociación activista subvencionada por el antiguo equipo municipal de Ada Colao reclama 6.000 € en juicio verbal contra un contratista de superillas. Tras contestar el demandado en diez días planteando excepciones procesales, el LAJ dicta diligencia de ordenación aplicando el nuevo art. 438.8 LEC (LO 1/2025). ¿Qué plazos concede y qué ocurre si luego se celebra vista y no acude el demandante?",
+      "opciones": [
+        "Concede cinco días comunes para proponer prueba, cinco al actor para alegar sobre excepciones procesales y tres para impugnar; si falta el actor a la vista, desistimiento salvo oposición del demandado.",
+        "Concede diez días comunes para proponer prueba y cinco días para impugnarla; si falta el demandante a la vista, el pleito queda automáticamente visto para sentencia sin oír al demandado.",
+        "En el juicio verbal la prueba sigue proponiéndose exclusivamente de forma oral en el acto de la vista sin trámite escrito previo, y la incomparecencia del actor obliga a suspenderla.",
+        "Concede cinco días al demandante para contestar excepciones y quince días para anunciar periciales; si falta el actor a la vista, se dicta sentencia desestimatoria con efectos de cosa juzgada."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 438.8 y 442.1 LEC (reforma LO 1/2025).",
+      "explicacion": "Tras la reforma del juicio verbal por la LO 1/2025 (art. 438.8 LEC), contestada la demanda el LAJ dicta DIOR dando 5 días comunes a las partes para proponer prueba (citaciones, art. 381), 5 días al actor para alegaciones a excepciones procesales y 3 días para impugnar, resolviendo después el juez por auto sobre excepciones, prueba y pertinencia de vista. Si se celebra vista y no comparece el demandante (art. 442.1 LEC), se le tiene por desistido salvo que el demandado alegue interés legítimo en continuar.",
+      "curiosidad": "Reforma fresca de la LO 1/2025 en el Juicio Verbal: la secuencia mágica es 10 (contestar) → 5 (prueba y alegaciones excepciones) → 3 (impugnar). ¡Y si el actor hace bomba de humo en la vista verbal, desistimiento!"
+    },
+    {
+      "id": "E026",
+      "partido": "psoe",
+      "bloque": 1,
+      "tema": "Anulabilidad por excepción y acción rescisoria pauliana",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Leire Díaz («la fontanera»), enredada en unos audios grabados en Dubái, contesta a una demanda civil de reclamación de honorarios alegando error esencial y dolo únicamente como excepción material sin formular reconvención expresa; simultáneamente, el acreedor descubre que acaba de donar su único piso a un pariente quedando insolvente. ¿Qué regla resulta aplicable a ambas figuras?",
+      "opciones": [
+        "La anulabilidad por error puede estimarse por mera excepción material en la contestación, mientras la donación exige probar complicidad fraudulenta del donatario.",
+        "Tanto la anulabilidad como la rescisión son imprescriptibles cuando media dolo grave, pudiendo el juez apreciar ambas de oficio sin necesidad de petición de parte.",
+        "La acción pauliana es principal y puede ejercitarse aunque existan otros bienes embargables, teniendo un plazo de prescripción interrumpible de cinco años.",
+        "La anulabilidad tiene caducidad de cuatro años y no cabe por mera excepción —exige demanda o reconvención—, y la donación en fraude se presume fraudulenta iuris et de iure."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 1294, 1297.I, 1299 y 1301 CC; STS 23/03/2018.",
+      "explicacion": "A diferencia de la nulidad absoluta (que sí cabe como excepción reconvencional del art. 408.2 LEC y es apreciable de oficio), la anulabilidad exige demanda o reconvención expresa y NO puede hacerse valer por mera excepción (STS 23/03/2018), con plazo de caducidad de 4 años (art. 1301 CC). Por su parte, la acción rescisoria por fraude de acreedores (pauliana) es subsidiaria (art. 1294 CC), caduca a los 4 años (art. 1299 CC) y presume el fraude iuris et de iure en enajenaciones a título gratuito (art. 1297.I CC).",
+      "curiosidad": "Distinción clave de la Sesión 15 de Cardós: Nulidad = vale por excepción (408 LEC) e imprescriptible; Anulabilidad = NUNCA por mera excepción (STS 23/03/2018) y 4 años de caducidad."
+    },
+    {
+      "id": "E027",
+      "partido": "pp",
+      "bloque": 2,
+      "tema": "Permuta de solar por obra futura y garantías del cedente",
+      "profesor": "Alberto Miguel Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "Una promotora vinculada al antiguo entorno urbanístico de Eduardo Zarpana recibe un solar en Valencia mediante permuta obligándose a entregar cuatro pisos del futuro edificio. Antes de construirse la obra, un banco embarga el solar por deudas de la promotora y el antiguo propietario del solar pretende interponer tercería de dominio sobre los pisos futuros. ¿Qué sostiene el Tribunal Supremo y qué garantía recomiendan los apuntes UV?",
+      "opciones": [
+        "El cedente adquiere desde la firma un derecho real pleno sobre los pisos futuros que le permite triunfar en tercería de dominio, siendo la condición resolutoria la mejor garantía.",
+        "El contrato de permuta de solar por obra futura es nulo por indeterminación del objeto conforme al art. 1273 CC, bastando pactar una simple cláusula de reserva de dominio.",
+        "Según el TS no cabe derecho real sobre cosa inexistente —el cedente solo tiene derecho de crédito y no cabe tercería de dominio—; la garantía óptima es el aval a primer requerimiento.",
+        "El art. 13 del Reglamento Hipotecario garantiza íntegramente el dominio inmediato del cedente sobre los pisos futuros sin obstaculizar nunca la financiación bancaria del promotor."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 1538–1541 CC; STS 15/06/1992 y STS 31/01/2001.",
+      "explicacion": "La doctrina mayoritaria del Tribunal Supremo (STS 15/06/1992) sostiene que no cabe derecho real sobre cosa futura inexistente: hasta la construcción y entrega de los pisos, el cedente del solar solo ostenta un derecho de crédito y NO puede ejercitar tercería de dominio ni acción reivindicatoria frente a embargos del promotor (además, la STS 31/01/2001 anuló parcialmente el art. 13 RH). Como reserva de dominio y condición resolutoria bloquean el préstamo promotor, Primo recomienda exigir aval bancario a primer requerimiento.",
+      "curiosidad": "Resumen quirúrgico de Alberto Primo para permuta de solar por obra futura: sin edificio = solo derecho de crédito (adiós tercería de dominio); solución ganadora = aval a primer requerimiento."
+    },
+    {
+      "id": "E028",
+      "partido": "fox",
+      "bloque": 3,
+      "tema": "Cálculo de la legítima (art. 818 CC) y valoración en colación",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "pregunta": "Un empresario simpatizante de FOX y fervoroso admirador de la geopolítica de Netanyaju fallece dejando tres hijos, bienes relictos por valor de 600.000 €, deudas hereditarias de 100.000 € y un piso donado hace diez años a su primogénito —que valía 80.000 € al donarse y vale 120.000 € al tiempo de la partición—. ¿Cómo se fija la base para calcular la legítima y a qué momento se valora la donación colacionable?",
+      "opciones": [
+        "Se calcula como relictum menos deudas más donatum —incluyendo todas las donaciones, colacionables o no— y el bien donado se valora al momento de la partición.",
+        "Se calcula sumando únicamente el relictum y las donaciones declaradas colacionables sin descontar deudas, valorando el piso al precio que tenía al realizarse la donación.",
+        "Las donaciones efectuadas hace más de cinco años quedan excluidas de la computación legitimaria y el piso se valora en todo caso al valor catastral de fallecimiento.",
+        "La legítima de los descendientes equivale únicamente a un tercio del relictum bruto y puede gravarse libremente por el testador con cualquier condición suspensiva."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 808, 818 y 1045 del Código Civil.",
+      "explicacion": "Conforme al art. 818 CC, para fijar la legítima se atiende al valor de los bienes que quedaren a la muerte del testador, con deducción de las deudas y cargas (relictum neto), agregándose el de las donaciones colacionables —entendidas doctrinal y jurisprudencialmente como TODAS las donaciones, colacionables o no— (Relictum − Deudas + Donatum). En la colación, el art. 1045 CC ordena valorar los bienes al momento en que se evalúen los bienes hereditarios (momento de la partición).",
+      "curiosidad": "Fórmula tatuada del Cuaderno Particional (Duyos): Base legítima = Relictum − Deudas + Donatum (TODAS las donaciones). Y en colación (art. 1045 CC), el precio que manda es el del momento de la PARTICIÓN."
+    },
+    {
+      "id": "E029",
+      "partido": "frente",
+      "bloque": 4,
+      "tema": "Pactos parasociales: eficacia y competencia judicial",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "pregunta": "Yolanda Días y Mónica Garçía suscriben un pacto parasocial reservado en una sociedad editorial de Frente Estrecho —donde existen además otros dos socios no firmantes— obligándose a votar unidas el nombramiento de administradores. Incumplido el pacto en Junta General, una de ellas impugna el acuerdo social invocando únicamente dicha infracción y pretende acumular la reclamación del pacto en el mismo juzgado. ¿Cuál es la regla correcta?",
+      "opciones": [
+        "El pacto parasocial vincula automáticamente a la sociedad desde que se eleva a escritura pública y tanto el pacto como el acuerdo social son competencia del Juzgado de lo Mercantil.",
+        "El pacto es inoponible a la sociedad —su mera infracción no basta por sí sola para anular el acuerdo social—; el pacto se litiga en 1ª Instancia y el acuerdo social en lo Mercantil.",
+        "Todo pacto parasocial sobre sentido del voto es nulo de pleno derecho por vulnerar el art. 29 LSC, no generando siquiera responsabilidad por daños entre los firmantes.",
+        "Al ser dos socias mayoritarias, el pacto desplaza a los estatutos inscritos y permite anular el acuerdo en el Juzgado de 1ª Instancia sin necesidad de lesionar el interés social."
+      ],
+      "correcta": 1,
+      "baseLegal": "Art. 29 LSC; arts. 1091 y 1255 CC; STS 103/2016, de 25 de febrero.",
+      "explicacion": "Los pactos parasociales son válidos entre los firmantes (arts. 1091 y 1255 CC) pero inoponibles frente a la sociedad (art. 29 LSC). Según la STS 103/2016, la mera infracción de un pacto parasocial no basta por sí sola para anular un acuerdo social (salvo vulneración legal/estatutaria o lesión del interés social). Además, la competencia judicial se divide: los litigios sobre el pacto parasocial van al Juzgado de 1ª Instancia y la impugnación del acuerdo social al Juzgado de lo Mercantil.",
+      "curiosidad": "Como las coaliciones que se rompen cada martes, los pactos parasociales solo obligan entre firmantes (art. 29 LSC): pleito por el pacto → 1ª Instancia; pleito por el acuerdo de Junta → Mercantil."
+    },
+    {
+      "id": "E030",
+      "partido": "podiamos",
+      "bloque": 5,
+      "tema": "Medidas cautelares inaudita parte y caución sustitutoria",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "pregunta": "Tras la dimisión fulminante de Íñigo Errón por el choque entre su discurso feminista y las denuncias contra él, una entidad demandante en un pleito civil de responsabilidad patrimonial solicita medidas cautelares inaudita parte acreditando urgencia y periculum in mora; acordadas por el juez, el demandado quiere oponerse y, subsidiariamente, ofrecer caución sustitutoria. ¿Qué plazos y recursos se aplican?",
+      "opciones": [
+        "El demandado dispone de diez días para oponerse, el auto que decide las medidas cautelares suspende su ejecución si se apela y la caución sustitutoria admite recurso de apelación.",
+        "El tribunal puede acordar las medidas cautelares de oficio si advierte urgencia, la oposición del demandado tiene un plazo de cinco días y el auto resolutorio es irrecurrible.",
+        "Las medidas cautelares inaudita parte solo caben tras contestarse la demanda principal y la resolución sobre caución sustitutoria admite recurso de reposición y posterior apelación.",
+        "El demandado dispone de veinte días para oponerse a la medida inaudita parte, el auto cautelar es apelable sin efecto suspensivo y la decisión sobre caución sustitutoria es irrecurrible."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 721, 733.2, 735, 739, 746 y 747 LEC.",
+      "explicacion": "Las medidas cautelares nunca se acuerdan de oficio (art. 721 LEC). Si se adoptan inaudita parte por urgencia o para no comprometer su buen fin (art. 733.2), el demandado puede formular oposición en el plazo de 20 días desde la notificación del auto (art. 739). El auto que resuelve sobre medidas cautelares es apelable sin efecto suspensivo (art. 735), mientras que la resolución judicial sobre la caución sustitutoria solicitada por el demandado es IRRECURRIBLE (arts. 746–747 LEC).",
+      "curiosidad": "Checklist rápido de Duyos sobre recursos en Cautelares: Auto de cautelares = apelable SIN efecto suspensivo; Caución sustitutoria = IRRECURRIBLE; Oposición inaudita parte = 20 días."
+    },
+    {
+      "id": "E031",
+      "partido": "pp",
+      "bloque": 1,
+      "tema": "Extinción de la fianza por prórroga y cláusula penal moratoria",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Un empresario próximo a Paco Trajes afianza de forma simple un contrato de obra pública privada que incluye una cláusula penal específica de 500 € por cada día de retraso en la entrega. Llegado el vencimiento, el acreedor concede seis meses de prórroga al contratista sin pedir consentimiento al fiador y luego reclama al fiador, pidiendo este que se modere judicialmente la pena moratoria. ¿Qué decide el Derecho civil?",
+      "opciones": [
+        "La fianza subsiste intacta aunque no consienta el fiador si la prórroga es inferior a un año, y el juez está obligado por el art. 1154 CC a rebajar la pena diaria por retraso.",
+        "La prórroga inconsentida solo reduce la fianza a la mitad y la cláusula penal es siempre acumulable a los daños y perjuicios aunque nada se haya pactado en el contrato.",
+        "La prórroga concedida al deudor sin consentimiento del fiador extingue la fianza ex art. 1851 CC, y no cabe moderación judicial del art. 1154 CC cuando la pena se pactó para el retraso.",
+        "El fiador puede oponer excepciones puramente personales del deudor para extinguir la garantía, pero el acreedor puede exigirle una obligación más gravosa que la del deudor."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 1152, 1154 y 1851 del Código Civil y jurisprudencia del TS.",
+      "explicacion": "El art. 1851 CC establece rotundamente que la prórroga concedida al deudor por el acreedor sin el consentimiento del fiador extingue la fianza. Por su parte, la moderación equitativa de la cláusula penal (art. 1154 CC) procede en cumplimiento parcial o irregular, pero la jurisprudencia del TS la excluye cuando hay incumplimiento total o cuando la pena fue pactada precisamente para sancionar el retraso o cumplimiento defectuoso (como 500 €/día).",
+      "curiosidad": "Doble clásico de Cardós en la Sesión 4: prórroga al deudor sin permiso del fiador = fianza muerta (art. 1851 CC); pena pactada expresamente por cada día de retraso = ¡el juez NO puede moderarla!"
+    },
+    {
+      "id": "E032",
+      "partido": "fox",
+      "bloque": 2,
+      "tema": "Condición resolutoria expresa (art. 1504 CC) y doble venta inmobiliaria",
+      "profesor": "Alberto Miguel Primo Llácer",
+      "dificultad": "examen",
+      "pregunta": "En la compraventa de una finca de caza para recepciones de FOX con delegados de Donald Trampa se incluye condición resolutoria expresa por impago del precio aplazado; además, el vendedor desleal vende el mismo inmueble días después a un segundo comprador de buena fe que inscribe primero en el Registro de la Propiedad. ¿Cómo operan los arts. 1504 y 1473 del Código Civil?",
+      "opciones": [
+        "En la condición resolutoria expresa el impago resuelve automáticamente sin requerimiento y en doble venta inmobiliaria prevalece siempre el título de fecha más antigua.",
+        "El comprador puede pagar vencido el plazo hasta ser requerido judicial o notarialmente —sin nuevo plazo judicial después— y en doble venta prevalece el primero que inscriba de buena fe.",
+        "Tras el requerimiento notarial del art. 1504 CC el juez conserva la facultad de conceder un nuevo plazo como en el art. 1124 CC, y en doble venta prevalece quien primero posea.",
+        "La condición resolutoria expresa solo produce efectos en compraventas de bienes muebles, y en doble venta inmobiliaria ambos contratos quedan resueltos con devolución de arras."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 1473 y 1504 del Código Civil.",
+      "explicacion": "En la venta de inmuebles con condición resolutoria expresa (art. 1504 CC), aun habiéndose estipulado la resolución de pleno derecho por falta de pago, el comprador podrá pagar después de expirado el término ínterin no haya sido requerido judicialmente o por acta notarial; hecho el requerimiento, el juez NO podrá concederle nuevo término. En la doble venta inmobiliaria (art. 1473 CC), el orden es: 1º inscripción de buena fe → 2º posesión de buena fe → 3º título más antiguo.",
+      "curiosidad": "Orden jerárquico del art. 1473 CC en inmuebles: 1º Registro (buena fe) → 2º Posesión (buena fe) → 3º Título más antiguo. Y en el 1504 CC, el acta notarial cierra la puerta al plazo de gracia judicial."
+    },
+    {
+      "id": "E033",
+      "partido": "frente",
+      "bloque": 3,
+      "tema": "Ejecución en familia: atrasos IPC, gastos extraordinarios y art. 156 vs 158 CC",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "pregunta": "En el conflicto posdivorcio de un dirigente de Frente Estrecho próximo a Mónica Garçía, el obligado lleva tres años sin actualizar los alimentos con el IPC, rechaza abonar una ortodoncia no prevista expresamente en sentencia y discrepa sobre el cambio de colegio del hijo sin que exista peligro alguno para el menor. ¿Qué cauces y plazos son los correctos?",
+      "opciones": [
+        "No cabe ejecución solo por atrasos de IPC, la ortodoncia se ejecuta directamente por vía de apremio sin vista y el cambio de colegio se resuelve por la vía urgente del art. 158 CC.",
+        "Los atrasos de IPC prescriben al año, los tres conceptos deben acumularse en una única demanda ejecutiva del art. 776 LEC y el colegio exige modificación de medidas del art. 775.",
+        "La falta de actualización del IPC exige demanda declarativa previa, la ortodoncia no prevista es siempre un gasto ordinario y el desacuerdo escolar se tramita sin audiencia del menor.",
+        "Cabe ejecución directa solo por atrasos de IPC (prescripción cinco años), la ortodoncia no prevista exige incidente declarativo previo con vista (art. 776.4ª) y el colegio va por el art. 156 CC."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 156, 158 y 1966.1ª CC; art. 776 LEC.",
+      "explicacion": "Los apuntes de Familia subrayan tres preguntas seguras de examen: (1) SÍ cabe ejecutar exclusivamente atrasos de actualización del IPC vía art. 776 LEC (con prescripción de 5 años, art. 1966 CC); (2) los gastos extraordinarios no previstos expresamente exigen el incidente declarativo previo del art. 776.4ª LEC (oposición 5 días + vista + auto); y (3) el art. 156 CC resuelve desacuerdos de patria potestad (colegio, catequesis, viaje), reservándose el art. 158 CC a situaciones de riesgo o peligro urgente para el menor.",
+      "curiosidad": "Diferencia imbatible para el examen de Romero Bella: 156 CC = colegio, comunión o pasaporte (desacuerdo de patria potestad); 158 CC = ¡SOS, peligro urgente para el menor!"
+    },
+    {
+      "id": "E034",
+      "partido": "podiamos",
+      "bloque": 4,
+      "tema": "Levantamiento del velo y acción individual de responsabilidad",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "pregunta": "Una productora audiovisual vinculada a Podíamos y al entorno del Caso Neurona deja impagados a sus proveedores, realiza un cierre de hecho sin liquidar y trasvasa sus contratos y equipos a una nueva sociedad «de las cenizas» controlada por los mismos administradores. ¿Qué doctrina rige sobre el levantamiento del velo y la acción individual de responsabilidad?",
+      "opciones": [
+        "El levantamiento del velo es excepcional pero objetiva la prueba del fraude sin exigir dolo subjetivo, el cierre de hecho ampara la acción individual (art. 241) y prescribe a los cuatro años.",
+        "El levantamiento del velo exige acreditar condena penal previa por alzamiento de bienes, y la acción individual del art. 241 LSC tiene un plazo de caducidad de un año desde el cierre.",
+        "El cierre de hecho únicamente permite ejercitar la acción social de responsabilidad previo acuerdo de la Junta General, quedando vedada la acción individual a acreedores externos.",
+        "La prescripción de las acciones de responsabilidad contra administradores es de cinco años conforme al art. 1964 CC y nunca alcanza a administradores de hecho ni a personas jurídicas."
+      ],
+      "correcta": 0,
+      "baseLegal": "Arts. 6 y 7 CC; arts. 236, 241 y 241 bis LSC; STS 28/05/1984 y STS 2016.",
+      "explicacion": "La doctrina del levantamiento del velo (desde STS 28/05/1984) tiene aplicación excepcional y restrictiva, pero sigue una objetivación de la prueba del fraude desde la perspectiva de los resultados sin exigir prueba del dolo subjetivo. Asimismo, el cierre de hecho causando daño directo al acreedor habilita la acción individual de responsabilidad del art. 241 LSC (STS 2016), sometida al plazo de prescripción de 4 años del art. 241 bis LSC (que alcanza también a administradores de hecho).",
+      "curiosidad": "Ojo a las dos reglas de oro del Tema 05 y Tema 09 de Mercantil: levantamiento del velo = excepcional pero prueba OBJETIVA (sin demostrar mala intención interna), y responsabilidad de administradores = ¡4 años (art. 241 bis LSC)!"
+    },
+    {
+      "id": "E035",
+      "partido": "psoe",
+      "bloque": 5,
+      "tema": "Diligencias preliminares: competencia, recursos y plazos",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "examen",
+      "pregunta": "Antes de interponer demanda civil por los daños derivados de unas contrataciones de Transportes y estancias privadas en paradores pagadas a terceros vinculadas a Ámalos y Aldamita, un perjudicado solicita como diligencia preliminar la exhibición de la póliza de seguro de responsabilidad civil (art. 256.1.5º LEC). ¿Qué órgano es competente y qué régimen de recursos y plazos rige?",
+      "opciones": [
+        "Es competente el juzgado del domicilio del demandante, el auto que acuerda la diligencia es apelable y la caución debe prestarse en cinco días antes de demandar en dos meses.",
+        "Es competente el juzgado de la futura demanda principal, el auto denegatorio es irrecurrible y la solicitud exige haber intentado previamente un MASC obligatorio bajo inadmisión.",
+        "Es competente el juzgado del domicilio del requerido, el auto que la acuerda es irrecurrible —el denegatorio admite apelación—, la caución se presta en tres días y se demanda en un mes.",
+        "Es competente cualquier juzgado elegido por el solicitante, la oposición del requerido se formula en diez días y la falta de demanda posterior solo acarrea costas sin pérdida de caución."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 256.1.5º, 257, 258 y 260 LEC.",
+      "explicacion": "En las diligencias preliminares del art. 256.1.5º (póliza de seguro RC), la competencia corresponde al juzgado del domicilio del requerido (solo en los números 6º a 9º va al juzgado de la futura demanda, art. 257). El auto que las acuerda es IRRECURRIBLE y el que las deniega es apelable (art. 258.2). Además, la caución debe prestarse en 3 días (si no, archivo) y la demanda interponerse en 1 mes desde su conclusión (si no, pierde la caución).",
+      "curiosidad": "Truco clásico de Duyos para el art. 258.2 LEC: Auto que CONCEDE preliminares = IRRECURRIBLE (el requerido se defiende oponiéndose en 5 días); Auto que DENIEGA = APELACIÓN."
+    },
+    {
+      "id": "E036",
+      "partido": "fox",
+      "bloque": 1,
+      "tema": "Opción de compra, poder general y contratos agrarios valencianos",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "trampa",
+      "pregunta": "Un bodeguero simpatizante de FOX en Requena otorga un poder general que autoriza expresamente a enajenar inmuebles sin enumerar las fincas concretas, concede una opción de compra inmobiliaria a seis años pretendiendo inscribirla en el Registro de la Propiedad y pacta con un agricultor vecino el tradicional tornallom de la Ley 3/2013 valenciana. ¿Qué enunciado es íntegramente correcto?",
+      "opciones": [
+        "El poder general con facultad expresa de enajenar no necesita listar cada finca, la opción a seis años es válida civilmente pero solo inscribible hasta cuatro, y el tornallom es exigible.",
+        "El poder general es nulo si no describe registralmente cada finca concreta, la opción a seis años es nula civilmente en su totalidad y el tornallom es una mera cortesía sin acción.",
+        "La opción de compra inmobiliaria es inscribible hasta diez años si media escritura pública, el mandato general nunca comprende actos de dominio y la Ley 3/2013 fue anulada por el TC.",
+        "La opción de compra tiene plazo de prescripción interrumpible de cuatro años, el contrato de tornallom exige retribución salarial mínima y no requiere forma escrita en ningún caso."
+      ],
+      "correcta": 0,
+      "baseLegal": "Art. 1713 CC; STS 27/11/2019; art. 14 RH; art. 55 Ley 3/2013 (LCRJA).",
+      "explicacion": "La STS 27/11/2019 declaró que si el poder general incluye expresamente actos de riguroso dominio (como enajenar), no hace falta especificar los bienes concretos. En la opción de compra, un plazo superior a 4 años es válido civilmente, pero NO inscribible en el Registro (art. 14 RH fija tope de 4 años). Finalmente, la Ley 3/2013 es la única ley civil valenciana vigente y configura el tornallom (art. 55) como ayuda mutua vecinal jurídicamente exigible.",
+      "curiosidad": "Tres joyitas de la Sesión 11 valenciana de Cardós: la Ley 3/2013 (a ull, per arrovat, tornallom) es la ÚNICA ley civil valenciana que sobrevivió al TC, y la opción a >4 años vale civilmente pero rebota en el Registro."
+    },
+    {
+      "id": "E037",
+      "partido": "frente",
+      "bloque": 2,
+      "tema": "LAU 2026: habitaciones, tope actualización 2026–2027, IBI y reparaciones",
+      "profesor": "José María Cardós Elena",
+      "dificultad": "examen",
+      "pregunta": "Un casero que se proclama admirador de Ada Colao y Yolanda Días alquila su piso de tres dormitorios por habitaciones cobrando en suma más que la renta unitaria del inmueble, pacta repercutir el IBI al inquilino, aplica una subida del 5% en noviembre de 2026 pese a superar el índice de referencia e ignora un mes el presupuesto para arreglar la caldera. Conforme al RDL 29/2026 (temario UV), ¿qué rige?",
+      "opciones": [
+        "El alquiler por habitaciones queda excluido de la LAU y regido por el Código Civil, el IBI es siempre repercutible por pacto escrito y el tope de actualización en 2026–2027 es el 3%.",
+        "La suma por habitaciones no tiene límite fuera de zonas tensionadas, las reparaciones urgentes permiten descontar renta tras cinco días naturales y el IBI se limita al doble de la renta.",
+        "La actualización en 2026–2027 se rige libremente por el IPC si no es gran tenedor, el IBI lo paga el arrendatario si figura en contrato y las habitaciones solo se limitan en contratos temporales.",
+        "Las habitaciones no pueden superar la renta unitaria, el IBI no es repercutible salvo sujeto pasivo, sobre índice en 2026–2027 sube 0% y tras quince días naturales repara y descuenta."
+      ],
+      "correcta": 3,
+      "baseLegal": "Arts. 17.9, 18, 20 y 21.5 LAU y DF 6ª RDL 29/2026, de 6 de octubre.",
+      "explicacion": "Según los apuntes actualizados de octubre de 2026 (RDL 29/2026): (1) la suma de rentas de las habitaciones simultáneas no puede exceder la renta del contrato unitario (art. 17.9 LAU); (2) los tributos (IBI) no son repercutibles salvo que el inquilino sea sujeto pasivo (art. 20 LAU); (3) del 7/10/2026 al 31/12/2027, si la renta supera el índice de referencia la actualización es del 0% (resto máx. 2%); y (4) tras requerimiento con presupuesto, pasados 15 días naturales el inquilino puede reparar y descontar de la renta (art. 21.5 LAU).",
+      "curiosidad": "Guía de supervivencia RDL 29/2026 en cuatro golpes: habitaciones ≤ piso entero; IBI no repercutible; 2026–2027 sobre índice = 0% (resto ≤2%); y caldera rota = 15 días naturales para reparar y descontar (5 días en temporal)."
+    },
+    {
+      "id": "E038",
+      "partido": "podiamos",
+      "bloque": 3,
+      "tema": "Divorcio con violencia de género y mutuo acuerdo ante Notario",
+      "profesor": "María Jesús Romero Bella",
+      "dificultad": "examen",
+      "pregunta": "En medio de un encendido debate que recuerda las polémicas técnicas de Irene Monedero con la Ley del «Solo sí es sí», se plantean dos casos reales: (A) un matrimonio de cuarenta días con un hijo menor donde hay proceso penal iniciado por violencia doméstica; y (B) una pareja sin hijos menores pero con un hijo mayor de edad con discapacidad y medidas de apoyo que desea divorciarse de mutuo acuerdo ante Notario. ¿Qué establece la ley?",
+      "opciones": [
+        "En el caso A debe esperarse el plazo imperativo de tres meses de matrimonio antes de demandar divorcio, y en el caso B el Notario puede autorizar el divorcio sin intervención de abogado.",
+        "En el caso A no hay que esperar tres meses y queda prohibida la custodia compartida ex art. 92.7 CC, mientras en el caso B el mutuo acuerdo solo cabe ante el Juzgado, nunca ante Notario ni LAJ.",
+        "En el caso A el juez puede acordar custodia compartida si los informes escolares son favorables, y en el caso B basta acudir ante el LAJ asistidos por un único abogado y procurador.",
+        "En ambos supuestos resulta preceptivo intentar un MASC de treinta días naturales antes de iniciar el procedimiento, pudiendo el hijo con discapacidad ratificar el convenio ante Notario."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 81, 86 y 92.7 CC; art. 777 LEC; art. 54 Ley del Notariado.",
+      "explicacion": "Aunque el divorcio exige generalmente 3 meses de matrimonio (arts. 81 y 86 CC), no se exige ese plazo cuando existe riesgo o violencia de género/doméstica; además, el art. 92.7 CC prohíbe taxativamente la custodia compartida si existe proceso penal iniciado por violencia doméstica o de género (o indicios fundados). En el caso B, habiendo un hijo mayor con discapacidad con medidas de apoyo atribuidas a sus progenitores, el divorcio de mutuo acuerdo SOLO puede tramitarse ante el Juzgado (nunca ante Notario ni LAJ).",
+      "curiosidad": "Doble semáforo rojo de Familia: violencia/proceso penal = divorcio al día siguiente + CERO custodia compartida (art. 92.7 CC); hijo menor o mayor con discapacidad con apoyos = ¡SOLO Juzgado!"
+    },
+    {
+      "id": "E039",
+      "partido": "psoe",
+      "bloque": 4,
+      "tema": "Exclusión de socio en SRL y derechos de la minoría del 5%",
+      "profesor": "José Luis López Guardiola / Pablo Tortajada Chardí",
+      "dificultad": "examen",
+      "pregunta": "En una SRL dedicada a consultoría diplomática con Marruecos y Ceuta próxima al entorno de Pedro Sanches («El Uno») y Santos Merdán, la Junta General acuerda excluir a un socio-administrador con el 30% del capital por infringir la prohibición de competencia, pero este no se conforma; a la vez, otro socio con el 6% exige examinar el soporte de las cuentas anuales y levantar acta notarial de la Junta. ¿Qué exige la LSC?",
+      "opciones": [
+        "El acuerdo de Junta General basta por sí solo para excluir inmediatamente a cualquier socio de SRL con independencia de su cuota, y el acta notarial en SRL requiere solo el 1% del capital.",
+        "La infracción de la prohibición de competencia solo genera derecho de separación voluntaria pero nunca exclusión, y el examen documental de cuentas exige el 25% del capital en SRL.",
+        "Al tener el socio excluido ≥25% y no conformarse se exige además resolución judicial firme (salvo condena previa a indemnizar), y el 5% en SRL habilita examinar cuentas y pedir acta notarial.",
+        "La exclusión requiere unanimidad del resto de socios en todo caso, mientras la solicitud de acta notarial en SRL debe presentarse al órgano de administración con quince días de antelación."
+      ],
+      "correcta": 2,
+      "baseLegal": "Arts. 203.1, 272.3, 350 y 352.2 LSC.",
+      "explicacion": "El art. 350 LSC permite excluir en SRL al socio administrador que infrinja la prohibición de competencia, pero el art. 352.2 LSC exige que, si el socio posee al menos el 25% del capital y no se conforma, la exclusión requiera además del acuerdo de Junta resolución judicial firme (salvo condena previa a indemnizar). Por otro lado, el 5% en SRL otorga derecho a examinar en el domicilio social los documentos soporte de las cuentas anuales (art. 272.3) y a pedir acta notarial con 5 días de antelación (art. 203.1; en SA basta el 1%).",
+      "curiosidad": "Trampa clásica de comparación SA vs SRL: acta notarial (5 días antes) → 1% en SA, 5% en SRL. Y si quieres echar a un socio con ≥25% que se resiste → ¡necesitas sentencia firme (art. 352.2 LSC)!"
+    },
+    {
+      "id": "E040",
+      "partido": "pp",
+      "bloque": 5,
+      "tema": "Interrogatorio de partes, peritos y diligencias finales en juicio verbal",
+      "profesor": "Guillermo José Duyos Lledó",
+      "dificultad": "trampa",
+      "pregunta": "En un juicio civil sobre contratos de consultoría electoral en los que reaparece el enigmático nombre de M. Ralloy junto a los papeles de Luis Cercenas, una parte solicita su propio interrogatorio, exige que los litigantes presten juramento de decir verdad, pide al juez que ordene ampliar el dictamen del perito y, además, plantea diligencias finales en un juicio verbal. ¿Qué regla procesal es plenamente correcta?",
+      "opciones": [
+        "Las partes deben prestar juramento o promesa de decir verdad igual que los testigos, el juez puede ordenar ampliar el dictamen pericial y las diligencias finales solo caben en juicio ordinario.",
+        "Las partes no prestan juramento ni piden su propio interrogatorio, el juez no puede pedir ampliación del dictamen pericial y las diligencias finales sí caben en juicio verbal desde marzo de 2024.",
+        "Cualquier litigante puede solicitar su propio interrogatorio si no hay testigos presenciales, y las diligencias finales puede acordarlas el tribunal de oficio en cualquier momento del juicio verbal.",
+        "La incomparecencia injustificada al interrogatorio de parte conlleva sobreseimiento inmediato sin multa pecuniaria, y los testigos declaran siempre antes que las partes conforme al art. 300 LEC."
+      ],
+      "correcta": 1,
+      "baseLegal": "Arts. 300, 301–310, 347 y 435 LEC (reforma RDL 6/2023).",
+      "explicacion": "En el acto del juicio civil: (1) el orden del art. 300 empieza por el interrogatorio de partes, quienes NO prestan juramento/promesa ni pueden pedir su propio interrogatorio (sí el de colitigante con conflicto); (2) en la prueba pericial (art. 347), el tribunal NO puede pedir ampliación del dictamen; y (3) las diligencias finales (art. 435 LEC) proceden solo a instancia de parte y, tras el RDL 6/2023 (en vigor desde marzo de 2024), son aplicables también al juicio verbal.",
+      "curiosidad": "Última trampa estelar de Duyos: antes del RDL 6/2023 decíamos que no había diligencias finales en el verbal, ¡pero desde marzo de 2024 SÍ caben también en el juicio verbal (solo a instancia de parte)!"
+    }
+  ]
+}
