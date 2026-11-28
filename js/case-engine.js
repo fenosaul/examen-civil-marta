@@ -1,6 +1,6 @@
 /* =====================================================================
-   MODO CASO · INTERACTIVE LAWYER RPG ENGINE
-   "El Expediente de Villa Miralles" · Mobile-First Safari + Desktop
+   MODO CASO · INTERACTIVE LAWYER RPG ENGINE (ZERO-SPOILER MODE)
+   "El Expediente de Villa Miralles" · Consecuencias en vivo, Autopsia al final
    ===================================================================== */
 window.CASE_ENGINE = (function () {
   'use strict';
@@ -28,30 +28,30 @@ window.CASE_ENGINE = (function () {
     return {
       started: false,
       stepIdx: 0,
-      cred: 60,        // 0..100
-      trust: 60,       // 0..100
-      bal: 0,          // -50..+50
-      etica: 10,       // -100..+100
-      alertaRival: 0,  // 0..3
-      evidence: [],    // ['ev_fotocopia', ...]
+      cred: 60,        // Hidden until Sentencing!
+      trust: 60,       // Hidden until Sentencing!
+      bal: 0,          // Hidden until Sentencing!
+      etica: 10,       // Hidden until Sentencing!
+      alertaRival: 0,  // Hidden until Sentencing!
+      evidence: [],
       audiosUnlocked: ['clara'],
-      flags: {},       // { clara_confeso: true, ap7_pillado: true, ... }
-      audit: {},       // { q_masc_cautelares: { ok: true, chosen: '...', law: '...' } }
-      // Interactive sub-states
+      flags: {},
+      audit: {},       // { auditId: { ok, chosen, autopsyReason, law, prof } }
       agendaDone: [],
       agendaActiveLoc: null,
-      agendaSubPhase: 'intro', // 'intro' | 'legal' | 'lightbox'
-      lightboxFound: {},       // { stepOrLocId: ['hs_1', ...] }
+      agendaSubPhase: 'intro',
+      lightboxFound: {},
       lightboxBacklit: false,
-      corkSolved: {},          // { slot1: true }
+      corkPicked: {},  // { slot1: optIdx } — no spoilers mid-game!
+      corkDone: false,
       crossIdx: 0,
       crossPressed: {},
       crossSolved: false,
-      closingPicked: {},       // { p1: optIdx }
+      closingPicked: {},
       closingDone: false,
-      stepAnswered: {},        // { stepId: optIdx }
-      osintAnswered: {},       // { flagId: { ok: bool } }
-      checkpoints: {},         // { 1: snapshot, 2: snapshot, ... }
+      stepAnswered: {},
+      osintAnswered: {}, // { flagId: { ok, chosenText, ideal } }
+      checkpoints: {},
       bestEnding: null
     };
   }
@@ -89,6 +89,10 @@ window.CASE_ENGINE = (function () {
     return ['pepica_pillada', 'ap7_pillado', 'mascleta_pillada'].filter(f => cs.flags[f]).length;
   }
 
+  function decisionsTakenCount(cs) {
+    return Object.keys(cs.audit || {}).length;
+  }
+
   function computeEnding(cs) {
     if (cs.flags.pacto_pasillo_aceptado) return 'A';
     if (cs.cred < 35 || cs.bal <= -18) return 'D';
@@ -109,7 +113,6 @@ window.CASE_ENGINE = (function () {
   }
 
   function playGavelSfx(host) {
-    if (host && host.sfxCorrect) host.sfxCorrect();
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC || (host && !host.isSoundOn())) return;
@@ -181,6 +184,7 @@ window.CASE_ENGINE = (function () {
     });
   }
 
+  // Neutral spoiler-free OSINT card (records player's field note without telling right/wrong mid-game!)
   function renderOsintCard(osint, cs) {
     if (!osint) return '';
     const done = cs.osintAnswered[osint.flag];
@@ -199,8 +203,9 @@ window.CASE_ENGINE = (function () {
             `).join('')}
           </div>
         ` : `
-          <div class="caso-feedback ${done.ok ? 'good' : 'warn'}" style="margin-top:6px;">
-            ${done.ok ? osint.okMsg : osint.failMsg}
+          <div class="caso-feedback" style="margin-top:6px;background:rgba(255,255,255,0.12);color:#F0F9FF;border-left-color:#38BDF8;">
+            <strong>📝 Apunte guardado en tu libreta de campo:</strong><br/>
+            ${osint.reaction}
           </div>
         `}
       </div>
@@ -211,7 +216,7 @@ window.CASE_ENGINE = (function () {
     const DATA = window.CASE_DATA;
     const sheetRoot = document.createElement('div');
     sheetRoot.className = 'caso-sheet-backdrop';
-    let tab = pickMode ? 'pruebas' : 'pruebas';
+    let tab = 'pruebas';
 
     function draw() {
       const evHtml = cs.evidence.length
@@ -244,20 +249,14 @@ window.CASE_ENGINE = (function () {
         </div>
       `).join('');
 
-      const osintItems = [
-        { flag: 'pepica_pillada', title: '🗺️ Coartada geográfica La Pepica vs. Ciutat de la Justícia', desc: 'Av. Prof. López Piñero 14 ↔ Passeig de Neptú 6 (~4,5 km, >50 min a pie).' },
-        { flag: 'ap7_pillado', title: '🛣️ Peaje fantasma de la Autopista AP-7 (2024)', desc: 'La AP-7 entre Alicante y Tarragona dejó de ser de peaje el 1 de enero de 2020.' },
-        { flag: 'mascleta_pillada', title: '🧨 Mascletà inexistente del 20 de marzo de 2024', desc: 'Las Fallas de València terminan el 19 de marzo (Cremà): el 20 no hay Mascletà.' }
-      ];
-      const osintHtml = `
-        <p style="font-size:13px;color:#4B3D5C;margin:0 0 10px;">Premio opcional por investigar localizaciones y eventos reales de València y Alacant fuera del juego (Google Maps / calendario real): <strong>${osintCount(cs)} / 3 descubiertas</strong>.</p>
-        ${osintItems.map(it => `
-          <div class="caso-ev-item" style="border-left:4px solid ${cs.flags[it.flag] ? '#16A34A' : '#CBD5E1'};">
-            <strong style="font-size:13.5px;">${cs.flags[it.flag] ? '✅' : '🔒'} ${it.title}</strong>
-            <p style="margin:4px 0 0;font-size:12.5px;color:#4B3D5C;">${cs.flags[it.flag] ? it.desc : 'Pista aún sin desenmascarar. Escucha atentamente los audios y revisa fechas y direcciones reales.'}</p>
-          </div>
-        `).join('')}
-      `;
+      const notesHtml = Object.keys(cs.audit || {}).length
+        ? Object.entries(cs.audit).map(([aid, rec]) => `
+            <div class="caso-ev-item">
+              <strong style="font-size:13px;color:#7E0060;">📌 ${rec.title || aid}</strong>
+              <p style="margin:4px 0 0;font-size:12.5px;color:#3E324D;line-height:1.42;">Decisión adoptada: <em>«${rec.chosen}»</em></p>
+            </div>
+          `).join('')
+        : '<p style="font-size:13.5px;color:#6B5D7A;">Tus decisiones estratégicas quedarán registradas aquí. Su valoración jurídica se revelará tras la Sentencia.</p>';
 
       sheetRoot.innerHTML = `
         <div class="caso-sheet">
@@ -270,11 +269,11 @@ window.CASE_ENGINE = (function () {
               <button type="button" class="caso-sheet-tab ${tab === 'pruebas' ? 'active' : ''}" data-stab="pruebas">📄 Pruebas (${cs.evidence.length})</button>
               <button type="button" class="caso-sheet-tab ${tab === 'audios' ? 'active' : ''}" data-stab="audios">🎙️ Audios (${cs.audiosUnlocked.length})</button>
               <button type="button" class="caso-sheet-tab ${tab === 'personas' ? 'active' : ''}" data-stab="personas">👥 Personajes</button>
-              <button type="button" class="caso-sheet-tab ${tab === 'osint' ? 'active' : ''}" data-stab="osint">🔍 Campo (${osintCount(cs)}/3)</button>
+              <button type="button" class="caso-sheet-tab ${tab === 'notas' ? 'active' : ''}" data-stab="notas">📝 Decisiones (${decisionsTakenCount(cs)})</button>
             </div>
           ` : ''}
           <div>
-            ${tab === 'pruebas' ? evHtml : tab === 'audios' ? audHtml : tab === 'personas' ? charsHtml : osintHtml}
+            ${tab === 'pruebas' ? evHtml : tab === 'audios' ? audHtml : tab === 'personas' ? charsHtml : notesHtml}
           </div>
         </div>
       `;
@@ -315,8 +314,9 @@ window.CASE_ENGINE = (function () {
     document.body.appendChild(sheetRoot);
   }
 
-  function renderHUD(cs, step, showBalance) {
-    const balPct = clamp(50 + cs.bal, 4, 96);
+  // SPOILER-FREE DIEGETIC HUD: shows Act progress, evidence & decisions without leaking right/wrong score!
+  function renderHUD(cs, step) {
+    const actPct = clamp(Math.round((step.act / 5) * 100), 20, 100);
     return `
       <div class="caso-hud">
         <div class="caso-hud-top">
@@ -326,32 +326,13 @@ window.CASE_ENGINE = (function () {
             <button type="button" class="caso-hud-btn" id="caso-home-btn" title="Portada del Caso">🏠</button>
           </div>
         </div>
-        <div class="caso-meters">
-          <div class="caso-meter">
-            <div class="caso-meter-head"><span>⚖️ Credibilidad</span><span>${cs.cred}%</span></div>
-            <div class="caso-meter-track"><div class="caso-meter-fill cred" style="width:${cs.cred}%"></div></div>
-          </div>
-          <div class="caso-meter">
-            <div class="caso-meter-head"><span>🤝 Confianza</span><span>${cs.trust}%</span></div>
-            <div class="caso-meter-track"><div class="caso-meter-fill trust" style="width:${cs.trust}%"></div></div>
-          </div>
-          <div class="caso-meter">
-            <div class="caso-meter-head"><span>🔍 Campo</span><span>${osintCount(cs)}/3</span></div>
-            <div class="caso-meter-track"><div class="caso-meter-fill osint" style="width:${Math.round((osintCount(cs) / 3) * 100)}%"></div></div>
-          </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:#DED5E8;">
+          <span>📂 Pruebas: <strong>${cs.evidence.length}</strong> · 🎙️ Audios: <strong>${cs.audiosUnlocked.length}</strong> · ⚖️ Decisiones: <strong>${decisionsTakenCount(cs)}</strong></span>
+          <span style="color:#FFD166;font-weight:800;">Acto ${step.act}/5</span>
         </div>
-        ${showBalance ? `
-          <div class="caso-balance-bar">
-            <div class="caso-balance-labels">
-              <span style="color:#FCA5A5;">Rival (Beatriz / Inés)</span>
-              <span style="color:#FFD166;">Balanza de Sala</span>
-              <span style="color:#86EFAC;">Defensa (Marta)</span>
-            </div>
-            <div class="caso-balance-track">
-              <div class="caso-balance-pin" style="left:${balPct}%"></div>
-            </div>
-          </div>
-        ` : ''}
+        <div class="caso-meter-track" style="height:5px;">
+          <div class="caso-meter-fill osint" style="width:${actPct}%"></div>
+        </div>
       </div>
     `;
   }
@@ -469,7 +450,7 @@ window.CASE_ENGINE = (function () {
               <h2 class="caso-cover-title">${DATA.meta.title}</h2>
               <p class="caso-cover-sub">
                 <strong>${DATA.meta.subtitle}</strong><br/>
-                Ponte la toga en tu primer gran pleito civil y societario. Inspecciona documentos al trasluz, escucha llamadas filtradas con voces reales, caza coartadas geográficas en València y Alacant, grita <em>¡OBJECIÓN!</em> en la Ciutat de la Justícia y desbloquea uno de los <strong>5 finales</strong>.
+                Ponte la toga en tu primer gran pleito civil y societario. Cada decisión que tomes moldeará el juicio sin avisarte si has acertado o caído en una trampa: solo al escuchar la <strong>Sentencia</strong> descubrirás uno de los <strong>5 finales</strong> y la Autopsia completa de tus aciertos y errores.
               </p>
               ${bestTag ? `<div style="margin-bottom:12px;font-size:12.5px;font-weight:800;color:#FFD166;">Mejor desenlace logrado: ${bestTag}</div>` : ''}
               <div style="display:flex;flex-direction:column;gap:8px;">
@@ -496,7 +477,7 @@ window.CASE_ENGINE = (function () {
               }).join('')}
             </div>
             <p style="margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#5C4E6D;">
-              💡 <strong>Consejo de detective:</strong> Algunas coartadas usan direcciones, autopistas y fiestas <em>reales</em> de València y Alacant. Si te pica la curiosidad, puedes comprobarlas en Google Maps o internet para cazar el logro <strong>«🔍 Sabueso de Campo (3/3)»</strong>.
+              💡 <strong>Consejo de detective:</strong> Algunas coartadas mencionan direcciones, autopistas y fechas <em>reales</em> de València y Alacant. Si te pica la curiosidad, contrastarlas fuera del juego puede marcar la diferencia en sala.
             </p>
           </div>
         </div>
@@ -530,9 +511,6 @@ window.CASE_ENGINE = (function () {
     if (step.evidenceGrant) grantEvidence(cs, step.evidenceGrant);
     if (step.audio) unlockAudio(cs, step.audio);
 
-    const showBalance = step.act >= 4 && step.type !== 'ending';
-
-    // Helper to wire common HUD buttons
     function wireHUD() {
       const expBtn = container.querySelector('#caso-open-exp');
       if (expBtn) {
@@ -558,16 +536,15 @@ window.CASE_ENGINE = (function () {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.osintOpt);
           const opt = osint.options[idx];
-          cs.osintAnswered[osint.flag] = { ok: !!opt.correct };
+          cs.osintAnswered[osint.flag] = { ok: !!opt.correct, chosenText: opt.text, ideal: osint.autopsyIdeal };
+          grantEvidence(cs, [osint.evidence]);
           if (opt.correct) {
             cs.flags[osint.flag] = true;
-            grantEvidence(cs, [osint.evidence]);
             cs.cred = clamp(cs.cred + 8, 0, 100);
             cs.bal = clamp(cs.bal + 8, -50, 50);
-            if (host.sfxCorrect) host.sfxCorrect();
-          } else {
-            if (host.sfxWrong) host.sfxWrong();
           }
+          // Neutral tap sound — no right/wrong spoiler!
+          if (host.sfxTap) host.sfxTap();
           softRedraw();
         });
       });
@@ -577,7 +554,7 @@ window.CASE_ENGINE = (function () {
     if (step.type === 'story') {
       container.innerHTML = `
         <div class="caso-root">
-          ${renderHUD(cs, step, showBalance)}
+          ${renderHUD(cs, step)}
           ${renderStage(step.scene, step.speaker)}
           <div class="caso-card">
             ${step.audio ? renderAudioWidget(step.audio) : ''}
@@ -599,7 +576,7 @@ window.CASE_ENGINE = (function () {
       return;
     }
 
-    // ---------- 2. LEGAL / TACTICAL DECISION STEP ----------
+    // ---------- 2. LEGAL / TACTICAL DECISION STEP (ZERO SPOILERS!) ----------
     if (step.type === 'decision') {
       const chosenIdx = cs.stepAnswered[step.id];
       const answered = chosenIdx !== undefined;
@@ -607,20 +584,18 @@ window.CASE_ENGINE = (function () {
 
       container.innerHTML = `
         <div class="caso-root">
-          ${renderHUD(cs, step, showBalance)}
+          ${renderHUD(cs, step)}
           ${renderStage(step.scene, step.speaker)}
           <div class="caso-card">
             ${step.audio ? renderAudioWidget(step.audio) : ''}
             <div class="caso-dialogue-text"><p>${step.intro}</p></div>
             <div class="caso-choices">
               ${step.options.map((opt, i) => {
-                let cls = '';
-                if (answered) {
-                  if (i === chosenIdx) cls = opt.correct ? 'is-correct' : 'is-wrong';
-                  else if (opt.correct) cls = 'is-correct';
-                }
+                // Neutral blue highlight ONLY on the player's chosen option — never reveal green/red mid-game!
+                const cls = answered && i === chosenIdx ? 'is-osint' : '';
+                const dim = answered && i !== chosenIdx ? 'style="opacity:0.55;"' : '';
                 return `
-                  <button type="button" class="caso-choice-btn ${cls}" data-dec-opt="${i}" ${answered ? 'disabled' : ''}>
+                  <button type="button" class="caso-choice-btn ${cls}" ${dim} data-dec-opt="${i}" ${answered ? 'disabled' : ''}>
                     <span class="caso-choice-letter">${['A', 'B', 'C', 'D'][i]}</span>
                     <span>${opt.text}</span>
                   </button>
@@ -628,10 +603,9 @@ window.CASE_ENGINE = (function () {
               }).join('')}
             </div>
             ${answered ? `
-              <div class="caso-feedback ${chosenOpt.correct ? 'good' : 'bad'}">
-                <strong>${chosenOpt.correct ? '✅ ¡Jugada jurídica impecable!' : '⚠️ Consecuencia en el expediente:'}</strong><br/>
-                ${chosenOpt.fb}
-                <div><span class="caso-law-chip">📚 ${step.law} · ${step.prof}</span></div>
+              <div class="caso-feedback">
+                <strong>📌 Decisión ejecutada en el expediente:</strong><br/>
+                ${chosenOpt.reaction}
               </div>
               <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-dec-next">Continuar expediente →</button>
             ` : ''}
@@ -652,10 +626,17 @@ window.CASE_ENGINE = (function () {
             if (opt.alert) cs.alertaRival = clamp(cs.alertaRival + opt.alert, 0, 3);
             if (opt.flag) cs.flags[opt.flag] = true;
             if (step.auditId) {
-              cs.audit[step.auditId] = { ok: !!opt.correct, chosen: opt.text, law: step.law, prof: step.prof };
+              cs.audit[step.auditId] = {
+                ok: !!opt.correct,
+                title: step.actTitle,
+                chosen: opt.text,
+                autopsyReason: opt.autopsyReason,
+                law: step.law,
+                prof: step.prof
+              };
             }
-            if (opt.correct) { if (host.sfxCorrect) host.sfxCorrect(); }
-            else { if (host.sfxWrong) host.sfxWrong(); }
+            // Neutral tap SFX — zero right/wrong spoiler!
+            if (host.sfxTap) host.sfxTap();
             softRedraw();
           });
         });
@@ -686,8 +667,8 @@ window.CASE_ENGINE = (function () {
           const lbKey = 'loc_' + loc.id;
           container.innerHTML = `
             <div class="caso-root">
-              ${renderHUD(cs, step, false)}
-              ${renderLightboxWidget(loc.lightbox, lbKey, cs, '✓ Incorporar pruebas y volver a la Agenda →')}
+              ${renderHUD(cs, step)}
+              ${renderLightboxWidget(loc.lightbox, lbKey, cs, '✓ Incorporar hallazgos y volver a la Agenda →')}
             </div>
           `;
           wireHUD();
@@ -708,7 +689,7 @@ window.CASE_ENGINE = (function () {
 
         container.innerHTML = `
           <div class="caso-root">
-            ${renderHUD(cs, step, false)}
+            ${renderHUD(cs, step)}
             ${renderStage(loc.id === 'russafa' ? 'despachoDia' : loc.id === 'colon' ? 'colon' : loc.id === 'carme' ? 'carme' : loc.id === 'invernadero' ? 'invernadero' : 'villa', loc.speaker)}
             <div class="caso-card">
               <div style="font-size:11.5px;font-weight:800;color:#830065;margin-bottom:6px;">${loc.badge} · ${loc.title}</div>
@@ -721,13 +702,10 @@ window.CASE_ENGINE = (function () {
               <div style="font-weight:800;font-size:14.5px;color:#22183A;margin-bottom:8px;">⚖️ ${q.prompt}</div>
               <div class="caso-choices">
                 ${q.options.map((opt, i) => {
-                  let cls = '';
-                  if (answered) {
-                    if (i === chosenIdx) cls = opt.correct ? 'is-correct' : 'is-wrong';
-                    else if (opt.correct) cls = 'is-correct';
-                  }
+                  const cls = answered && i === chosenIdx ? 'is-osint' : '';
+                  const dim = answered && i !== chosenIdx ? 'style="opacity:0.55;"' : '';
                   return `
-                    <button type="button" class="caso-choice-btn ${cls}" data-loc-opt="${i}" ${answered ? 'disabled' : ''}>
+                    <button type="button" class="caso-choice-btn ${cls}" ${dim} data-loc-opt="${i}" ${answered ? 'disabled' : ''}>
                       <span class="caso-choice-letter">${['A', 'B', 'C', 'D'][i]}</span>
                       <span>${opt.text}</span>
                     </button>
@@ -735,10 +713,9 @@ window.CASE_ENGINE = (function () {
                 }).join('')}
               </div>
               ${answered ? `
-                <div class="caso-feedback ${chosenOpt.correct ? 'good' : 'bad'}">
-                  <strong>${chosenOpt.correct ? '✅ ¡Acierto de despacho!' : '⚠️ Fallo jurídico:'}</strong><br/>
-                  ${chosenOpt.fb}
-                  <div><span class="caso-law-chip">📚 ${q.law} · ${q.prof}</span></div>
+                <div class="caso-feedback">
+                  <strong>📌 Reacción en escena:</strong><br/>
+                  ${chosenOpt.reaction}
                 </div>
                 <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-loc-next">
                   ${loc.lightbox ? '🔍 Abrir Mesa de Luz #1 (Inspeccionar papeles) →' : '✓ Completar visita y volver a la Agenda →'}
@@ -760,9 +737,15 @@ window.CASE_ENGINE = (function () {
               cs.bal = clamp(cs.bal + (opt.bal || 0), -50, 50);
               if (opt.flag) cs.flags[opt.flag] = true;
               if (opt.evidenceGrant) grantEvidence(cs, opt.evidenceGrant);
-              cs.audit[q.auditId] = { ok: !!opt.correct, chosen: opt.text, law: q.law, prof: q.prof };
-              if (opt.correct) { if (host.sfxCorrect) host.sfxCorrect(); }
-              else { if (host.sfxWrong) host.sfxWrong(); }
+              cs.audit[q.auditId] = {
+                ok: !!opt.correct,
+                title: q.title,
+                chosen: opt.text,
+                autopsyReason: opt.autopsyReason,
+                law: q.law,
+                prof: q.prof
+              };
+              if (host.sfxTap) host.sfxTap();
               softRedraw();
             });
           });
@@ -790,14 +773,14 @@ window.CASE_ENGINE = (function () {
 
       container.innerHTML = `
         <div class="caso-root">
-          ${renderHUD(cs, step, false)}
+          ${renderHUD(cs, step)}
           <div class="caso-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
               <strong style="font-size:16px;color:#22183A;">🗺️ Agenda de Instrucción (València ↔ Alacant)</strong>
               <span style="font-size:11.5px;font-weight:800;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:999px;">Visitas: ${doneCount} / 5</span>
             </div>
             <p style="margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#4B3D5C;">
-              Elige a dónde acudir para reunir pruebas, escuchar grabaciones y hablar con los testigos. <strong>Necesitas al menos 3 investigaciones</strong> para pasar a la noche del Acto III (¡completar las 5 te blindará para el <strong>Final S</strong>!).
+              Elige a dónde acudir para reunir pruebas, escuchar grabaciones y hablar con los testigos. <strong>Necesitas al menos 3 investigaciones</strong> para pasar a la noche del Acto III (visitar las 5 te dará la foto completa antes del juicio).
             </p>
             <div class="caso-agenda-grid">
               ${step.locationsOrder.map(id => {
@@ -843,7 +826,6 @@ window.CASE_ENGINE = (function () {
       return;
     }
 
-    // Helper for Lightbox wiring
     function wireLightbox(lb, lbKey, onFinish) {
       const flipBtn = container.querySelector('#caso-flip-doc');
       if (flipBtn) {
@@ -868,23 +850,22 @@ window.CASE_ENGINE = (function () {
                 cs.cred = clamp(cs.cred + 8, 0, 100);
                 cs.bal = clamp(cs.bal + 8, -50, 50);
               }
-              if (host.sfxCorrect) host.sfxCorrect();
+              if (host.sfxTap) host.sfxTap();
               softRedraw();
             } else if (fbEl) {
-              fbEl.innerHTML = `<div class="caso-feedback good">${hs.foundMsg}</div>`;
+              fbEl.innerHTML = `<div class="caso-feedback">${hs.foundMsg}</div>`;
             }
           } else {
             btn.classList.add('decoy-tapped');
             if (host.sfxTap) host.sfxTap();
-            if (fbEl) fbEl.innerHTML = `<div class="caso-feedback warn">🔎 ${hs.decoyMsg}</div>`;
+            if (fbEl) fbEl.innerHTML = `<div class="caso-feedback">🔎 ${hs.decoyMsg}</div>`;
           }
         });
       });
-      // Show latest found message if any
       const foundArr = cs.lightboxFound[lbKey] || [];
       if (foundArr.length && fbEl) {
         const lastHs = lb.hotspots.find(h => h.id === foundArr[foundArr.length - 1]);
-        if (lastHs) fbEl.innerHTML = `<div class="caso-feedback good"><strong>✓ ${lastHs.tag}</strong><br/>${lastHs.foundMsg}</div>`;
+        if (lastHs) fbEl.innerHTML = `<div class="caso-feedback"><strong>📌 ${lastHs.tag}</strong><br/>${lastHs.foundMsg}</div>`;
       }
       const contBtn = container.querySelector('#caso-lb-continue');
       if (contBtn) {
@@ -900,7 +881,7 @@ window.CASE_ENGINE = (function () {
     if (step.type === 'lightbox') {
       container.innerHTML = `
         <div class="caso-root">
-          ${renderHUD(cs, step, false)}
+          ${renderHUD(cs, step)}
           ${renderLightboxWidget(step, step.id, cs, '📌 Llevar hallazgos al Corcho del Despacho →')}
         </div>
       `;
@@ -912,77 +893,87 @@ window.CASE_ENGINE = (function () {
       return;
     }
 
-    // ---------- 5. ACT III CORKBOARD (EL CORCHO DEL DESPACHO) ----------
+    // ---------- 5. ACT III CORKBOARD (ZERO-SPOILER THEORY LOCK-IN!) ----------
     if (step.type === 'corkboard') {
-      const solvedCount = step.slots.filter(s => cs.corkSolved[s.id]).length;
-      const allSolved = solvedCount === step.slots.length;
-      if (allSolved && !cs.flags.hipotesis_corcho) {
-        cs.flags.hipotesis_corcho = true;
-        cs.cred = clamp(cs.cred + 10, 0, 100);
-        cs.bal = clamp(cs.bal + 10, -50, 50);
-      }
+      const pickedCount = step.slots.filter(s => cs.corkPicked[s.id] !== undefined).length;
+      const allPicked = pickedCount === step.slots.length;
 
       container.innerHTML = `
         <div class="caso-root">
-          ${renderHUD(cs, step, false)}
+          ${renderHUD(cs, step)}
           ${renderStage(step.scene, 'pau')}
           <div class="caso-cork">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <strong style="font-size:15px;color:#FFD166;">${step.title}</strong>
-              <span style="font-size:11.5px;font-weight:800;background:rgba(0,0,0,0.4);padding:4px 10px;border-radius:999px;">Hilos dorados: ${solvedCount}/3</span>
+              <span style="font-size:11.5px;font-weight:800;background:rgba(0,0,0,0.4);padding:4px 10px;border-radius:999px;">Hilos fijados: ${pickedCount}/3</span>
             </div>
             <p style="margin:0 0 12px;font-size:12.8px;color:#F8EFE2;">${step.subtitle}</p>
             ${step.slots.map(sl => {
-              const isOk = !!cs.corkSolved[sl.id];
+              const sel = cs.corkPicked[sl.id];
+              const isSet = sel !== undefined;
               const cA = DATA.CHARACTERS[sl.charA];
               const cB = DATA.CHARACTERS[sl.charB];
               return `
-                <div class="caso-cork-slot ${isOk ? 'solved' : ''}">
+                <div class="caso-cork-slot ${isSet ? 'solved' : ''}">
                   <div class="caso-cork-pair">
                     <img src="${cA.img}" alt="${cA.name}" />
-                    <span style="font-weight:900;color:${isOk ? '#CA8A04' : '#DC2626'};">${isOk ? '━━ 🔗 CONECTADO ━━' : '┈ ❓ ┈'}</span>
+                    <span style="font-weight:900;color:${isSet ? '#830065' : '#64748B'};">${isSet ? '━━ 📌 FIJADO ━━' : '┈ ❓ ┈'}</span>
                     <img src="${cB.img}" alt="${cB.name}" />
                     <strong style="font-size:12.5px;margin-left:4px;">${cA.name.split(' ')[0]} ↔ ${cB.name.split(' ')[0]}</strong>
                   </div>
                   <div style="font-size:13.2px;font-weight:700;margin-bottom:8px;">${sl.label}</div>
-                  ${isOk ? `
-                    <div style="font-size:12.8px;color:#854D0E;font-weight:700;">✅ ${sl.options.find(o => o.correct).text}</div>
-                  ` : `
-                    <div class="caso-cork-opts">
-                      ${sl.options.map((o, i) => `
-                        <button type="button" class="caso-cork-opt" data-cork-slot="${sl.id}" data-cork-opt="${i}">${o.text}</button>
-                      `).join('')}
-                    </div>
-                  `}
+                  <div class="caso-cork-opts">
+                    ${sl.options.map((o, i) => `
+                      <button type="button" class="caso-cork-opt" style="${sel === i ? 'border-color:#0284C7;background:#E0F2FE;font-weight:800;' : ''}" data-cork-slot="${sl.id}" data-cork-opt="${i}" ${cs.corkDone ? 'disabled' : ''}>
+                        ${sel === i ? '📌 ' : ''}${o.text}
+                      </button>
+                    `).join('')}
+                  </div>
                 </div>
               `;
             }).join('')}
-            <div id="caso-cork-msg"></div>
-            ${allSolved ? `
+            ${!cs.corkDone ? `
+              <button type="button" class="caso-primary-btn" style="margin-top:8px;${allPicked ? '' : 'opacity:0.5;'}" id="caso-cork-lock" ${allPicked ? '' : 'disabled'}>
+                📌 Fijar Teoría del Caso y pasar al Acto IV →
+              </button>
+            ` : `
               <button type="button" class="caso-primary-btn" style="margin-top:8px;" id="caso-cork-next">🌅 Amanece: Ir al Acto IV (Calle Colón) →</button>
-            ` : ''}
+            `}
           </div>
         </div>
       `;
       wireHUD();
-      container.querySelectorAll('[data-cork-slot]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sl = step.slots.find(s => s.id === btn.dataset.corkSlot);
-          const opt = sl.options[Number(btn.dataset.corkOpt)];
-          if (opt.correct) {
-            cs.corkSolved[sl.id] = true;
-            if (host.sfxCorrect) host.sfxCorrect();
+      if (!cs.corkDone) {
+        container.querySelectorAll('[data-cork-slot]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (host.sfxTap) host.sfxTap();
+            cs.corkPicked[btn.dataset.corkSlot] = Number(btn.dataset.corkOpt);
             softRedraw();
-          } else {
-            if (host.sfxWrong) host.sfxWrong();
-            const msg = container.querySelector('#caso-cork-msg');
-            if (msg) msg.innerHTML = '<div class="caso-feedback bad">❌ Ese hilo no encaja con las pruebas del expediente. Revisa tus documentos e inténtalo de nuevo.</div>';
-          }
+          });
         });
-      });
-      const nxt = container.querySelector('#caso-cork-next');
-      if (nxt) {
-        nxt.addEventListener('click', () => {
+        const lockBtn = container.querySelector('#caso-cork-lock');
+        if (lockBtn && allPicked) {
+          lockBtn.addEventListener('click', () => {
+            if (host.sfxTap) host.sfxTap();
+            let hits = 0;
+            step.slots.forEach(sl => {
+              const opt = sl.options[cs.corkPicked[sl.id]];
+              if (opt && opt.correct) hits++;
+            });
+            cs.corkDone = true;
+            if (hits === step.slots.length) {
+              cs.flags.hipotesis_corcho = true;
+              cs.cred = clamp(cs.cred + 10, 0, 100);
+              cs.bal = clamp(cs.bal + 10, -50, 50);
+            } else {
+              cs.bal = clamp(cs.bal - (3 - hits) * 4, -50, 50);
+            }
+            cs.stepIdx = Math.min(cs.stepIdx + 1, DATA.STEPS.length - 1);
+            persistAndRedraw();
+          });
+        }
+      } else {
+        container.querySelector('#caso-cork-next').addEventListener('click', () => {
           if (host.sfxTap) host.sfxTap();
           cs.stepIdx = Math.min(cs.stepIdx + 1, DATA.STEPS.length - 1);
           persistAndRedraw();
@@ -998,7 +989,7 @@ window.CASE_ENGINE = (function () {
 
       container.innerHTML = `
         <div class="caso-root" id="caso-cross-root">
-          ${renderHUD(cs, step, true)}
+          ${renderHUD(cs, step)}
           ${renderStage(step.scene, step.witness)}
           <div class="caso-testimony-box">
             <div class="caso-testimony-dots">
@@ -1010,8 +1001,8 @@ window.CASE_ENGINE = (function () {
             <p style="margin:0 0 10px;font-size:12.5px;color:#5C4E6D;">${step.subtitle}</p>
 
             ${cs.crossSolved ? `
-              <div class="caso-feedback good">
-                <strong style="font-size:15px;">🔥 ${step.successTitle}</strong><br/><br/>
+              <div class="caso-feedback">
+                <strong style="font-size:15px;color:#830065;">🔥 ${step.successTitle}</strong><br/><br/>
                 ${step.successText}
               </div>
               <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-cross-next">Enfrentar el contraataque de Beatriz Valls →</button>
@@ -1021,9 +1012,9 @@ window.CASE_ENGINE = (function () {
                 ${st.text}
               </div>
               ${pressed ? `
-                <div class="caso-feedback warn" style="margin-bottom:12px;">
+                <div class="caso-feedback" style="margin-bottom:12px;">
                   <strong>🎙️ Repregunta de Marta:</strong> ${st.press}
-                  ${st.unlockHint ? `<div style="margin-top:6px;font-weight:800;color:#991B1B;">${st.unlockHint}</div>` : ''}
+                  ${st.unlockHint ? `<div style="margin-top:6px;font-weight:700;color:#7E0060;">${st.unlockHint}</div>` : ''}
                 </div>
               ` : ''}
               <div id="caso-cross-err"></div>
@@ -1062,7 +1053,6 @@ window.CASE_ENGINE = (function () {
         });
         container.querySelector('#caso-st-obj').addEventListener('click', () => {
           if (host.sfxTap) host.sfxTap();
-          // Ensure key proof is present if player skipped invernadero so they aren't hard-locked (reverso always works!)
           renderExpedienteSheet(cs, evId => {
             if (!evId) return;
             const validList = st.contradictionEvidence || [];
@@ -1076,12 +1066,12 @@ window.CASE_ENGINE = (function () {
               cs.bal = clamp(cs.bal + 18, -50, 50);
               setTimeout(() => softRedraw(), 420);
             } else {
-              if (host.sfxWrong) host.sfxWrong();
+              if (host.sfxTap) host.sfxTap();
               cs.cred = clamp(cs.cred - 8, 0, 100);
               cs.bal = clamp(cs.bal - 6, -50, 50);
               const errEl = container.querySelector('#caso-cross-err');
               if (errEl) {
-                errEl.innerHTML = `<div class="caso-feedback bad" style="margin-bottom:10px;">🔨 Doña Amparo golpea con el lápiz verde: «Esa prueba no contradice esta frase concreta, letrada (-8 Credibilidad). Presione la declaración sobre el <strong>2 de octubre</strong> y mire bien la tinta o el reverso del papel.»</div>`;
+                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo golpea con el lápiz verde: «Esa prueba no contradice esta declaración concreta, letrada. Revise las fechas y presione la declaración clave antes de objetar.»</div>`;
               }
             }
           }, true);
@@ -1090,12 +1080,12 @@ window.CASE_ENGINE = (function () {
       return;
     }
 
-    // ---------- 7. INTERACTIVE 3-PILLAR CLOSING ARGUMENT ----------
+    // ---------- 7. INTERACTIVE 3-PILLAR CLOSING ARGUMENT (ZERO SPOILERS -> DIRECTLY TO SENTENCE!) ----------
     if (step.type === 'closing') {
       const allPicked = step.pillars.every(p => cs.closingPicked[p.id] !== undefined);
       container.innerHTML = `
         <div class="caso-root">
-          ${renderHUD(cs, step, true)}
+          ${renderHUD(cs, step)}
           ${renderStage(step.scene, step.speaker)}
           <div class="caso-card">
             <strong style="font-size:15.5px;color:#22183A;">${step.title}</strong>
@@ -1106,71 +1096,51 @@ window.CASE_ENGINE = (function () {
                 <div style="margin-bottom:13px;">
                   <div style="font-size:13px;font-weight:800;color:#830065;margin-bottom:6px;">${p.label}</div>
                   <div class="caso-choices" style="margin-top:0;">
-                    ${p.options.map((o, i) => {
-                      let cls = '';
-                      if (cs.closingDone) {
-                        if (i === sel) cls = o.correct ? 'is-correct' : 'is-wrong';
-                        else if (o.correct) cls = 'is-correct';
-                      } else if (i === sel) {
-                        cls = 'is-osint';
-                      }
-                      return `
-                        <button type="button" class="caso-choice-btn ${cls}" data-pil="${p.id}" data-pil-opt="${i}" ${cs.closingDone ? 'disabled' : ''}>
-                          <span class="caso-choice-letter">${i + 1}</span>
-                          <span>${o.text}</span>
-                        </button>
-                      `;
-                    }).join('')}
+                    ${p.options.map((o, i) => `
+                      <button type="button" class="caso-choice-btn ${i === sel ? 'is-osint' : ''}" data-pil="${p.id}" data-pil-opt="${i}">
+                        <span class="caso-choice-letter">${i + 1}</span>
+                        <span>${o.text}</span>
+                      </button>
+                    `).join('')}
                   </div>
                 </div>
               `;
             }).join('')}
-            ${!cs.closingDone ? `
-              <button type="button" class="caso-primary-btn" id="caso-closing-submit" ${allPicked ? '' : 'disabled style="opacity:0.5;"'}>
-                ⚖️ Elevar conclusiones a definitivas y escuchar Sentencia
-              </button>
-            ` : `
-              <button type="button" class="caso-primary-btn" id="caso-go-ending">🏛️ Escuchar la Sentencia y abrir Autopsia Jurídica →</button>
-            `}
+            <button type="button" class="caso-primary-btn" id="caso-closing-submit" ${allPicked ? '' : 'disabled style="opacity:0.5;"'}>
+              ⚖️ Elevar conclusiones a definitivas y escuchar la Sentencia
+            </button>
           </div>
         </div>
       `;
       wireHUD();
-      if (!cs.closingDone) {
-        container.querySelectorAll('[data-pil]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            if (host.sfxTap) host.sfxTap();
-            cs.closingPicked[btn.dataset.pil] = Number(btn.dataset.pilOpt);
-            softRedraw();
-          });
-        });
-        const sub = container.querySelector('#caso-closing-submit');
-        if (sub && allPicked) {
-          sub.addEventListener('click', () => {
-            let hits = 0;
-            step.pillars.forEach(p => {
-              const opt = p.options[cs.closingPicked[p.id]];
-              if (opt && opt.correct) hits++;
-            });
-            cs.closingDone = true;
-            cs.cred = clamp(cs.cred + (hits === 3 ? 12 : hits === 2 ? 4 : -10), 0, 100);
-            cs.bal = clamp(cs.bal + (hits === 3 ? 12 : hits === 2 ? 4 : -10), -50, 50);
-            playGavelSfx(host);
-            showObjectionSplash(hits === 3 ? 'VISTO PARA SENTENCIA' : 'CONCLUSIONES CERRADAS');
-            setTimeout(() => softRedraw(), 420);
-          });
-        }
-      } else {
-        container.querySelector('#caso-go-ending').addEventListener('click', () => {
+      container.querySelectorAll('[data-pil]').forEach(btn => {
+        btn.addEventListener('click', () => {
           if (host.sfxTap) host.sfxTap();
+          cs.closingPicked[btn.dataset.pil] = Number(btn.dataset.pilOpt);
+          softRedraw();
+        });
+      });
+      const sub = container.querySelector('#caso-closing-submit');
+      if (sub && allPicked) {
+        sub.addEventListener('click', () => {
+          let hits = 0;
+          step.pillars.forEach(p => {
+            const opt = p.options[cs.closingPicked[p.id]];
+            if (opt && opt.correct) hits++;
+          });
+          cs.closingDone = true;
+          cs.cred = clamp(cs.cred + (hits === 3 ? 12 : hits === 2 ? 4 : -10), 0, 100);
+          cs.bal = clamp(cs.bal + (hits === 3 ? 12 : hits === 2 ? 4 : -10), -50, 50);
+          playGavelSfx(host);
+          showObjectionSplash('VISTO PARA SENTENCIA');
           cs.stepIdx = DATA.STEPS.length - 1;
-          persistAndRedraw();
+          setTimeout(() => persistAndRedraw(), 550);
         });
       }
       return;
     }
 
-    // ---------- 8. ENDING + POST-CASE JURIDICAL AUTOPSY ----------
+    // ---------- 8. ENDING + FULL POST-CASE JURIDICAL AUTOPSY ----------
     const endCode = computeEnding(cs);
     const ending = DATA.ENDINGS[endCode];
     const rankOrder = { S: 5, A: 4, B: 3, C: 2, D: 1 };
@@ -1187,6 +1157,12 @@ window.CASE_ENGINE = (function () {
     const syncPct = Math.round((passedChecks / totalChecks) * 100);
     const osintScore = osintCount(cs);
 
+    const osintBreakdown = [
+      { flag: 'pepica_pillada', title: '🗺️ Coartada geográfica La Pepica vs. Ciutat de la Justícia', ideal: 'Son ~4,5 km (>50 min a pie) entre Av. Prof. López Piñero 14 y el Passeig de Neptú 6 (Malvarrosa).' },
+      { flag: 'ap7_pillado', title: '🛣️ Ticket de Peaje AP-7 (14/09/2024)', ideal: 'La autopista AP-7 entre Alicante y Tarragona dejó de ser de peaje el 1 de enero de 2020.' },
+      { flag: 'mascleta_pillada', title: '🧨 Mascletà del 20 de marzo de 2024', ideal: 'Las Fallas acaban el 19 de marzo con la Cremà: el 20 de marzo no hay Mascletà en València.' }
+    ];
+
     container.innerHTML = `
       <div class="caso-root">
         <div class="caso-cover">
@@ -1199,34 +1175,48 @@ window.CASE_ENGINE = (function () {
             <p class="caso-cover-sub" style="font-style:italic;color:#F8EFE2;">${ending.epilogue}</p>
             <div class="caso-pill-row">
               <span class="caso-pill">🎯 Sincronía Final Ideal: ${syncPct}% (${passedChecks}/${totalChecks})</span>
-              <span class="caso-pill">⚖️ Credibilidad: ${cs.cred}%</span>
+              <span class="caso-pill">⚖️ Credibilidad final: ${cs.cred}%</span>
+              <span class="caso-pill">🤝 Confianza Clara: ${cs.trust}%</span>
               <span class="caso-pill">🔍 Sabueso de Campo: ${osintScore}/3</span>
             </div>
           </div>
         </div>
 
         <div class="caso-card">
-          <strong style="font-size:16.5px;color:#22183A;">🔬 AUTOPSIA JURÍDICA · Tu Ruta vs. Final Ideal (Final S)</strong>
+          <strong style="font-size:16.5px;color:#22183A;">🔬 AUTOPSIA JURÍDICA · Ahora ves por qué obtuviste este final</strong>
           <p style="margin:5px 0 12px;font-size:13px;color:#5C4E6D;">
-            Revisa cada decisión clave del caso, su fundamento legal exacto del temario UV y por qué inclinó la sentencia.
+            Durante la partida no te avisamos si acertabas o fallabas. Aquí tienes el desglose completo de tus decisiones frente al <strong>Final Ideal (S)</strong>, con la ley exacta y el profesor UV correspondiente.
           </p>
+
           ${DATA.IDEAL_AUTOPSY_CHECKLIST.map(item => {
             const rec = cs.audit[item.id];
             const status = !rec ? 'partial' : rec.ok ? 'ok' : 'miss';
-            const icon = !rec ? '⏭️ No jugada' : rec.ok ? '✅ Clavado' : '❌ Error decisivo';
+            const icon = !rec ? '⏭️ No visitado' : rec.ok ? '✅ Acierto' : '❌ Error decisivo';
             return `
               <div class="caso-autopsy-row ${status}">
                 <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;">
                   <strong style="font-size:13.5px;color:#22183A;">Acto ${item.act} · ${item.title}</strong>
                   <span style="font-size:11.5px;font-weight:800;">${icon}</span>
                 </div>
-                <div style="font-size:12.5px;line-height:1.45;color:#3E324D;">
-                  <strong>Ruta Ideal:</strong> ${item.ideal}
-                </div>
+                ${rec ? `<div style="font-size:12.3px;color:#4B3D5C;margin-bottom:4px;"><strong>Tu decisión:</strong> <em>«${rec.chosen}»</em></div>` : ''}
+                ${rec && rec.autopsyReason ? `<div style="font-size:12.5px;line-height:1.45;color:#241B30;margin-bottom:4px;"><strong>Análisis jurídico:</strong> ${rec.autopsyReason}</div>` : ''}
+                ${(!rec || !rec.ok) ? `<div style="font-size:12.3px;line-height:1.45;color:#166534;"><strong>Ruta Ideal (Final S):</strong> ${item.ideal}</div>` : ''}
                 <span class="caso-law-chip">📚 ${item.law}</span>
               </div>
             `;
           }).join('')}
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed #DFD4EB;">
+            <strong style="font-size:14.5px;color:#22183A;">🔍 Verificaciones de Campo Reales (${osintScore}/3)</strong>
+            <div style="margin-top:8px;">
+              ${osintBreakdown.map(o => `
+                <div class="caso-autopsy-row ${cs.flags[o.flag] ? 'ok' : 'partial'}">
+                  <strong style="font-size:13px;">${cs.flags[o.flag] ? '✅ Cazaste la mentira:' : '🔎 Se te escapó:'} ${o.title}</strong>
+                  <div style="font-size:12.3px;color:#3E324D;margin-top:3px;">${o.ideal}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
 
           <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed #DFD4EB;">
             <strong style="font-size:14px;color:#22183A;">↺ Rebobinar a un Acto para intentar el Final Ideal (S)</strong>
