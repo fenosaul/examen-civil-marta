@@ -7,7 +7,8 @@
 
   const SUPABASE_URL = 'https://ohhebnagbljzpmxbtblw.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_aCvUsyFbbJkmrEN2dmw3Ng_PLF-aFo5';
-  const SYNTHETIC_DOMAIN = 'trencivil.app';
+  const SYNTHETIC_PREFIX = 'trencivil.';
+  const SYNTHETIC_DOMAIN = 'gmail.com';
 
   let client = null;
   if (window.supabase && typeof window.supabase.createClient === 'function') {
@@ -35,7 +36,7 @@
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9._-]/g, '');
     return {
-      email: cleanUser ? `${cleanUser}@${SYNTHETIC_DOMAIN}` : '',
+      email: cleanUser ? `${SYNTHETIC_PREFIX}${cleanUser}@${SYNTHETIC_DOMAIN}` : '',
       username: trimmed
     };
   }
@@ -47,7 +48,7 @@
     if (msg.includes('password should be at least') || msg.includes('weak_password')) return 'La contraseña debe tener al menos 6 caracteres.';
     if (msg.includes('email not confirmed')) return 'Tu cuenta necesita confirmación de email (revisa que "Confirm email" esté desactivado en Supabase).';
     if (msg.includes('rate limit') || msg.includes('too many requests')) return 'Demasiados intentos seguidos. Espera un minuto y vuelve a probar.';
-    if (msg.includes('invalid email') || msg.includes('unable to validate email')) return 'Usa solo letras, números, puntos o guiones en el nombre de usuario.';
+    if (msg.includes('invalid email') || msg.includes('unable to validate email') || msg.includes('is invalid')) return 'Usa solo letras o números en el nombre de usuario (ej. marta o saul).';
     if (msg.includes('network') || msg.includes('fetch')) return 'Sin conexión a internet. Puedes seguir jugando en local y se sincronizará luego.';
     return (err && err.message) || 'No se pudo completar la operación. Inténtalo de nuevo.';
   }
@@ -56,10 +57,9 @@
     if (!user) return '';
     if (user.user_metadata && user.user_metadata.username) return user.user_metadata.username;
     if (user.email) {
-      if (user.email.endsWith(`@${SYNTHETIC_DOMAIN}`)) {
-        return user.email.slice(0, -(`@${SYNTHETIC_DOMAIN}`).length);
-      }
-      return user.email.split('@')[0];
+      const local = user.email.split('@')[0];
+      if (local.startsWith(SYNTHETIC_PREFIX)) return local.slice(SYNTHETIC_PREFIX.length);
+      return local;
     }
     return 'Estudiante';
   }
