@@ -1087,3 +1087,157 @@
   font-weight: 800;
   cursor: pointer;
 }
+
+/* =====================================================================
+   VISUAL NOVEL DIALOGUE STREAM, BLACK-INK LETTER & UPGRADED LIGHTBOX
+   ===================================================================== */
+.caso-vn-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.caso-vn-bubble {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #F9F5FC;
+  border: 1.5px solid #E5DCEF;
+  border-radius: 14px;
+  padding: 10px 12px;
+  animation: casoFadeIn 0.22s ease;
+}
+
+.caso-vn-bubble.is-marta {
+  background: #FDF2FA;
+  border-color: #E7B8DB;
+}
+
+.caso-vn-bubble.is-narration {
+  background: #FFFBF0;
+  border-color: #EED9A5;
+  font-style: italic;
+}
+
+.caso-vn-bubble.is-dramatic {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+}
+
+.caso-vn-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #830065;
+  flex-shrink: 0;
+}
+
+.caso-vn-speaker {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #7E0060;
+  margin-bottom: 2px;
+}
+
+.caso-vn-text {
+  font-size: 14.3px;
+  line-height: 1.5;
+  color: #241B30;
+}
+
+.caso-vn-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+@keyframes casoFadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Handwritten Black-Ink Letter (Carta en Tinta Negra) */
+.caso-letter-paper {
+  background: linear-gradient(180deg, #FDF8EC 0%, #F7EDD5 100%);
+  border: 2px solid #C8B185;
+  border-radius: 12px;
+  padding: 18px 16px;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1A1612;
+  box-shadow: inset 0 0 28px rgba(139, 108, 60, 0.16), 0 8px 22px rgba(34, 24, 58, 0.16);
+  position: relative;
+}
+
+.caso-wax-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #991B1B;
+  color: #FEF2F2;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  letter-spacing: 0.4px;
+}
+
+.caso-letter-body p {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+
+.caso-letter-sig-black {
+  text-align: right;
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: 24px;
+  color: #111111;
+  margin-top: 8px;
+}
+
+/* Subtle realistic forensic hotspots (no giveaway dashed outline on every line) */
+.caso-hotspot-clean {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  padding: 7px 9px;
+  margin: 4px 0;
+  font-family: inherit;
+  font-size: 13.3px;
+  line-height: 1.52;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.caso-hotspot-clean:hover {
+  background: rgba(254, 243, 199, 0.55);
+  border-color: rgba(180, 83, 9, 0.35);
+}
+
+.caso-hotspot-clean.found {
+  background: #FEF08A;
+  border: 2px solid #CA8A04;
+  color: #1C1917;
+  font-weight: 700;
+}
+
+.caso-hotspot-clean.decoy-tapped {
+  background: rgba(148, 163, 184, 0.14);
+  color: #57534E;
+}
+
+.caso-doc-cramped {
+  font-size: 9.8px !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.25px;
+  padding-top: 3px !important;
+  padding-bottom: 2px !important;
+}
