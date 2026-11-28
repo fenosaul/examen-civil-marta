@@ -8,6 +8,7 @@ window.CASE_ENGINE = (function () {
   let activeAudioEl = null;
   let activeAudioBox = null;
   let activeAudioSrc = null;
+  let activeAudioId = null;
 
   function stopAudio() {
     if (activeAudioEl) {
@@ -24,6 +25,7 @@ window.CASE_ENGINE = (function () {
       activeAudioBox = null;
     }
     activeAudioSrc = null;
+    activeAudioId = null;
   }
 
   function defaultCaseState() {
@@ -255,10 +257,22 @@ window.CASE_ENGINE = (function () {
         });
       }
       if (playBtn) {
+        const boxId = box.dataset.audioId;
+        const boxSrc = box.dataset.audioSrc;
+        // Re-sync live audio button across dialogue DOM redraws!
+        if (activeAudioEl && activeAudioId === boxId && activeAudioSrc === boxSrc) {
+          activeAudioBox = box;
+          if (!activeAudioEl.paused) {
+            box.classList.add('playing');
+            playBtn.textContent = '⏸';
+          }
+        }
         playBtn.addEventListener('click', () => {
           const src = box.dataset.audioSrc;
-          // True pause & resume when tapping the same audio box!
-          if (activeAudioBox === box && activeAudioEl && activeAudioSrc === src) {
+          const audId = box.dataset.audioId;
+          // True pause & resume matched by audioId/src even after DOM redraw!
+          if (activeAudioEl && activeAudioId === audId && activeAudioSrc === src) {
+            activeAudioBox = box;
             if (!activeAudioEl.paused) {
               activeAudioEl.pause();
               box.classList.remove('playing');
@@ -278,6 +292,7 @@ window.CASE_ENGINE = (function () {
           activeAudioEl = a;
           activeAudioBox = box;
           activeAudioSrc = src;
+          activeAudioId = audId;
           box.classList.add('playing');
           playBtn.textContent = '⏸';
           a.play().catch(() => {
@@ -415,44 +430,45 @@ window.CASE_ENGINE = (function () {
     `;
   }
 
-  // ==================== VISUAL EXPEDIENTE (GRAFO SVG + MAPA SVG + CARDS) ====================
+  // ==================== VISUAL EXPEDIENTE (GRAFO SVG + MAPA REAL + CARDS) ====================
   function renderCaseGraphHtml(cs, selectedNodeId) {
     const DATA = window.CASE_DATA;
     const met = new Set(Array.isArray(cs.metCharacters) && cs.metCharacters.length ? cs.metCharacters : ['marta', 'pau', 'clara']);
     const hasEv = id => cs.evidence.includes(id);
 
     const nodes = [
-      { id: 'villa', kind: 'entity', label: 'Villa Miralles', sub: 'Fincas 4.102 & 4.103', x: 180, y: 138, r: 26, color: '#F59E0B', icon: '🏡', unlocked: true, bio: 'Patrimonio en disputa en Altea: Alquería e Invernadero (Finca 4.102, personal de Consuelo) + Acantilado (Finca 4.103, 82% del activo de Cítricos Miralles, S.L., tasado en 14 M€).', evs: ['ev_testamento', 'ev_fotocopia', 'ev_reverso'] },
-      { id: 'brisa', kind: 'entity', label: 'Brisa Levantina', sub: hasEv('ev_irregular') ? 'Irregular >1 año' : 'Compradora S.L.', x: 292, y: 204, r: 22, color: '#EF4444', icon: '🏢', unlocked: hasEv('ev_fotocopia'), bio: hasEv('ev_irregular') ? 'Sociedad devenida irregular (art. 39 LSC): escritura de agosto de 2025 sin inscribir tras 14 meses. Sus socios efectivos responden solidariamente.' : 'Mercantil compradora que figura en la fotocopia del 14/09/2026 por apenas 1,8 M€.', evs: ['ev_irregular', 'ev_fotocopia'] },
-      { id: 'clara', kind: 'char', x: 72, y: 74, r: 22, color: '#10B981', unlocked: met.has('clara'), evs: ['ev_testamento', 'ev_recibo45', 'ev_carpeta_negra'] },
-      { id: 'pau', kind: 'char', x: 180, y: 42, r: 19, color: '#38BDF8', unlocked: met.has('pau'), evs: ['ev_irregular', 'ev_reverso'] },
+      { id: 'villa', kind: 'entity', label: 'Villa Miralles', sub: '4.102 Personal · 4.103 S.L.', x: 180, y: 138, r: 26, color: '#F59E0B', icon: '🏡', unlocked: true, bio: 'Patrimonio en Altea: Alquería e Invernadero (Finca 4.102, propiedad personal de Consuelo heredada por Clara) + Acantilado (Finca 4.103, 82% del patrimonio de Cítricos y Fincas Miralles, S.L., de la que Clara hereda el 85%).', evs: ['ev_testamento', 'ev_fotocopia', 'ev_reverso'] },
+      { id: 'brisa', kind: 'entity', label: 'Brisa Levantina', sub: hasEv('ev_irregular') ? 'Irregular >1 año (39 LSC)' : 'Compradora S.L.', x: 292, y: 204, r: 22, color: '#EF4444', icon: '🏢', unlocked: hasEv('ev_fotocopia'), bio: hasEv('ev_irregular') ? 'Sociedad devenida irregular (art. 39 LSC): escritura de agosto de 2025 sin inscribir tras 14 meses. Sus socios efectivos responden solidariamente.' : 'Mercantil compradora que figura en la fotocopia del 14/09/2026 por apenas 1,8 M€.', evs: ['ev_irregular', 'ev_fotocopia'] },
+      { id: 'clara', kind: 'char', x: 70, y: 72, r: 22, color: '#10B981', unlocked: met.has('clara'), evs: ['ev_testamento', 'ev_recibo45', 'ev_carpeta_negra'] },
+      { id: 'pau', kind: 'char', x: 180, y: 40, r: 19, color: '#38BDF8', unlocked: met.has('pau'), evs: ['ev_irregular', 'ev_reverso'] },
       { id: 'mateu', kind: 'char', x: 64, y: 196, r: 21, color: '#22C55E', unlocked: met.has('mateu'), evs: ['ev_cuaderno_pluma', 'ev_ticket_ap7'] },
-      { id: 'alvaro', kind: 'char', x: 288, y: 74, r: 22, color: '#F97316', unlocked: met.has('alvaro') || cs.stepIdx >= 1, evs: ['ev_fotocopia', 'ev_mascleta'] },
-      { id: 'ines', kind: 'char', x: 180, y: 236, r: 22, color: '#DC2626', unlocked: met.has('ines'), evs: ['ev_recibo45', 'ev_ticket_ap7', 'ev_acta_lph', 'ev_llamada_ines'] },
+      { id: 'alvaro', kind: 'char', x: 288, y: 72, r: 22, color: '#F97316', unlocked: met.has('alvaro') || cs.stepIdx >= 1, evs: ['ev_fotocopia', 'ev_mascleta'] },
+      { id: 'ines', kind: 'char', x: 180, y: 238, r: 22, color: '#DC2626', unlocked: met.has('ines'), evs: ['ev_recibo45', 'ev_ticket_ap7', 'ev_acta_lph', 'ev_llamada_ines'] },
       { id: 'beatriz', kind: 'char', x: 304, y: 138, r: 21, color: '#A855F7', unlocked: met.has('beatriz'), evs: ['ev_pepica_map'] },
-      { id: 'hector', kind: 'char', x: 72, y: 252, r: 19, color: '#EAB308', unlocked: met.has('hector'), evs: ['ev_servilleta'] }
+      { id: 'hector', kind: 'char', x: 70, y: 254, r: 19, color: '#EAB308', unlocked: met.has('hector'), evs: ['ev_servilleta'] }
     ];
 
     const byId = {};
     nodes.forEach(n => { byId[n.id] = n; });
 
     const edges = [
-      { from: 'clara', to: 'villa', label: 'Heredera única', color: '#10B981', show: true },
-      { from: 'alvaro', to: 'villa', label: 'Venta 1,8 M€', color: '#F97316', show: byId.alvaro.unlocked },
-      { from: 'beatriz', to: 'alvaro', label: 'Abogada rival', color: '#A855F7', show: byId.beatriz.unlocked },
-      { from: 'alvaro', to: 'brisa', label: 'Contrato 14/09', color: '#EF4444', show: byId.alvaro.unlocked && byId.brisa.unlocked },
-      { from: 'mateu', to: 'villa', label: cs.flags.mateu_aliado ? 'Pluma rota 20/09' : 'Invernadero', color: '#22C55E', show: byId.mateu.unlocked },
-      { from: 'ines', to: 'brisa', label: hasEv('ev_llamada_ines') ? 'Pacto hotelero' : 'Finanzas S.L.', color: '#EF4444', show: byId.ines.unlocked && byId.brisa.unlocked },
-      { from: 'ines', to: 'clara', label: 'Recibo 45k€ rojo', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_recibo45') },
-      { from: 'ines', to: 'mateu', label: 'Ticket AP-7', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_ticket_ap7') },
-      { from: 'hector', to: 'beatriz', label: 'Ex-pareja', color: '#EAB308', show: byId.hector.unlocked && byId.beatriz.unlocked },
-      { from: 'hector', to: 'villa', label: 'Servilleta Pepica', color: '#EAB308', show: byId.hector.unlocked && hasEv('ev_servilleta') },
-      { from: 'pau', to: 'villa', label: hasEv('ev_reverso') ? 'Albarán ago 26' : 'Investigación', color: '#38BDF8', show: true }
+      { from: 'clara', to: 'villa', label: 'Heredera única', full: 'Clara hereda Finca 4.102 (Alquería) + 85% de Cítricos Miralles, S.L. (Finca 4.103).', color: '#10B981', show: true },
+      { from: 'alvaro', to: 'villa', label: 'Venta 1,8 M€', full: 'Álvaro (administrador S.L.) impulsa la venta del Acantilado por 1,8 M€ (tasado en 14 M€).', color: '#F97316', show: byId.alvaro.unlocked },
+      { from: 'beatriz', to: 'alvaro', label: 'Abogada rival', full: 'Beatriz Valls dirige la defensa de Álvaro y Cítricos Miralles, S.L.', color: '#A855F7', show: byId.beatriz.unlocked },
+      { from: 'alvaro', to: 'brisa', label: 'Contrato 14/09', full: 'Álvaro defiende la eficacia del contrato privado del 14/09/2026 con Brisa Levantina.', color: '#EF4444', show: byId.alvaro.unlocked && byId.brisa.unlocked },
+      { from: 'mateu', to: 'villa', label: cs.flags.mateu_aliado ? 'Pluma rota 20/09' : 'Invernadero', full: cs.flags.mateu_aliado ? 'Mateu presenció la rotura de la pluma verde el 20/09/2026 y custodia el Cuaderno.' : 'Mateu lleva 40 años cuidando Villa Miralles y su invernadero.', color: '#22C55E', show: byId.mateu.unlocked },
+      { from: 'ines', to: 'brisa', label: hasEv('ev_llamada_ines') ? 'Pacto hotelero' : 'Finanzas S.L.', full: hasEv('ev_llamada_ines') ? 'Inés negocia en secreto la dirección del futuro complejo hotelero tras la venta.' : 'Inés controla la contabilidad, carpetas y actas de Cítricos Miralles, S.L.', color: '#EF4444', show: byId.ines.unlocked && byId.brisa.unlocked },
+      { from: 'ines', to: 'clara', label: 'Recibo 45k€ rojo', full: 'Inés gestionó el adelanto B2B de 45.000 € de Clara con una fecha añadida en bolígrafo rojo.', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_recibo45') },
+      { from: 'ines', to: 'mateu', label: 'Ticket AP-7', full: 'Inés presionó a Mateu con un supuesto ticket de peaje de la AP-7 del 14/09/2026.', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_ticket_ap7') },
+      { from: 'hector', to: 'beatriz', label: 'Ex-pareja', full: 'Héctor fue pareja de Beatriz hasta el escándalo contable de hace doce años.', color: '#EAB308', show: byId.hector.unlocked && byId.beatriz.unlocked },
+      { from: 'hector', to: 'villa', label: 'Servilleta Pepica', full: 'Héctor conserva el pacto parasocial firmado en La Pepica sobre el Acantilado.', color: '#EAB308', show: byId.hector.unlocked && hasEv('ev_servilleta') },
+      { from: 'pau', to: 'villa', label: hasEv('ev_reverso') ? 'Albarán ago 26' : 'Investigación', full: hasEv('ev_reverso') ? 'Pau ayuda a destapar el albarán citrícola de agosto blanqueado en el reverso.' : 'Pau te asiste en la investigación registral y documental desde Russafa.', color: '#38BDF8', show: true }
     ].filter(e => e.show);
 
     const active = byId[selectedNodeId] && byId[selectedNodeId].unlocked ? byId[selectedNodeId] : byId.villa;
     const activeChar = active.kind === 'char' ? DATA.CHARACTERS[active.id] : null;
     const activeEvs = (active.evs || []).filter(id => hasEv(id)).map(id => DATA.EVIDENCE[id]).filter(Boolean);
+    const activeRels = edges.filter(e => e.from === active.id || e.to === active.id);
     const metCount = Object.keys(DATA.CHARACTERS).filter(id => met.has(id)).length;
 
     const svgDefs = nodes.filter(n => n.kind === 'char' && n.unlocked).map(n => `
@@ -462,12 +478,9 @@ window.CASE_ENGINE = (function () {
     const svgEdges = edges.map(e => {
       const a = byId[e.from];
       const b = byId[e.to];
-      const mx = Math.round((a.x + b.x) / 2);
-      const my = Math.round((a.y + b.y) / 2);
+      const isTouchingActive = e.from === active.id || e.to === active.id;
       return `
-        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${e.color}" stroke-width="2" stroke-opacity="0.72" stroke-dasharray="${e.color === '#F43F5E' ? '4,3' : ''}" />
-        <rect x="${mx - 36}" y="${my - 8}" width="72" height="15" rx="7" fill="#171126" fill-opacity="0.88" stroke="${e.color}" stroke-width="0.8" />
-        <text x="${mx}" y="${my + 3}" text-anchor="middle" fill="#FFFDF8" font-size="7.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">${e.label}</text>
+        <line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${e.color}" stroke-width="${isTouchingActive ? 2.8 : 1.7}" stroke-opacity="${isTouchingActive ? 0.95 : 0.48}" stroke-dasharray="${e.color === '#F43F5E' ? '4,3' : ''}" />
       `;
     }).join('');
 
@@ -486,7 +499,7 @@ window.CASE_ENGINE = (function () {
           <g class="caso-graph-node" data-graph-node="${n.id}" role="button" tabindex="0" aria-label="${n.label}">
             <circle cx="${n.x}" cy="${n.y}" r="${n.r + (isSel ? 3 : 0)}" fill="#261B3E" stroke="${isSel ? '#FFD166' : n.color}" stroke-width="${isSel ? 3.2 : 2.2}" />
             <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="16">${n.icon}</text>
-            <text x="${n.x}" y="${n.y + n.r + 12}" text-anchor="middle" fill="#FFF8EC" font-size="8.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${n.label}</text>
+            <text x="${n.x}" y="${n.y + n.r + 12}" text-anchor="middle" fill="#FFF8EC" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${n.label}</text>
           </g>
         `;
       }
@@ -496,7 +509,7 @@ window.CASE_ENGINE = (function () {
         <g class="caso-graph-node" data-graph-node="${n.id}" role="button" tabindex="0" aria-label="${ch.name}">
           <circle cx="${n.x}" cy="${n.y}" r="${n.r + (isSel ? 2.5 : 0)}" fill="#1B1526" stroke="${isSel ? '#FFD166' : n.color}" stroke-width="${isSel ? 3.2 : 2.2}" />
           <image href="${ch.img}" x="${n.x - n.r + 2}" y="${n.y - n.r + 2}" width="${(n.r - 2) * 2}" height="${(n.r - 2) * 2}" clip-path="url(#clip-${n.id})" preserveAspectRatio="xMidYMid slice" />
-          <text x="${n.x}" y="${n.y + n.r + 11}" text-anchor="middle" fill="#FFFDF8" font-size="8.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${firstName}</text>
+          <text x="${n.x}" y="${n.y + n.r + 11}" text-anchor="middle" fill="#FFFDF8" font-size="9" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${firstName}</text>
         </g>
       `;
     }).join('');
@@ -530,9 +543,15 @@ window.CASE_ENGINE = (function () {
             <div style="font-size:11.5px;font-weight:700;color:#830065;">${activeChar ? activeChar.role : active.sub}</div>
           </div>
         </div>
-        <p style="margin:0 0 8px;font-size:12.6px;line-height:1.45;color:#3E324D;">${activeChar ? activeChar.bio : active.bio}</p>
+        <p style="margin:0 0 6px;font-size:12.5px;line-height:1.45;color:#3E324D;">${activeChar ? activeChar.bio : active.bio}</p>
+        ${activeRels.length ? `
+          <div style="font-size:10.8px;font-weight:800;color:#6B5D7A;margin-top:4px;">VÍNCULOS DESTAPADOS (${activeRels.length}):</div>
+          <div class="caso-rel-list">
+            ${activeRels.map(r => `<div class="caso-rel-item" style="border-left-color:${r.color};"><strong>${r.label}:</strong> ${r.full}</div>`).join('')}
+          </div>
+        ` : ''}
         ${activeEvs.length ? `
-          <div style="font-size:11px;font-weight:800;color:#6B5D7A;margin-bottom:4px;">PRUEBAS VINCULADAS EN TU EXPEDIENTE:</div>
+          <div style="font-size:10.8px;font-weight:800;color:#6B5D7A;margin-bottom:4px;">PRUEBAS VINCULADAS EN TU EXPEDIENTE:</div>
           <div class="caso-ev-pills">
             ${activeEvs.map(e => `<span class="caso-ev-pill ${e.id === 'ev_llamada_ines' ? 'danger' : ''}">${e.icon} ${e.title}</span>`).join('')}
           </div>
@@ -541,71 +560,191 @@ window.CASE_ENGINE = (function () {
     `;
   }
 
-  function renderCaseMapHtml(cs, selectedPinId) {
+  function renderCaseMapHtml(cs, selectedPinId, mapView) {
     const DATA = window.CASE_DATA;
     const done = id => (cs.agendaDone || []).includes(id);
     const hasEv = id => cs.evidence.includes(id);
+    const view = mapView === 'coast' ? 'coast' : 'valencia';
 
-    const pins = [
-      { id: 'russafa', x: 96, y: 66, label: 'Russafa', sub: 'Despacho de Marta', city: 'València', status: done('russafa') ? 'done' : 'open', img: './assets/caso/escena-despacho-dia.jpg', desc: 'Tu despacho y base de operaciones. Aquí llega Clara desde Altea (2h por AP-7), Pau trae las carpetas de Brisa Levantina y analizas el original al trasluz.', evs: ['ev_fotocopia', 'ev_irregular', 'ev_reverso'] },
-      { id: 'carme', x: 56, y: 42, label: 'El Carme', sub: 'Bar El Fondillón', city: 'València', status: done('carme') ? 'done' : 'open', img: './assets/caso/escena-bar-carme.jpg', desc: 'Bar de jazz de Héctor Miralles, sobrino desterrado de la familia y antigua pareja de Beatriz Valls. Guarda la Servilleta de La Pepica.', evs: ['ev_servilleta'] },
-      { id: 'colon', x: 138, y: 54, label: 'Calle Colón', sub: 'Sede Cítricos S.L.', city: 'València', status: done('colon') ? 'done' : 'open', img: './assets/caso/escena-calle-colon.jpg', desc: 'Sede social de Cítricos y Fincas Miralles, S.L. (domicilio que fija el fuero civil de València, art. 51 LEC). Despacho de Álvaro, Inés y escenario del MASC.', evs: ['ev_mascleta', 'ev_llamada_ines'] },
-      { id: 'justicia', x: 146, y: 102, label: 'Ciutat Justícia', sub: 'Sala 4 · Av. López Piñero 14', city: 'València', status: cs.stepIdx >= 10 ? 'done' : 'court', img: './assets/caso/escena-ciudad-justicia.jpg?v=amparo', desc: 'Juzgado de Primera Instancia (Magistrada Doña Amparo Seguí Pons). A casi 4,5 km de la playa de la Malvarrosa.', evs: ['ev_pepica_map'] },
-      { id: 'pepica', x: 248, y: 74, label: 'La Pepica', sub: 'Malvarrosa (~4,5 km)', city: 'València', status: cs.flags.pepica_pillada ? 'done' : 'clue', img: './assets/caso/escena-epilogo-atardecer.jpg', desc: 'Passeig de Neptú 6 (Playa de la Malvarrosa). A más de 50 minutos a pie desde la Ciutat de la Justícia: imposible ir en 2 minutos cruzando la acera.', evs: ['ev_pepica_map'], hidden: !hasEv('ev_pepica_map') },
-      { id: 'altea', x: 222, y: 204, label: 'Villa Miralles', sub: 'Altea · 130 km (~2h AP-7)', city: 'Alacant', status: (done('invernadero') && done('clara_altea')) ? 'done' : 'open', img: './assets/caso/escena-villa-miralles.jpg', desc: 'Finca completa en Altea (Alacant): Alquería e Invernadero de Mateu (Finca 4.102, personal de Consuelo), Casa-Taller de Clara y Acantilado (Finca 4.103, 82% de la S.L.).', evs: ['ev_testamento', 'ev_cuaderno_pluma', 'ev_carpeta_negra'] }
+    const cityPins = [
+      {
+        id: 'carme', x: 108, y: 78, label: 'El Carme', sub: 'Bar El Fondillón', city: 'Ciutat Vella · València',
+        status: done('carme') ? 'done' : 'open', img: './assets/caso/escena-bar-carme.jpg',
+        desc: done('carme')
+          ? 'Bar de jazz de Héctor Miralles (antigua pareja de Beatriz Valls). Te entregó la Servilleta de La Pepica y reveló cómo actúa Beatriz cuando sus clientes le mienten.'
+          : 'Barrio histórico dentro de la curva del Turia. Punto de investigación pendiente en tu Agenda del Acto II.',
+        evs: ['ev_servilleta']
+      },
+      {
+        id: 'colon', x: 152, y: 112, label: 'Calle Colón', sub: 'Sede Cítricos S.L.', city: 'Ensanche · València',
+        status: done('colon') ? 'done' : 'open', img: './assets/caso/escena-calle-colon.jpg',
+        desc: done('colon')
+          ? 'Sede social de Cítricos y Fincas Miralles, S.L. (domicilio que fundamenta el fuero civil de València ex arts. 51 y 53 LEC). Despacho de Álvaro e Inés y sede de la negociación MASC.'
+          : 'Sede social de Cítricos y Fincas Miralles, S.L. en el centro comercial de València. Pendiente de visita.',
+        evs: ['ev_mascleta', 'ev_llamada_ines']
+      },
+      {
+        id: 'russafa', x: 132, y: 152, label: 'Russafa', sub: 'Despacho de Marta', city: 'L’Eixample · València',
+        status: done('russafa') ? 'done' : 'open', img: './assets/caso/escena-despacho-dia.jpg',
+        desc: done('russafa')
+          ? 'Tu despacho en Russafa. Aquí recibes a Clara, revisas las carpetas que trajo Pau (Brisa Levantina irregular y dosier contable) y examinas el contrato original al trasluz.'
+          : 'Tu despacho en el barrio de Russafa, base de operaciones de Marta y Pau.',
+        evs: ['ev_fotocopia', 'ev_irregular', 'ev_reverso']
+      },
+      {
+        id: 'justicia', x: 204, y: 178, label: 'Ciutat Justícia', sub: 'Av. Prof. López Piñero 14', city: 'Junto al Jardín del Turia · València',
+        status: cs.stepIdx >= 10 ? 'done' : 'court', img: './assets/caso/escena-ciudad-justicia.jpg?v=amparo',
+        desc: cs.flags.pepica_pillada
+          ? 'Sección Civil del Tribunal de Instancia (Sala 4 · Doña Amparo Seguí Pons). Situada junto a la Ciutat de les Arts, a ~4,5 km (>50 min a pie) de la Playa de la Malvarrosa.'
+          : 'Av. Prof. López Piñero 14, junto al tramo final del Jardín del Turia. Sede de la Sala 4 de la Sección Civil del Tribunal de Instancia.',
+        evs: ['ev_pepica_map']
+      },
+      {
+        id: 'pepica', x: 304, y: 88, label: 'La Pepica', sub: 'Passeig de Neptú 6', city: 'Playa de la Malvarrosa · València',
+        status: cs.flags.pepica_pillada ? 'done' : 'clue', img: './assets/caso/escena-epilogo-atardecer.jpg',
+        desc: cs.flags.pepica_pillada
+          ? 'Restaurante histórico en el paseo marítimo de la Malvarrosa (~4,5 km y >50 minutos a pie desde la Ciutat de la Justícia: imposible ir en 2 minutos cruzando la acera).'
+          : 'Restaurante en primera línea de la Playa de la Malvarrosa. Coartada geográfica pendiente de contrastar en tu investigación.',
+        evs: ['ev_pepica_map'],
+        hidden: !hasEv('ev_pepica_map')
+      }
     ].filter(p => !p.hidden);
 
-    const active = pins.find(p => p.id === selectedPinId) || pins[pins.length - 1];
-    const activeEvs = active.evs.filter(id => hasEv(id)).map(id => DATA.EVIDENCE[id]).filter(Boolean);
+    const coastPins = [
+      {
+        id: 'valencia_hub', x: 146, y: 56, label: 'València', sub: 'Russafa · Colón · Carme · Sala 4', city: 'Golfo de València',
+        status: (done('russafa') && done('colon') && done('carme')) ? 'done' : 'court', img: './assets/caso/escena-ciudad-justicia.jpg?v=amparo',
+        desc: 'Capital del pleito: tu despacho en Russafa, la sede social de Cítricos Miralles en Calle Colón, el bar de Héctor en El Carme y la Ciutat de la Justícia.',
+        evs: ['ev_fotocopia', 'ev_irregular', 'ev_reverso']
+      },
+      {
+        id: 'altea', x: 204, y: 212, label: 'Altea · Villa Miralles', sub: '130 km al sur (~2h por AP-7)', city: 'Marina Baixa · Alacant',
+        status: (done('invernadero') && done('clara_altea')) ? 'done' : 'open', img: './assets/caso/escena-villa-miralles.jpg',
+        desc: (done('invernadero') || done('clara_altea'))
+          ? 'Finca completa en la bahía de Altea: Alquería e Invernadero de Mateu (Finca 4.102, personal de Consuelo), Casa-Taller de Clara y el Acantilado (Finca 4.103, 82% del patrimonio de la S.L.).'
+          : 'Villa Miralles, en la bahía de Altea (Alacant), al sur del Cap de la Nau. Incluye la Alquería (4.102), el Invernadero y el Acantilado (4.103).',
+        evs: ['ev_testamento', 'ev_cuaderno_pluma', 'ev_carpeta_negra']
+      }
+    ];
 
+    const pins = view === 'coast' ? coastPins : cityPins;
+    const active = pins.find(p => p.id === selectedPinId) || pins[0];
+    const activeEvs = active.evs.filter(id => hasEv(id)).map(id => DATA.EVIDENCE[id]).filter(Boolean);
     const pinColor = st => st === 'done' ? '#10B981' : st === 'court' ? '#830065' : st === 'clue' ? '#0284C7' : '#F59E0B';
+
+    const valenciaSvg = `
+      <svg class="caso-visual-svg" viewBox="0 0 360 250" style="background:transparent;" aria-label="Plano urbano real de València">
+        <!-- Base urban fabric & Mediterranean Sea on East -->
+        <rect x="0" y="0" width="360" height="250" rx="12" fill="#F8F3E6" />
+        <!-- Sea on the right (East) -->
+        <path d="M 314,0 L 360,0 L 360,250 L 298,250 C 304,216 312,186 314,154 C 316,112 314,52 314,0 Z" fill="#93C5FD" />
+        <!-- Golden Beach strip (Malvarrosa / Cabanyal) -->
+        <path d="M 306,0 L 315,0 C 315,52 317,112 315,148 L 304,148 C 306,105 306,45 306,0 Z" fill="#FDE68A" />
+        <!-- Port of Valencia basin (SE) -->
+        <path d="M 294,158 L 330,164 L 326,214 L 292,208 Z" fill="#60A5FA" stroke="#3B82F6" stroke-width="1" />
+        <text x="312" y="191" text-anchor="middle" fill="#EFF6FF" font-size="6.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">PORT</text>
+        <text x="339" y="64" text-anchor="middle" fill="#1D4ED8" font-size="8" font-weight="800" opacity="0.7" transform="rotate(90 339 64)" font-family="Plus Jakarta Sans, sans-serif">MAR MEDITERRÁNEO</text>
+
+        <!-- Major Valencia avenues (faint street grid for realism) -->
+        <g stroke="#E2D7C0" stroke-width="1.3" fill="none">
+          <path d="M 154,104 L 304,88" /> <!-- Blasco Ibáñez / Av. del Puerto -->
+          <path d="M 164,132 L 298,144" /> <!-- Av. del Puerto -->
+          <path d="M 96,120 L 222,126" /> <!-- Gran Via Marqués del Túria -->
+          <path d="M 122,86 L 136,192" /> <!-- Calle Russafa / Peris y Valero -->
+          <path d="M 86,68 C 110,60 144,72 152,110 C 154,128 134,136 106,130 C 86,124 78,94 86,68 Z" stroke="#D5C6A8" stroke-width="1.6" /> <!-- Ronda Ciutat Vella -->
+        </g>
+
+        <!-- ICONIC JARDÍN DEL TURIA (green curving riverbed around north & SE toward Ciutat de les Arts!) -->
+        <path d="M 0,104 C 32,90 66,64 106,52 C 146,40 176,60 186,98 C 194,132 208,158 242,174 C 264,184 282,188 294,190" fill="none" stroke="#86EFAC" stroke-width="15" stroke-linecap="round" />
+        <path d="M 0,104 C 32,90 66,64 106,52 C 146,40 176,60 186,98 C 194,132 208,158 242,174 C 264,184 282,188 294,190" fill="none" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="4,4" opacity="0.7" />
+        <text x="150" y="50" text-anchor="middle" fill="#166534" font-size="7.5" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">JARDÍN DEL TURIA</text>
+        <text x="252" y="168" text-anchor="middle" fill="#166534" font-size="6.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Ciutat de les Arts</text>
+        <text x="274" y="64" text-anchor="middle" fill="#92400E" font-size="7" font-weight="700" opacity="0.75" font-family="Plus Jakarta Sans, sans-serif">El Cabanyal / Malvarrosa</text>
+        <text x="112" y="103" text-anchor="middle" fill="#78716C" font-size="6.8" font-weight="700" opacity="0.8" font-family="Plus Jakarta Sans, sans-serif">Ciutat Vella</text>
+
+        <!-- Distance line ONLY when pepica_pillada is solved (zero spoiler before!) -->
+        ${cs.flags.pepica_pillada && hasEv('ev_pepica_map') ? `
+          <line x1="204" y1="178" x2="304" y2="88" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="4,3" />
+          <rect x="218" y="122" width="76" height="16" rx="8" fill="#DC2626" />
+          <text x="256" y="133" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">~4,5 km (>50 min)</text>
+        ` : ''}
+
+        <!-- Compass Rose -->
+        <g transform="translate(26,222)">
+          <circle cx="0" cy="0" r="14" fill="#FFFDF8" fill-opacity="0.9" stroke="#CBD5E1" />
+          <text x="0" y="-4" text-anchor="middle" fill="#830065" font-size="8" font-weight="900">N</text>
+          <text x="0" y="9" text-anchor="middle" fill="#64748B" font-size="7" font-weight="700">▲</text>
+        </g>
+
+        <!-- City Pins -->
+        ${cityPins.map(p => {
+          const isSel = p.id === active.id;
+          const col = pinColor(p.status);
+          return `
+            <g class="caso-map-pin" data-map-pin="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
+              ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.25" />` : ''}
+              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 7.5}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
+              <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="8" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '•'}</text>
+              <rect x="${p.x - 36}" y="${p.y + 11}" width="72" height="14" rx="6" fill="#FFFDF8" fill-opacity="0.96" stroke="${isSel ? '#830065' : '#CBD5E1'}" stroke-width="${isSel ? 1.6 : 0.9}" />
+              <text x="${p.x}" y="${p.y + 21}" text-anchor="middle" fill="#1E293B" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
+            </g>
+          `;
+        }).join('')}
+      </svg>
+    `;
+
+    const coastSvg = `
+      <svg class="caso-visual-svg" viewBox="0 0 360 250" style="background:transparent;" aria-label="Mapa real de la costa de la Comunitat Valenciana: València a Altea">
+        <!-- Mediterranean Sea -->
+        <rect x="0" y="0" width="360" height="250" rx="12" fill="#93C5FD" />
+        <!-- Realistic East Coast of Spain: Sagunt -> Valencia -> Albufera -> Cullera -> Gandia -> Denia -> Cap de la Nau (east bulge!) -> Calp/Ifach -> Bahia de Altea -> Benidorm -> Alacant -->
+        <path d="M 0,0 L 176,0 C 166,22 158,42 154,58 C 152,74 156,88 164,102 C 174,118 190,130 212,140 C 234,150 258,154 274,162 C 282,168 282,178 272,186 C 254,196 236,204 218,210 C 204,215 192,226 174,238 L 156,250 L 0,250 Z" fill="#FBF5E6" stroke="#CBB78E" stroke-width="2" />
+
+        <!-- L'Albufera de València (iconic coastal lagoon just south of Valencia!) -->
+        <ellipse cx="144" cy="84" rx="10" ry="12" fill="#60A5FA" stroke="#3B82F6" stroke-width="1" opacity="0.85" />
+        <text x="115" y="88" text-anchor="end" fill="#1E40AF" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">L’Albufera</text>
+
+        <!-- Real coastal landmarks -->
+        <text x="180" y="106" fill="#78716C" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Cullera</text>
+        <text x="208" y="133" fill="#78716C" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Gandia</text>
+        <text x="256" y="150" fill="#78716C" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Dénia</text>
+        <text x="292" y="176" fill="#0C4A6E" font-size="7.2" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Cap de la Nau</text>
+        <text x="242" y="218" fill="#0C4A6E" font-size="7" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Bahía de Altea</text>
+        <text x="152" y="244" fill="#78716C" font-size="7.2" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Alacant</text>
+        <text x="298" y="76" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="800" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif">GOLFO DE</text>
+        <text x="298" y="89" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="800" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif">VALÈNCIA</text>
+
+        <!-- Real inland AP-7 Highway route (Valencia -> Sueca -> Gandia -> Ondara -> Altea) -->
+        <path d="M 146,56 C 132,84 146,118 176,138 C 204,156 232,166 226,184 C 222,196 212,204 204,212" fill="none" stroke="#F59E0B" stroke-width="3.4" stroke-dasharray="6,4" />
+        <rect x="64" y="144" width="124" height="19" rx="9.5" fill="#1E293B" />
+        <text x="126" y="156.5" text-anchor="middle" fill="#FFD166" font-size="7.8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
+          ${cs.flags.ap7_pillado ? '🛣️ AP-7 · LIBRE DE PEAJE (2020)' : '🛣️ AP-7 · ~130 km (~2h coche)'}
+        </text>
+
+        <!-- Coast Pins -->
+        ${coastPins.map(p => {
+          const isSel = p.id === active.id;
+          const col = pinColor(p.status);
+          return `
+            <g class="caso-map-pin" data-map-pin="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
+              ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.25" />` : ''}
+              <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9.5 : 8}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
+              <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="8" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '🏡'}</text>
+              <rect x="${p.x - 48}" y="${p.y - 26}" width="96" height="15" rx="7" fill="#FFFDF8" fill-opacity="0.96" stroke="${isSel ? '#830065' : '#CBD5E1'}" stroke-width="${isSel ? 1.6 : 0.9}" />
+              <text x="${p.x}" y="${p.y - 16}" text-anchor="middle" fill="#1E293B" font-size="8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
+            </g>
+          `;
+        }).join('')}
+      </svg>
+    `;
 
     return `
       <div class="caso-map-board">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#0C4A6E;margin-bottom:6px;">
-          <strong>🗺️ Mapa Operativo · València ↔ Altea</strong>
-          <span>Toca un punto para detalles</span>
+        <div class="caso-map-toggle">
+          <button type="button" class="caso-map-toggle-btn ${view === 'valencia' ? 'active' : ''}" data-map-view="valencia">🏙️ Plano de València</button>
+          <button type="button" class="caso-map-toggle-btn ${view === 'coast' ? 'active' : ''}" data-map-view="coast">🌊 Costa València ↔ Altea</button>
         </div>
-        <svg class="caso-visual-svg" viewBox="0 0 360 242" style="background:transparent;" aria-label="Mapa València a Altea">
-          <!-- Sea & Land -->
-          <rect x="0" y="0" width="360" height="242" rx="12" fill="#BAE6FD" />
-          <path d="M 0,0 L 258,0 C 266,42 252,78 242,108 C 232,140 245,172 258,205 L 236,242 L 0,242 Z" fill="#FBF5E6" stroke="#D6C49A" stroke-width="2" />
-          <text x="308" y="132" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="800" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif">MAR</text>
-          <text x="308" y="145" text-anchor="middle" fill="#0369A1" font-size="9" font-weight="700" opacity="0.65" font-family="Plus Jakarta Sans, sans-serif">MEDITERRÁNEO</text>
-
-          <!-- Zone Boxes -->
-          <rect x="20" y="14" width="164" height="106" rx="10" fill="rgba(131,0,101,0.06)" stroke="#C4B5D9" stroke-dasharray="4,3" />
-          <text x="28" y="27" fill="#7E0060" font-size="8.5" font-weight="900" font-family="Plus Jakarta Sans, sans-serif">VALÈNCIA CIUDAD</text>
-
-          <!-- AP-7 Highway -->
-          <path d="M 146,108 C 156,144 184,174 220,202" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="6,4" />
-          <rect x="118" y="145" width="112" height="18" rx="9" fill="#1E293B" />
-          <text x="174" y="157" text-anchor="middle" fill="#FFD166" font-size="8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">
-            ${cs.flags.ap7_pillado ? '🛣️ AP-7 · SIN PEAJE (2020)' : '🛣️ AP-7 · 130 km (~2h)'}
-          </text>
-
-          <!-- La Pepica distance line when unlocked -->
-          ${hasEv('ev_pepica_map') ? `
-            <line x1="146" y1="102" x2="248" y2="74" stroke="#DC2626" stroke-width="2" stroke-dasharray="3,3" />
-            <rect x="176" y="79" width="56" height="14" rx="7" fill="#DC2626" />
-            <text x="204" y="89" text-anchor="middle" fill="#FFF" font-size="7.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">~4,5 km (50m)</text>
-          ` : ''}
-
-          <!-- Pins -->
-          ${pins.map(p => {
-            const isSel = p.id === active.id;
-            const col = pinColor(p.status);
-            return `
-              <g class="caso-map-pin" data-map-pin="${p.id}" role="button" tabindex="0" aria-label="${p.label}">
-                ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="14" fill="${col}" fill-opacity="0.24" />` : ''}
-                <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 9 : 7.5}" fill="${col}" stroke="#FFF" stroke-width="2.2" />
-                <text x="${p.x}" y="${p.y + 3}" text-anchor="middle" fill="#FFF" font-size="8" font-weight="900">${p.status === 'done' ? '✓' : p.status === 'court' ? '⚖' : '•'}</text>
-                <rect x="${p.x - 35}" y="${p.y + 11}" width="70" height="14" rx="6" fill="#FFFDF8" fill-opacity="0.95" stroke="${isSel ? '#830065' : '#CBD5E1'}" stroke-width="${isSel ? 1.5 : 0.9}" />
-                <text x="${p.x}" y="${p.y + 21}" text-anchor="middle" fill="#1E293B" font-size="8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">${p.label}</text>
-              </g>
-            `;
-          }).join('')}
-        </svg>
+        ${view === 'coast' ? coastSvg : valenciaSvg}
       </div>
       <div class="caso-visual-detail" style="display:flex;gap:11px;align-items:flex-start;">
         <img src="${active.img}" alt="${active.label}" style="width:70px;height:70px;border-radius:10px;object-fit:cover;flex-shrink:0;border:1.5px solid #DFD4EB;" />
@@ -624,14 +763,16 @@ window.CASE_ENGINE = (function () {
   }
 
   // Keyboard-accessible Visual Expediente & Evidence Picker Sheet!
-  function renderExpedienteSheet(cs, onClose, pickMode) {
+  function renderExpedienteSheet(cs, onClose, pickMode, contextQuote) {
     const DATA = window.CASE_DATA;
     const prevFocus = document.activeElement;
     const sheetRoot = document.createElement('div');
     sheetRoot.className = 'caso-sheet-backdrop';
     let tab = pickMode ? 'pruebas' : 'grafo';
     let selectedGraphNode = 'villa';
-    let selectedMapPin = 'altea';
+    let selectedMapView = 'valencia';
+    let selectedMapPin = 'russafa';
+    let restoreSelector = '#caso-sheet-close';
 
     function closeSheet(result) {
       stopAudio();
@@ -683,7 +824,7 @@ window.CASE_ENGINE = (function () {
                 <div style="flex:1;">
                   <div class="caso-ev-pills">
                     <span class="caso-ev-pill ${pillClassForEv(ev)}">${ev.tag}</span>
-                    ${isIllicit ? '<span class="caso-ev-pill danger">⛔ ILÍCITA EN SALA (ART. 287 LEC)</span>' : ''}
+                    ${isIllicit ? '<span class="caso-ev-pill danger">⛔ ILÍCITA EN SALA (ART. 11.1 LOPJ / 287 LEC)</span>' : ''}
                   </div>
                   <strong style="font-size:13.8px;color:#22183A;display:block;margin-bottom:3px;">${ev.title}</strong>
                   <p style="margin:0;font-size:12.4px;line-height:1.42;color:#4B3D5C;">${ev.summary}</p>
@@ -710,7 +851,7 @@ window.CASE_ENGINE = (function () {
       let bodyHtml = evHtml;
       if (!pickMode) {
         if (tab === 'grafo') bodyHtml = renderCaseGraphHtml(cs, selectedGraphNode);
-        else if (tab === 'mapa') bodyHtml = renderCaseMapHtml(cs, selectedMapPin);
+        else if (tab === 'mapa') bodyHtml = renderCaseMapHtml(cs, selectedMapPin, selectedMapView);
         else if (tab === 'audios') bodyHtml = audHtml;
         else if (tab === 'notas') bodyHtml = notesHtml;
       }
@@ -729,7 +870,10 @@ window.CASE_ENGINE = (function () {
               <button type="button" class="caso-sheet-tab ${tab === 'audios' ? 'active' : ''}" data-stab="audios">🎙️ Audios (${cs.audiosUnlocked.length})</button>
               <button type="button" class="caso-sheet-tab ${tab === 'notas' ? 'active' : ''}" data-stab="notas">📝 Decisiones (${decisionsTakenCount(cs)})</button>
             </div>
-          ` : '<div class="caso-guide-box">Selecciona la prueba lícita concreta que desmiente la afirmación en pantalla.</div>'}
+          ` : `
+            ${contextQuote ? `<div class="caso-pick-quote"><strong>🗣️ Afirmación a rebatir:</strong> ${contextQuote}</div>` : ''}
+            <div class="caso-guide-box">Selecciona la prueba lícita concreta que desmiente esa afirmación.</div>
+          `}
           <div>${bodyHtml}</div>
         </div>
       `;
@@ -743,12 +887,22 @@ window.CASE_ENGINE = (function () {
         b.addEventListener('click', () => {
           stopAudio();
           tab = b.dataset.stab;
+          restoreSelector = `[data-stab="${tab}"]`;
+          draw();
+        });
+      });
+      sheetRoot.querySelectorAll('[data-map-view]').forEach(b => {
+        b.addEventListener('click', () => {
+          selectedMapView = b.dataset.mapView;
+          selectedMapPin = selectedMapView === 'coast' ? 'altea' : 'russafa';
+          restoreSelector = `[data-map-view="${selectedMapView}"]`;
           draw();
         });
       });
       sheetRoot.querySelectorAll('[data-graph-node]').forEach(el => {
         const select = () => {
           selectedGraphNode = el.dataset.graphNode;
+          restoreSelector = `[data-graph-node="${selectedGraphNode}"]`;
           draw();
         };
         el.addEventListener('click', select);
@@ -757,6 +911,7 @@ window.CASE_ENGINE = (function () {
       sheetRoot.querySelectorAll('[data-map-pin]').forEach(el => {
         const select = () => {
           selectedMapPin = el.dataset.mapPin;
+          restoreSelector = `[data-map-pin="${selectedMapPin}"]`;
           draw();
         };
         el.addEventListener('click', select);
@@ -768,6 +923,13 @@ window.CASE_ENGINE = (function () {
         });
       }
       if (tab === 'audios') wireAudioWidgets(sheetRoot);
+
+      if (restoreSelector) {
+        const focusEl = sheetRoot.querySelector(restoreSelector);
+        if (focusEl && typeof focusEl.focus === 'function') {
+          try { focusEl.focus(); } catch (e) {}
+        }
+      }
     }
 
     draw();
@@ -1802,7 +1964,7 @@ window.CASE_ENGINE = (function () {
               host.saveState();
               const errEl = container.querySelector('#caso-cross-err');
               if (errEl) {
-                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 ¡TRES GOLPES DEL LÁPIZ VERDE! Doña Amparo te frena: «¡Inadmitida ex <strong>art. 287 LEC</strong>, letrada! Una grabación de llamada ajena obtenida por un tercero vulnera el secreto de las comunicaciones. Pruebe los hechos con <strong>prueba lícita</strong> de su expediente.»</div>`;
+                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 ¡TRES GOLPES DEL LÁPIZ VERDE! Doña Amparo te frena: «¡Inadmitida por ilicitud (<strong>art. 11.1 LOPJ</strong> e incidente del <strong>art. 287 LEC</strong>), letrada! Una grabación de llamada ajena obtenida por un tercero vulnera el secreto de las comunicaciones. Pruebe los hechos con <strong>prueba lícita</strong> de su expediente.»</div>`;
               }
             } else if (mainValid.includes(evId)) {
               playGavelSfx(host);
@@ -1810,6 +1972,7 @@ window.CASE_ENGINE = (function () {
               const rootEl = container.querySelector('#caso-cross-root');
               if (rootEl) rootEl.classList.add('caso-shake');
               cst.solved = true;
+              cst.solvedEvidence = evId;
               cst.solvedTitle = st.customSuccessTitle || step.successTitle;
               cst.solvedText = st.customSuccessText || step.successText;
               cs.cred = clamp(cs.cred + 8, 0, 100);
@@ -1852,7 +2015,7 @@ window.CASE_ENGINE = (function () {
                 errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo golpea con el lápiz verde: «Esa prueba no contradice directamente esta declaración concreta, letrada. Revise qué documento prueba exactamente esta fecha o afirmación.»</div>`;
               }
             }
-          }, true);
+          }, true, displayQuote);
         });
       }
       return;
@@ -1901,7 +2064,11 @@ window.CASE_ENGINE = (function () {
       });
       const sub = container.querySelector('#caso-closing-submit');
       if (sub && allPicked) {
+        let closingSubmitted = false;
         sub.addEventListener('click', () => {
+          if (closingSubmitted || cs.closingDone) return;
+          closingSubmitted = true;
+          sub.disabled = true;
           let hits = 0;
           step.pillars.forEach(p => {
             const opt = p.options[cs.closingPicked[p.id]];
@@ -1945,8 +2112,21 @@ window.CASE_ENGINE = (function () {
     const osintBreakdown = [
       { flag: 'pepica_pillada', title: '🗺️ Coartada geográfica La Pepica vs. Ciutat de la Justícia', ideal: 'Son ~4,5 km (>50 min a pie) entre Av. Prof. López Piñero 14 y el Passeig de Neptú 6 (Malvarrosa).' },
       { flag: 'ap7_pillado', title: '🛣️ Ticket de Peaje AP-7 (14/09/2026)', ideal: 'La autopista AP-7 entre Alicante y Tarragona dejó de ser de peaje el 1 de enero de 2020.' },
-      { flag: 'mascleta_pillada', title: '🧨 Mascletà del 20 de marzo de 2026', ideal: 'Las Fallas acaban el 19 de marzo con la Cremà: el 20 de marzo no hay Mascletà en València.' }
+      { flag: 'mascleta_pillada', title: '🧨 Mascletà del 20 de marzo de 2026', ideal: 'Según el programa oficial de Fallas 2026, las fiestas concluyeron el 19 de marzo con la Cremà y el 20 no hubo Mascletà.' }
     ];
+
+    let sentenceSummary = ending.summary;
+    if (endCode === 'S') {
+      const c1Ev = cs.crossState && cs.crossState.act5_cross1 && cs.crossState.act5_cross1.solvedEvidence;
+      const c2Ev = cs.crossState && cs.crossState.act5_cross2 && cs.crossState.act5_cross2.solvedEvidence;
+      const d1Txt = c1Ev === 'ev_cuaderno_pluma'
+        ? 'la desacreditación directa del anexo del 2/10 mediante el Cuaderno del Invernadero y la pluma partida (reforzada por la pericial documental del reverso admitida en autos)'
+        : 'la proyección en sala del reverso al trasluz del contrato del 14/09 (albarán citrícola blanqueado de agosto de 2026)';
+      const d2Txt = c2Ev === 'ev_carpeta_negra'
+        ? 'la exhibición en estrado de la Carta en Tinta Negra de Doña Consuelo (unida a la certificación registral de Brisa Levantina obrante en autos)'
+        : 'la exhibición en estrado de la Certificación del Registro Mercantil acreditando 14 meses sin inscribir (art. 39 LSC)';
+      sentenceSummary = `Doña Amparo estima íntegramente tu demanda con imposición de costas a la parte contraria, destacando ${d1Txt} y ${d2Txt}. Se declara la nulidad radical del contrato fabricado sobre el Acantilado (Finca 4.103, sin Junta ex art. 160.f LSC frente a adquirente sin buena fe) y queda despejada la titularidad de Clara sobre la Alquería de Altea (Finca 4.102).`;
+    }
 
     container.innerHTML = `
       <div class="caso-root">
@@ -1956,7 +2136,7 @@ window.CASE_ENGINE = (function () {
           <div class="caso-cover-body">
             <span class="caso-ending-stamp ${endCode}">${ending.stamp}</span>
             <h2 class="caso-cover-title">${ending.title}</h2>
-            <p class="caso-cover-sub">${ending.summary}</p>
+            <p class="caso-cover-sub">${sentenceSummary}</p>
             <p class="caso-cover-sub" style="font-style:italic;color:#F8EFE2;">${ending.epilogue}</p>
             <div class="caso-pill-row">
               <span class="caso-pill">🎯 Decisiones jurídicas: ${passedChecks}/${totalChecks} (${syncPct}%)</span>

@@ -217,7 +217,7 @@ window.CASE_DATA = (function () {
       icon: '📞',
       title: 'Grabación telefónica de Inés Benavent',
       tag: 'Acto IV · Grabación',
-      summary: 'Llamada ajena grabada por un tercero (prueba ilícita ex art. 287 LEC si se intenta aportar en juicio). Confirma el pacto hotelero de Inés.'
+      summary: 'Llamada ajena grabada por un tercero (prueba ilícita por vulneración del secreto de comunicaciones ex art. 11.1 LOPJ e incidente del art. 287 LEC). Confirma el pacto hotelero de Inés.'
     },
     ev_carpeta_negra: {
       id: 'ev_carpeta_negra',
@@ -430,7 +430,7 @@ window.CASE_DATA = (function () {
             cred: +10,
             bal: +8,
             reaction: 'Al mencionar de pasada el riesgo sin tercería de su solar y el vencimiento de su préstamo, Álvaro deja de limpiar las gafas durante dos segundos interminables. Has tocado hueso.',
-            autopsyReason: 'Exacto (Cardós, Primo y Romero Bella): sin tercería de dominio en permuta de solar (STS 15/06/1992), vencimiento anticipado en 1ª mitad = 3% o 12 cuotas (art. 24 LCCI), art. 1438 CC exclusivo de separación de bienes e hipoteca = pasivo (no carga del matrimonio, STS 28/03/2011).'
+            autopsyReason: 'Exacto (Cardós, Primo y Romero Bella): sin tercería de dominio en permuta de solar (STS 15/06/1992), vencimiento anticipado en 1ª mitad = 3% o 12 cuotas previo requerimiento de pago con 1 mes de plazo y advertencia (art. 24 LCCI), art. 1438 CC exclusivo de separación de bienes e hipoteca = pasivo (no carga del matrimonio, STS 28/03/2011).'
           },
           {
             text: 'La indemnización por accidente de tráfico cobrada durante el matrimonio entra en el activo ganancial y permite saldar la hipoteca como carga ordinaria familiar.',
@@ -519,17 +519,17 @@ window.CASE_DATA = (function () {
       dialog: [
         { speaker: 'mateu', text: '«Buenas, señorita Marta. Si viene a hacer preguntas de juzgado, le ahorro el viaje: yo solo podo limoneros y abro la verja desde hace cuarenta años.»' },
         { speaker: 'marta', text: '«Mateu, ayer dejaste caer que Doña Consuelo rompió su pluma verde el 20 de septiembre. ¿Por qué tienes miedo de declarar ahora?»' },
-        { speaker: 'mateu', text: '«Porque doña Inés vino con su carpeta gris. Me enseñó un supuesto recibo de autopista y me amenazó con echarme en diez días de la casita anexa donde pago mi alquiler mensual aparte —sin formar parte de mi sueldo— tras encadenarme ya tres contratos «temporales» de once meses seguidos.»' },
+        { speaker: 'mateu', text: '«Porque doña Inés vino con su carpeta gris. Me enseñó un supuesto recibo de autopista y me amenazó con echarme en diez días de la casita anexa donde pago mi alquiler mensual aparte —sin formar parte de mi sueldo— tras renovarme el pasado 15 de octubre de 2026 ya el tercer contrato «temporal» de once meses seguido.»' },
         { speaker: 'marta', text: '«¿Y ese cuaderno de cuentas sobre la mesa de mármol? ¿Es de las ventas de naranjas per arrovat con el alfarrassador?»' },
-        { speaker: 'mateu', text: '«Sí… y aquí dentro está apuntado lo de septiembre. Pero antes de jugarme mi casa a los sesenta y siete años, dígame con claridad según la reforma de alquileres de este octubre de 2026: ¿tengo defensa real frente a ese desahucio?»' }
+        { speaker: 'mateu', text: '«Sí… y aquí dentro está apuntado lo de septiembre. Pero antes de jugarme mi casa a los sesenta y siete años, dígame con claridad según la reforma de alquileres en vigor desde el 8 de octubre de 2026: ¿tengo defensa real frente a ese desahucio?»' }
       ],
       legalQuestion: {
         auditId: 'q_lau_mateu',
         act: 2,
         title: 'Defensa del hogar de Mateu (LAU RDL 29/2026) y contratos agrarios',
         prof: 'José María Cardós Elena (LAU RDL 29/2026 + Ley 3/2013 CV)',
-        law: 'LAU (RDL 29/2026, oct. 2026 · art. 5.a) · Ley 3/2013 LCRJA CV',
-        prompt: 'Mateu paga renta independiente (no vivienda de cargo ex art. 5.a LAU) con tres «contratos temporales de 11 meses» consecutivos sin causa temporal real. ¿Qué criterio jurídico le trasladas?',
+        law: 'LAU (RDL 29/2026, DT 8.ª y art. 5.a) · Ley 3/2013 LCRJA CV',
+        prompt: 'Mateu paga renta independiente (no vivienda de cargo ex art. 5.a LAU) y le renovaron el 15 de octubre de 2026 su tercer «contrato temporal de 11 meses» seguido sin causa temporal real. ¿Qué criterio jurídico le trasladas?',
         options: [
           {
             text: 'Que al figurar el rótulo «temporada» e inferior a 12 meses se presume temporal, recayendo sobre Mateu la carga de probar su necesidad de vivienda.',
@@ -548,7 +548,7 @@ window.CASE_DATA = (function () {
             evidenceGrant: ['ev_cuaderno_pluma'],
             unlockAudio: 'mateu',
             reaction: 'Mateu agradece tu franqueza técnica, sonríe aliviado y te entrega el <strong>Cuaderno del Invernadero</strong> junto con la pluma verde partida: «Gracias por no venderme humo y defender mi alquiler aparte, Marta. Grábeme esto ahora mismo en su teléfono por si hace falta en la vista».',
-            autopsyReason: 'Exacto (Cardós Elena + BOE RDL 29/2026, en vigor desde el 8/10/2026): al ser alquiler independiente con renta (no vivienda de cargo del art. 5.a LAU), encadenar más de dos contratos temporales (aquí tres) sin causa temporal real probada por el arrendador fundamenta su calificación como vivienda habitual. Además, la Ley 3/2013 LCRJA (per arrovat) es la única ley foral civil valenciana vigente.'
+            autopsyReason: 'Exacto (Cardós Elena + BOE RDL 29/2026, en vigor el 8/10/2026 y aplicable a la renovación del 15/10/2026 conforme a la DT 8.ª LAU): al ser alquiler independiente con renta (no vivienda de cargo del art. 5.a LAU), encadenar más de dos contratos temporales consecutivos sin causa temporal real acreditada por el arrendador fundamenta su calificación como vivienda habitual. Además, la Ley 3/2013 LCRJA (per arrovat) es la única ley civil foral valenciana vigente.'
           },
           {
             text: 'Que le conviene firmar hoy mismo una cláusula de renuncia anticipada al tanteo y retracto para negociar con Inés una prórroga voluntaria de dos años.',
@@ -611,7 +611,7 @@ window.CASE_DATA = (function () {
             cred: +10,
             bal: +8,
             reaction: 'Despachas la respuesta jurídica en tres minutos con pulso firme. Clara asiente aliviada al ver con qué seguridad desmontas a Beatriz.',
-            autopsyReason: 'Impecable (Duyos Q16 + art. 14 LH): al no existir legitimarios (ni hijos, ni padres, ni cónyuge) ni persona autorizada para adjudicar, el heredero único inscribe acompañando el título sucesorio (testamento, defunción y últimas voluntades) a una instancia privada con firma legitimada notarialmente.'
+            autopsyReason: 'Impecable (Duyos Q16 + art. 14 LH): al no existir legitimarios (ni descendientes, ni ascendientes, ni cónyuge ex art. 807 CC) ni persona autorizada para adjudicar, el heredero único inscribe acompañando el título sucesorio (testamento, defunción y últimas voluntades) a una instancia privada con firma legitimada notarialmente.'
           },
           {
             text: 'Propones nombrar un contador-partidor dativo ante notario (alcanzando el 75% del haber hereditario) para superar el veto registral de los sobrinos.',
@@ -677,7 +677,7 @@ window.CASE_DATA = (function () {
         { audio: 'clara', caption: '🎧 <strong>Antes de que entre Clara:</strong> reproduces el WhatsApp de voz que te dejó a las 08:14 desde Altea antes de coger el coche (pulsa ▶ o abre la transcripción).' },
         { stageNote: '🚪 Pau abre la puerta de recepción. Clara Miralles entra con un maletín de cuero y extiende el testamento, la Nota Simple y una fotocopia sobre tu escritorio.' },
         { speaker: 'clara', text: '«Gracias por recibirme tan rápido, Marta. Te traigo los papeles completos: mi tía-abuela Consuelo murió sin hijos, padres ni marido, así que soy heredera única de la Alquería y el Invernadero en Altea (Finca 4.102) y de su 85% en Cítricos y Fincas Miralles, S.L., propietaria del Acantilado (Finca 4.103, el 82% del activo social, tasado en 14 millones).»' },
-        { speaker: 'clara', text: '«Aquí tienes la fotocopia que trajeron ayer mi tío Álvaro y su abogada Beatriz Valls: un contrato privado del 14 de septiembre de 2026 vendiendo el acantilado por apenas 1,8 millones. ¡El jueves al mediodía —en setenta y dos horas— quieren elevarlo a escritura pública!»' },
+        { speaker: 'clara', text: '«Aquí tienes la fotocopia que trajeron hoy temprano mi tío Álvaro y su abogada Beatriz Valls: un contrato privado del 14 de septiembre de 2026 vendiendo el acantilado por apenas 1,8 millones. ¡El jueves al mediodía —en setenta y dos horas— quieren elevarlo a escritura pública!»' },
         { speaker: 'marta', text: '«Espera un segundo, Clara… ¿qué era esa carpeta crema sellada con lacre rojo que acabas de volver a esconder en tu bolso?»' },
         { speaker: 'clara', text: '«Nada importante, de verdad… cartas personales de mi tía-abuela. Por favor, dime cómo paramos esa firma antes del jueves.»' }
       ],
@@ -693,7 +693,7 @@ window.CASE_DATA = (function () {
       speaker: 'pau',
       auditId: 'q_masc_cautelares',
       prof: 'Guillermo José Duyos Lledó · LO 1/2025 (en vigor desde abril 2025)',
-      law: 'Arts. 5 y 7 LO 1/2025 · Arts. 721–730 LEC · Art. 71 LH',
+      law: 'Arts. 5.3 y 7.3 LO 1/2025 · Arts. 721–730 LEC · Art. 71 LH',
       sceneLead: 'Solo quedan 72 horas hasta la cita notarial del jueves 29 al mediodía. Si escrituran e inscriben a favor de un tercero protegido por la fe pública registral, recuperar la finca será casi imposible. En 2026 la LO 1/2025 (MASC obligatorio) está plenamente vigente.',
       intro: 'Pau despliega el calendario judicial: «Marta, necesitamos dar publicidad registral al litigio antes del jueves sin que nos inadmitan la futura demanda por culpa del MASC obligatorio (LO 1/2025). ¿Qué presentamos HOY mismo?»',
       options: [
@@ -713,7 +713,7 @@ window.CASE_DATA = (function () {
           bal: -8,
           alert: 1,
           reaction: 'Presentas el escrito al decanato confiando en la protección urgente del juzgado. Clara mira el reloj preocupada mientras esperáis providencia.',
-          autopsyReason: 'Doble error de Duyos: en el proceso civil las medidas cautelares NUNCA se adoptan de oficio (art. 721.2 LEC, solo actor principal o reconvencional) y la caución previa es imperativa (art. 728.3 LEC).'
+          autopsyReason: 'Doble error de Duyos: en el proceso civil las medidas cautelares rigen por principio de justicia rogada (art. 721.2 LEC, no de oficio salvo contadas excepciones en procesos especiales) y como regla general requieren ofrecimiento de caución (art. 728.3 LEC).'
         },
         {
           text: 'Pedir cautelares previas (anotación preventiva con fumus, periculum y caución, exentas de MASC) y activar el MASC en paralelo para demandar en plazo legal.',
@@ -721,8 +721,8 @@ window.CASE_DATA = (function () {
           cred: +10,
           trust: +8,
           bal: +10,
-          reaction: 'Pau registra la solicitud de cautelar previa con caución mientras envías la oferta confidencial MASC con tu firma. Si el juez estima la anotación preventiva, ningún tercero podrá alegar buena fe registral.',
-          autopsyReason: 'Jugada maestra: las medidas cautelares previas (arts. 721–730 LEC) están EXCLUIDAS del MASC obligatorio (art. 5.2 LO 1/2025); la anotación preventiva de demanda (art. 727.5ª LEC y art. 71 LH) no prohíbe vender pero da publicidad al litigio y enerva la buena fe del tercero hipotecario. En paralelo activas el MASC coordinado con el plazo legal para demandar (art. 7 LO 1/2025 y art. 730.2 LEC).'
+          reaction: 'Pau registra la solicitud de cautelar previa con caución mientras envías la oferta confidencial MASC con tu firma. Si el tribunal estima la anotación preventiva, cualquier adquirente posterior quedará sujeto a sus efectos.',
+          autopsyReason: 'Jugada maestra: las medidas cautelares previas (arts. 721–730 LEC) están expresamente EXCLUIDAS del MASC obligatorio (art. 5.3 LO 1/2025); la anotación preventiva de demanda (art. 727.5ª LEC y art. 71 LH) no prohíbe transmitir pero da publicidad al litigio y sujeta al tercero a su resultado. En paralelo activas el MASC coordinando el plazo de demanda conforme al art. 7.3 LO 1/2025 y art. 730.2 LEC.'
         },
         {
           text: 'Enviar primero un burofax MASC y esperar obligatoriamente los 30 días naturales sin respuesta antes de dirigir cualquier petición cautelar ante el juzgado.',
@@ -907,7 +907,7 @@ window.CASE_DATA = (function () {
           isClue: true,
           tag: 'HALLAZGO 1 · ENAJENACIÓN DEL 82% DEL ACTIVO SIN JUNTA',
           text: 'ESTIPULACIÓN 2ª: «Cítricos y Fincas Miralles, S.L. transmite el 100% de la Finca 4.103 —Acantilado de Villa Miralles— (equivalente al 82% del activo total del último balance aprobado) a Brisa Levantina, S.L. por 1.800.000 €, bastando la sola firma del administrador sin necesidad de acuerdo de Junta General».',
-          foundMsg: '¡Lo pillas al vuelo! El art. 160.f LSC presume el carácter esencial cuando la operación supera el 25% del activo (aquí el 82%), exigiendo competencia exclusiva de la Junta General.'
+          foundMsg: '¡Lo pillas al vuelo! Aunque el art. 160.f LSC presume el carácter esencial cuando el importe de la operación supera el 25% del activo del último balance, aquí además la Finca 4.103 representa materialmente el 82% del patrimonio de la sociedad (tasada en 14 M€), exigiendo acuerdo de Junta General.'
         },
         {
           id: 'hs_front_decoy2',
@@ -1030,7 +1030,7 @@ window.CASE_DATA = (function () {
       speaker: 'beatriz',
       auditId: 'q_masc_confidencial',
       prof: 'M. J. Romero Bella + G. J. Duyos (LO 1/2025 + art. 287 LEC)',
-      law: 'Art. 9 LO 1/2025 (Confidencialidad MASC) · Art. 287 LEC (Prueba Ilícita)',
+      law: 'Art. 9 LO 1/2025 (Confidencialidad MASC) · Art. 11.1 LOPJ y Art. 287 LEC (Prueba Ilícita)',
       sceneLead: 'Tienes tres frentes abiertos a la vez: un cheque de 600.000 € sobre la mesa (que pondría fin inmediato al pleito si Clara lo acepta), un trato turbio ofrecido por Inés en el pasillo y una grabación obtenida por un tercero ajeno a la llamada.',
       intro: 'Beatriz espera tu respuesta girando su estilográfica. ¿Qué decides ahora mismo?',
       options: [
@@ -1074,7 +1074,7 @@ window.CASE_DATA = (function () {
           bal: +10,
           etica: +20,
           reaction: 'Devuelves el borrador sin abrir tu carpeta y sostienes la mirada de Beatriz: «Nos vemos en la Sala 4». Al girar la esquina, Pau choca el puño contigo en silencio.',
-          autopsyReason: 'Impecable: respetas el deber de confidencialidad MASC (art. 9 LO 1/2025, con solo excepciones tasadas), descartas usar como prueba directa la grabación hecha por un tercero ajeno a la llamada (art. 287 LEC) y conservas el factor sorpresa.'
+          autopsyReason: 'Impecable: respetas el deber de confidencialidad MASC (art. 9 LO 1/2025, con solo excepciones tasadas), descartas usar como prueba directa la grabación hecha por un tercero ajeno a la llamada (vulneración del secreto de comunicaciones: art. 11.1 LOPJ e incidente del art. 287 LEC) y conservas el factor sorpresa.'
         }
       ]
     },
@@ -1086,12 +1086,12 @@ window.CASE_DATA = (function () {
       actTitle: 'Acto V · Sala 4 de la Ciutat de la Justícia',
       type: 'decision',
       scene: 'justicia',
-      locLabel: '📍 Sala 4 · Juzgado de 1ª Instancia, Ciutat de la Justícia (València) · Nov 2026',
+      locLabel: '📍 Sala 4 · Sección Civil del Tribunal de Instancia (Ciutat de la Justícia, València) · Nov 2026',
       speaker: 'amparo',
       auditId: 'q_art285',
       prof: 'Rosa Sendra Morera / Pilar Colomer (Q18 examen real UV)',
-      law: 'Art. 285.2 LEC (Inadmisión de prueba · Reposición in voce y Protesta) · Art. 51 LEC',
-      sceneLead: 'Noviembre de 2026. Sala 4 del Juzgado de Primera Instancia de València (fuero del domicilio social de las demandadas, art. 51 LEC, para tu acción principal de nulidad contractual del 14/09 y responsabilidad solidaria ex art. 39 LSC; en paralelo dejaste reservada la pieza societaria en lo Mercantil). En la fase de admisión de prueba, Beatriz impugna como «impertinentes e inútiles» (art. 283 LEC) tus dos pruebas estrella: la pericial sobre el reverso al trasluz y la testifical de Mateu.',
+      law: 'Art. 285.2 LEC (Inadmisión de prueba · Reposición in voce y Protesta) · Arts. 51 y 53 LEC',
+      sceneLead: 'Noviembre de 2026. Sala 4 de la Sección Civil del Tribunal de Instancia de València (fuero civil en València ex arts. 51 y 53 LEC por domicilio social de la codemandada Cítricos y Fincas Miralles, S.L. y acumulación con Brisa Levantina; en paralelo dejaste reservada la pieza societaria en lo Mercantil). En la fase de admisión de prueba, Beatriz impugna como «impertinentes e inútiles» (art. 283 LEC) tus dos pruebas estrella: la pericial sobre el reverso al trasluz y la testifical de Mateu.',
       intro: 'Doña Amparo mira a su antigua alumna por encima de las gafas, golpea dos veces con su lápiz verde y amaga con inadmitir esa prueba testifical y pericial. <strong>¡Tienes tres segundos para reaccionar conforme a la LEC!</strong>',
       options: [
         {
@@ -1362,7 +1362,7 @@ window.CASE_DATA = (function () {
       title: 'Pacto en la Calle Colón',
       img: './assets/caso/escena-calle-colon.jpg',
       summary: 'Cerraste, con el consentimiento informado de Clara, un acuerdo extrajudicial MASC de 600.000 € antes de vencer el plazo notarial. Clara evita la ruina de su taller sin asumir riesgo de costas ni años de litigio.',
-      epilogue: 'En el tren de vuelta hacia València miras el mar por la ventanilla. Es una decisión profesionalmente legítima que salva la liquidez de tu clienta… pero las excavadoras llegarán pronto al acantilado de Altea e Inés Benavent sonríe al frente del futuro complejo hotelero. Ahora, en la Autopsia, verás lo cerca que estuviste de tumbar toda la trama en sala.'
+      epilogue: 'Mientras caminas de vuelta desde la Calle Colón hacia tu despacho en Russafa, sostienes el sobre sellado en tu maletín. Es una decisión profesionalmente legítima que salva la liquidez de tu clienta… pero las excavadoras llegarán pronto al acantilado de Altea e Inés Benavent sonríe al frente del futuro complejo hotelero. Ahora, en la Autopsia, verás lo cerca que estuviste de tumbar toda la trama en sala.'
     },
     B: {
       code: 'B',
@@ -1391,15 +1391,15 @@ window.CASE_DATA = (function () {
   };
 
   const IDEAL_AUTOPSY_CHECKLIST = [
-    { id: 'q_masc_cautelares', act: 1, title: 'Cautelares previas (sin MASC) + MASC paralelo', law: 'Arts. 5 y 7 LO 1/2025 · Arts. 721–730 LEC · Art. 71 LH', ideal: 'Pedir cautelares previas (anotación preventiva con fumus, periculum y caución, exentas de MASC, para enervar la buena fe registral del tercero) y activar el MASC en paralelo.' },
-    { id: 'q_declarativa', act: 1, title: 'Acción Declarativa de Dominio (Alquería Finca 4.102)', law: 'Art. 348 CC · Art. 51 y 52.1.1º LEC', ideal: 'Ejercitar acción declarativa de dominio + nulidad, porque Clara YA posee físicamente la Alquería.' },
+    { id: 'q_masc_cautelares', act: 1, title: 'Cautelares previas (sin MASC) + MASC paralelo', law: 'Arts. 5.3 y 7.3 LO 1/2025 · Arts. 721–730 LEC · Art. 71 LH', ideal: 'Pedir cautelares previas (anotación preventiva con fumus, periculum y caución, exentas de MASC ex art. 5.3 LO 1/2025, para dar publicidad registral al litigio) y activar el MASC en paralelo.' },
+    { id: 'q_declarativa', act: 1, title: 'Acción Declarativa de Dominio (Alquería Finca 4.102)', law: 'Art. 348 CC · Arts. 51, 52.1.1º y 53 LEC', ideal: 'Ejercitar acción declarativa de dominio + nulidad, porque Clara YA posee físicamente la Alquería.' },
     { id: 'q_irregular', act: 2, title: 'Sociedad Devenida Irregular (>1 año)', law: 'Art. 39 LSC · Art. 127 CCom (Q19 examen UV)', ideal: 'Calificar a Brisa Levantina (14 meses sin inscribir) como irregular con responsabilidad personal y solidaria de sus socios efectivos.' },
-    { id: 'q_lau_mateu', act: 2, title: 'Defensa paralela de Mateu (LAU RDL 29/2026) + Ley 3/2013 CV', law: 'LAU RDL 29/2026 (oct. 2026 · art. 5.a) · Ley 3/2013 LCRJA CV', ideal: 'Al ser alquiler independiente con renta y >2 contratos temporales seguidos (tres) sin causa probada por el arrendador, defender vivienda habitual y reconocer vigente la Ley 3/2013 CV.' },
-    { id: 'q_sucesiones_clara', act: 2, title: 'Heredera Única sin Legitimarios (art. 14 LH)', law: 'Art. 14 LH · Art. 807 CC (Duyos Q16)', ideal: 'Al no existir legitimarios ni persona autorizada para adjudicar, inscribir la Alquería acompañando el título sucesorio (testamento, defunción y últimas voluntades) a instancia privada legitimada.' },
-    { id: 'q_alvaro_patrimonio', act: 2, title: 'Permuta de Solar, LCCI (3%/12m) y Art. 1438 CC', law: 'STS 15/06/1992 · Art. 24 LCCI · Art. 1438 CC', ideal: 'Identificar la vulnerabilidad real de Álvaro: sin tercería en solar, 1ª mitad LCCI = 3%/12 cuotas, hipoteca pasivo (no carga) y 1438 CC solo separación de bienes.' },
-    { id: 'q_parasocial', act: 2, title: 'Pacto Parasocial de La Pepica', law: 'Art. 29, 160.f y 204 LSC · STS 103/2016', ideal: 'Tratar el pacto como inoponible a la sociedad (exigible en civil entre firmantes) y atacar la venta por falta de junta sobre activo esencial (presunción >25%, art. 160.f LSC) y velo.' },
+    { id: 'q_lau_mateu', act: 2, title: 'Defensa paralela de Mateu (LAU RDL 29/2026) + Ley 3/2013 CV', law: 'LAU RDL 29/2026 (DT 8.ª y art. 5.a) · Ley 3/2013 LCRJA CV', ideal: 'Al ser alquiler independiente renovado el 15/10/2026 (DT 8.ª LAU) tras >2 contratos temporales seguidos sin causa probada por el arrendador, defender vivienda habitual y reconocer vigente la Ley 3/2013 CV.' },
+    { id: 'q_sucesiones_clara', act: 2, title: 'Heredera Única sin Legitimarios (art. 14 LH)', law: 'Art. 14 LH · Art. 807 CC (Duyos Q16)', ideal: 'Al no existir legitimarios (descendientes, ascendientes ni cónyuge) ni persona autorizada para adjudicar, inscribir la Alquería acompañando el título sucesorio (testamento, defunción y últimas voluntades) a instancia privada legitimada.' },
+    { id: 'q_alvaro_patrimonio', act: 2, title: 'Permuta de Solar, LCCI (3%/12m) y Art. 1438 CC', law: 'STS 15/06/1992 · Art. 24 LCCI · Art. 1438 CC', ideal: 'Identificar la vulnerabilidad real de Álvaro: sin tercería en solar, 1ª mitad LCCI = 3%/12 cuotas (previo requerimiento de 1 mes), hipoteca pasivo (no carga) y 1438 CC solo separación de bienes.' },
+    { id: 'q_parasocial', act: 2, title: 'Pacto Parasocial de La Pepica', law: 'Art. 29, 160.f y 204 LSC · STS 103/2016', ideal: 'Tratar el pacto como inoponible a la sociedad (exigible en civil entre firmantes) y atacar la venta por falta de junta sobre activo esencial (art. 160.f LSC) y abuso de firma en blanco.' },
     { id: 'q_preliminares', act: 3, title: 'Diligencias Preliminares + Reverso al Trasluz', law: 'Arts. 256.1 y 256.3 LEC · Art. 160.f LSC', ideal: 'Pedir exhibición documental encajada en el art. 256.1 LEC (caución en 3 días y demanda en 1 mes para no perder dicha caución) e inspeccionar los 4 indicios del original.' },
-    { id: 'q_masc_confidencial', act: 4, title: 'Confidencialidad MASC + Prueba Ilícita', law: 'Art. 9 LO 1/2025 · Art. 287 LEC', ideal: 'Rechazar ambos acuerdos sin revelar tu as, respetar la confidencialidad MASC (excepciones tasadas art. 9) y no usar la grabación ilícita de terceros (art. 287 LEC).' },
+    { id: 'q_masc_confidencial', act: 4, title: 'Confidencialidad MASC + Prueba Ilícita', law: 'Art. 9 LO 1/2025 · Art. 11.1 LOPJ · Art. 287 LEC', ideal: 'Rechazar ambos acuerdos sin revelar tu as, respetar la confidencialidad MASC (excepciones tasadas art. 9) y no usar la grabación ilícita de terceros (art. 11.1 LOPJ y art. 287 LEC).' },
     { id: 'q_art285', act: 5, title: 'Inadmisión de Prueba en Sala (Art. 285.2 LEC)', law: 'Art. 285.2 LEC (Q18 examen UV)', ideal: 'Frente a la inadmisión de medios de prueba en Audiencia Previa o vista, interponer recurso de reposición in voce (resuelto en el acto) y, si se desestima, protesta (art. 285.2 LEC).' },
     { id: 'q_contraataque', act: 5, title: 'Remate Técnico-Probatorio en Sala', law: 'Arts. 40, 217 y 435 LEC', ideal: 'Mantener el rigor probatorio del art. 217 LEC (asumiendo el recibo B2B con fecha adulterada), sin pedir condena penal al juez civil ni diligencias finales improcedentes.' }
   ];

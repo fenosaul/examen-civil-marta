@@ -709,7 +709,12 @@
     if (cloudRow && cloudRow.state && Object.keys(cloudRow.state).length > 0) {
       state = mergeStates(localCached, cloudRow.state);
       if (guestStateToMigrate) state = mergeStates(state, guestStateToMigrate);
-    } else if (guestStateToMigrate && (Object.keys(guestStateToMigrate.answers || {}).length > 0 || guestStateToMigrate.seenIntro)) {
+    } else if (
+      guestStateToMigrate &&
+      (Object.keys(guestStateToMigrate.answers || {}).length > 0 ||
+        guestStateToMigrate.seenIntro ||
+        (guestStateToMigrate.caso && (guestStateToMigrate.caso.started || guestStateToMigrate.caso.stepIdx > 0 || (guestStateToMigrate.caso.evidence && guestStateToMigrate.caso.evidence.length > 0))))
+    ) {
       state = mergeStates(localCached, guestStateToMigrate);
     } else {
       state = localCached;
@@ -2103,7 +2108,7 @@
     }
 
     document.getElementById('btn-reset-progress').addEventListener('click', () => {
-      if (confirm('¿Seguro que quieres borrar todas tus respuestas, rachas y simulacros para empezar el viaje de cero?')) {
+      if (confirm('¿Seguro que quieres borrar TODO tu progreso (respuestas del tren, rachas, simulacros y también tu partida del Modo Caso)?')) {
         state = defaultState();
         state.seenIntro = true;
         saveState(true);
