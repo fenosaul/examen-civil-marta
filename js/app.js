@@ -440,7 +440,7 @@
   }
 
   // =========================================================
-  // STORY INTRO MODAL (ESTACIÓ DEL NORD ➔ PARADA EN VÍA)
+  // STORY INTRO MODAL (3 PASOS: NORD ➔ PARADA ➔ VAGÓN PSOE)
   // =========================================================
   function showStoryModal(step) {
     const root = document.getElementById('modal-root');
@@ -451,29 +451,51 @@
         <div class="modal-sheet">
           <img src="./assets/estacion-norte-valencia.jpg" alt="Estació del Nord València" class="modal-img" />
           <div class="modal-body">
-            <span class="tag tag-tema" style="align-self:flex-start;">☀️ Estació del Nord · València</span>
+            <span class="tag tag-tema" style="align-self:flex-start;">☀️ Paso 1 de 3 · Estació del Nord</span>
             <h2 class="modal-title">¡Hola, Marta! Sube al tren rumbo a Alacant</h2>
             <p class="modal-text">
               Te pones tu camiseta favorita del perro salchicha, agarras el Código Civil y subes al <strong>Renfe Media Distancia València ➔ Alacant</strong> en la preciosa Estació del Nord. Todo va genial… hasta que pasa algo inesperado.
             </p>
-            <button class="btn-primary" id="story-next" type="button">Subir al tren 🚆</button>
+            <button class="btn-primary" id="story-next-2" type="button">Subir al tren 🚆</button>
           </div>
         </div>
       `;
-      document.getElementById('story-next').addEventListener('click', () => {
+      document.getElementById('story-next-2').addEventListener('click', () => {
         sfxTap();
         showStoryModal(2);
       });
-    } else {
+    } else if (step === 2) {
       root.innerHTML = `
         <div class="modal-sheet">
           <img src="./assets/tren-renfe-parado.jpg" alt="Tren Renfe parado en la huerta" class="modal-img" />
           <div class="modal-body">
-            <span class="tag tag-diff-trampa" style="align-self:flex-start;">⚠️ ¡Incidencia entre Xàtiva y Villena!</span>
+            <span class="tag tag-diff-examen" style="align-self:flex-start;">⚠️ Paso 2 de 3 · Entre Xàtiva y Villena</span>
             <h2 class="modal-title">¡El tren se ha parado en mitad de la huerta!</h2>
             <p class="modal-text">
-              Por megafonía anuncian que el sistema ferroviario está bloqueado por <strong>200 preguntas tipo test y 40 retos jurídicos</strong> del Máster de Abogacía UV. Avanza vagón a vagón —pasando por la Cafetería, Primera Clase y el legendario <strong>Vagón PSOE</strong> (con Ámalos, Santos Merdán, David Sanches, Leire Díaz y Pedro Sanches intentando que no mires sus sociedades)— hasta llegar a la Cabina del Maquinista y arrancar rumbo a <strong>Alacant-Terminal</strong>.
+              Por megafonía anuncian que el sistema ferroviario está bloqueado por <strong>200 preguntas tipo test y 40 retos jurídicos</strong> del Máster de Abogacía UV. Para llegar a la Cabina del Maquinista y arrancar rumbo a <strong>Alacant-Terminal</strong>, tendrás que superar los <strong>5 vagones</strong>… ¡y hay lío gordo en el Vagón 4!
             </p>
+            <button class="btn-primary" id="story-next-3" type="button">Asomarse al Vagón PSOE 👀</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('story-next-3').addEventListener('click', () => {
+        sfxTap();
+        showStoryModal(3);
+      });
+    } else {
+      root.innerHTML = `
+        <div class="modal-sheet">
+          <img src="./assets/prologo-vagon-psoe.jpg" alt="Personajes del Vagón PSOE" class="modal-img" />
+          <div class="modal-body">
+            <span class="tag tag-diff-trampa" style="align-self:flex-start;">🌹 Paso 3 de 3 · ¡Atasco en el Vagón PSOE!</span>
+            <h2 class="modal-title">El comité que intenta frenar tu tren</h2>
+            <ul class="cast-list">
+              <li><span>😷</span><div><strong>Ámalos:</strong> cargado de cajas de mascarillas, maletas y sociedades «de las cenizas».</div></li>
+              <li><span>🛣️</span><div><strong>Santos Merdán:</strong> sudando con planos de carreteras navarras antes de que llegue la UCO.</div></li>
+              <li><span>🎼</span><div><strong>David Sanches:</strong> batuta en mano buscando en el mapa dónde estaba su despacho de Badajoz.</div></li>
+              <li><span>🔧</span><div><strong>Leire Díaz:</strong> con llave inglesa, casete de audios y fregona: <em>«yo estoy aquí para limpiar»</em>.</div></li>
+              <li><span>🪶</span><div><strong>Pedro Sanches («El Uno»):</strong> mirando al horizonte mientras escribe otra carta de 5 días de reflexión.</div></li>
+            </ul>
             <button class="btn-primary" id="story-start" type="button">¡A por los 5 vagones! ⚖️</button>
           </div>
         </div>
@@ -660,12 +682,24 @@
       </section>
 
       <section class="dialogue-box ${meta.themeClass}">
-        <span class="dialogue-ico">${activeVagonNum === 4 ? '🎭' : '💬'}</span>
+        <span class="dialogue-ico">${activeVagonNum === 4 ? '🌹' : '💬'}</span>
         <div>
           <strong style="display:block;margin-bottom:3px;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;">${esc(meta.character)}</strong>
           <span>${esc(meta.dialogue)}</span>
         </div>
       </section>
+
+      ${activeVagonNum === 4 ? `
+        <section class="info-card" style="padding:0;overflow:hidden;border-color:rgba(200,29,37,0.25);">
+          <img src="./assets/prologo-vagon-psoe.jpg" alt="Elenco del Vagón PSOE" style="width:100%;aspect-ratio:16/9;object-fit:cover;" loading="lazy" />
+          <div style="padding:12px 14px;">
+            <div style="font-size:12px;font-weight:800;color:var(--psoe-red);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Pasajeros del Vagón PSOE (de izq. a dcha.)</div>
+            <p style="margin:0;font-size:12.5px;line-height:1.45;color:var(--ink-muted);">
+              <strong>Ámalos</strong> (mascarillas y maletas) · <strong>Santos Merdán</strong> (planos de Navarra) · <strong>David Sanches</strong> (buscando su despacho) · <strong>Leire Díaz</strong> (llave inglesa y casete) · <strong>Pedro Sanches</strong> (carta de 5 días).
+            </p>
+          </div>
+        </section>
+      ` : ''}
 
       <div class="stats-grid">
         <div class="stat-tile">

@@ -1346,6 +1346,34 @@ img {
   color: var(--ink-muted);
 }
 
+.cast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cast-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid rgba(200, 29, 37, 0.14);
+  font-size: 12.8px;
+  line-height: 1.38;
+  color: var(--ink);
+}
+
+.cast-list li span {
+  font-size: 16px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
 /* Confetti Canvas */
 .confetti-canvas {
   position: fixed;
