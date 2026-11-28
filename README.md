@@ -13,7 +13,7 @@ Marta sale desde la **Estación del Norte de València** rumbo a **Alacant-Termi
 | **Vagón 1** | Clase Turista (Inicial) | Civil Patrimonial (Reales, LPH, Hipotecas, Garantías, Opción, Agrarios CV, Nulidad) | 40 test + 8 retos |
 | **Vagón 2** | Vagón Cafetería (Cocina) | Arrendamientos LAU 2026, Compraventa, Cláusulas Abusivas y Permuta | 40 test + 8 retos |
 | **Vagón 3** | Primera Clase (Preferente) | Derecho de Familia (20 alertas de examen), Gananciales y Herencias | 40 test + 8 retos |
-| **Vagón 4** | Vagón PSOE (Parodia VIP) | Mercantil Societario (Velo, Pactos Reservados, Juntas, Administradores, RDL 5/2023) | 40 test + 8 retos |
+| **Vagón 4** | Vagón PSOE | Mercantil Societario (Velo, Pactos Reservados, Juntas, Administradores, RDL 5/2023) | 40 test + 8 retos |
 | **Vagón 5** | Cabina del Maquinista | Litigación Civil (MASC LO 1/2025, Cautelares, Demanda, AP, Juicio) + Palanca START | 40 test + 8 retos |
 
 ---

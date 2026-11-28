@@ -1,4 +1,4 @@
-# Bloque 4 — Derecho Mercantil: Práctica Societaria (Vagón 4: Vagón PSOE / Parodia)
+# Bloque 4 — Derecho Mercantil: Práctica Societaria (Vagón 4: Vagón PSOE)
 
 > **Profesores:** José Luis López Guardiola (`JLLG`), Pablo Tortajada Chardí y Depto. Derecho Mercantil "Manuel Broseta Pont" UV · **PDFs cubiertos:** Temas `01` a `14` (14 PDFs, 69 páginas).
 

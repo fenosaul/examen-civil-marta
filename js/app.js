@@ -41,8 +41,8 @@
     },
     {
       num: 4,
-      badge: 'Vagón 4 · VIP Satírico',
-      shortTitle: 'Vagón PSOE (Parodia)',
+      badge: 'Vagón 4 · PSOE',
+      shortTitle: 'Vagón PSOE',
       img: './assets/vagon-4-psoe.jpg',
       character: '💼 Político con maletín y Juez de peluca torcida',
       dialogue:
