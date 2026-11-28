@@ -87,49 +87,49 @@ window.CASE_DATA = (function () {
       id: 'clara',
       title: '🎙️ Nota de voz de Clara (Altea · 08:14)',
       speaker: 'clara',
-      src: './assets/caso/audio/audio-01-clara.mp3',
+      src: './assets/caso/audio/audio-01-clara.mp3?v=es2',
       transcript: '«Hola Marta, perdona que te mande un audio tan rápido, estoy en Villa Miralles en Altea y necesito tu ayuda. Hace tres semanas que falleció mi abuela Consuelo y hoy mi tío Álvaro ha aparecido con un contrato para vender todo el acantilado en setenta y dos horas a una sociedad que nadie conoce, Brisa Levantina. Dice que si no firmo, me arruinan. Por favor, nos vemos en tu despacho de Russafa esta mañana.»'
     },
     pau: {
       id: 'pau',
       title: '🎙️ Nota de voz de Pau (Imprenta Russafa · 11:05)',
       speaker: 'pau',
-      src: './assets/caso/audio/audio-02-pau.mp3',
+      src: './assets/caso/audio/audio-02-pau.mp3?v=es2',
       transcript: '«¡Marta, escucha esto! He pasado por la imprenta de mi padre en Russafa y me acaban de soltar dos bombas. Primera: el Registro Mercantil de Alicante confirma que Brisa Levantina otorgó escritura hace catorce meses y todavía no se ha inscrito. Segunda: un testigo de Álvaro jura que al salir de la Ciudad de la Justicia en Valencia cruzó la acera y en dos minutos estaba comiendo frente al mar en La Pepica. ¡Mira un mapa, Marta, ahí hay gato encerrado!»'
     },
     alvaro: {
       id: 'alvaro',
       title: '🎙️ Buzón de voz de Álvaro Miralles (Calle Colón · 13:42)',
       speaker: 'alvaro',
-      src: './assets/caso/audio/audio-03-alvaro.mp3',
+      src: './assets/caso/audio/audio-03-alvaro.mp3?v=es2',
       transcript: '«Marta, te dejo este mensaje de cortesía antes de que cometas un error de principiante. Yo no quiero destruir el legado de mi madre, quiero salvar doscientas nóminas. Y sobre la salud mental de Consuelo, te recuerdo que el veinte de marzo de dos mil veinticuatro estuvimos juntos viendo la Mascletà de las dos de la tarde en la Plaza del Ayuntamiento de Valencia y ella estaba lúcida y de acuerdo con reestructurar la finca. Piénsalo bien antes de ir al juzgado.»'
     },
     hector: {
       id: 'hector',
       title: '🎙️ Mensaje de voz de Héctor (Bar El Fondillón · 17:18)',
       speaker: 'hector',
-      src: './assets/caso/audio/audio-04-hector.mp3',
+      src: './assets/caso/audio/audio-04-hector.mp3?v=es2',
       transcript: '«Así que eres la abogada nueva de mi sobrina Clara. Pásate por mi bar del Carme cuando quieras, Marta. En esta familia, si dices la verdad a la hora del arroz, te cambian la cerradura. Pero yo todavía guardo la servilleta firmada en La Pepica hace doce años... y sé perfectamente cómo juega Beatriz Valls cuando cree que tiene la partida ganada.»'
     },
     ines: {
       id: 'ines',
       title: '📞 Grabación filtrada · Llamada de Inés Benavent (20:51)',
       speaker: 'ines',
-      src: './assets/caso/audio/audio-05-ines.mp3',
+      src: './assets/caso/audio/audio-05-ines.mp3?v=es2',
       transcript: '«Escúchame bien, que solo tengo treinta segundos antes de volver a la junta. Álvaro no tiene ni idea de que el fondo inversor me ha prometido la dirección del complejo hotelero cuando firmemos el traspaso del acantilado. La chica de Altea ya está atada con el recibo en blanco, el jardinero del invernadero no abrirá la boca tras enseñarle el recibo de la autopista, y la abogada de la calle Colón solo ve los papeles que yo le pongo en la carpeta. El viernes cerramos.»'
     },
     mateu: {
       id: 'mateu',
       title: '🎙️ Confesión de Mateu Llopis (El Campello · 19:10)',
       speaker: 'mateu',
-      src: './assets/caso/audio/audio-06-mateu.mp3',
+      src: './assets/caso/audio/audio-06-mateu.mp3?v=es2',
       transcript: '«Señorita Marta, si me pregunta con respeto por Doña Consuelo, le diré la verdad aunque me cueste la casita de El Campello. El veinte de septiembre la señora descubrió que alguien usaba sus albaranes firmados en blanco. Se enfadó tanto que estampó su famosa pluma de tinta verde contra la mesa de mármol del invernadero y la partió en dos. Desde aquel día, ni una sola firma suya volvió a ser en tinta verde; todo lo escribió en negro.»'
     },
     amparo: {
       id: 'amparo',
       title: '⚖️ Apertura de Vista · Magistrada Doña Amparo (Sala 4)',
       speaker: 'amparo',
-      src: './assets/caso/audio/audio-07-amparo.mp3',
+      src: './assets/caso/audio/audio-07-amparo.mp3?v=es2',
       transcript: '«Silencio en la sala cuarta de la Ciudad de la Justicia de Valencia. Letrada, este tribunal no juzga melodramas familiares sino hechos probados y derecho vigente. Si sostiene que existe fraude documental y simulación societaria, demuéstrelo con el expediente en la mano y con absoluta técnica procesal. Tiene usted la palabra.»'
     }
   };
