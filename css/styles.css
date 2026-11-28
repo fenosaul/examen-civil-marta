@@ -449,8 +449,8 @@ img {
   -webkit-backdrop-filter: blur(20px);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
 }
 
 .bottom-nav.hidden {

@@ -2092,6 +2092,17 @@
     } else {
       if (currentTab === 'viaje') renderViaje(container);
       else if (currentTab === 'simulacro') renderSimulacro(container);
+      else if (currentTab === 'caso' && window.CASE_ENGINE) {
+        window.CASE_ENGINE.render(container, {
+          state,
+          saveState: () => saveState(),
+          sfxTap,
+          sfxCorrect,
+          sfxWrong,
+          launchConfetti,
+          isSoundOn: () => !!state.sound
+        });
+      }
       else if (currentTab === 'cuaderno') renderCuaderno(container);
       else renderProgreso(container);
     }
@@ -2127,6 +2138,7 @@
     document.querySelectorAll('.nav-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         sfxTap();
+        if (window.CASE_ENGINE) window.CASE_ENGINE.stopAudio();
         clearTimer();
         session = null;
         currentTab = btn.dataset.tab;

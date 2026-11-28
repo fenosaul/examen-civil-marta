@@ -1,0 +1,1089 @@
+/* =====================================================================
+   MODO CASO · EL EXPEDIENTE DE VILLA MIRALLES
+   Mobile-First Lawyer RPG Styles (Safari iOS + Desktop)
+   ===================================================================== */
+
+.caso-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+
+/* Landing / Case Cover */
+.caso-cover {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1B1526;
+  color: #FFFDF8;
+  box-shadow: 0 12px 30px rgba(34, 24, 58, 0.22);
+}
+
+.caso-cover-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.caso-cover-grad {
+  position: absolute;
+  inset: 0;
+  height: 210px;
+  background: linear-gradient(180deg, rgba(27,21,38,0.12) 0%, rgba(27,21,38,0.88) 100%);
+  pointer-events: none;
+}
+
+.caso-cover-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(131, 0, 101, 0.92);
+  color: #FFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.28);
+}
+
+.caso-cover-body {
+  padding: 16px 18px 18px;
+}
+
+.caso-cover-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 23px;
+  line-height: 1.15;
+  margin: 0 0 6px;
+  color: #FFFDF8;
+}
+
+.caso-cover-sub {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #E7DFEE;
+  margin: 0 0 14px;
+}
+
+.caso-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.caso-pill {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #FFF8EC;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* Cast strip on cover */
+.caso-cast-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.caso-cast-mini {
+  flex: 0 0 auto;
+  width: 72px;
+  text-align: center;
+}
+
+.caso-cast-mini img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #E5B96B;
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.caso-cast-mini span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2E223A;
+  line-height: 1.15;
+}
+
+.caso-cast-mini small {
+  display: block;
+  font-size: 9.5px;
+  color: #6B5D7A;
+}
+
+/* HUD Bar */
+.caso-hud {
+  background: #22183A;
+  color: #FFFDF8;
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(34, 24, 58, 0.18);
+}
+
+.caso-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.caso-act-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #FFD166;
+}
+
+.caso-hud-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.caso-hud-btn {
+  background: rgba(255,255,255,0.14);
+  color: #FFF;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.caso-hud-btn.accent {
+  background: #830065;
+  border-color: #B43F98;
+}
+
+.caso-meters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.caso-meter {
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 5px 8px;
+}
+
+.caso-meter-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #DED5E8;
+  margin-bottom: 4px;
+}
+
+.caso-meter-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.16);
+  overflow: hidden;
+}
+
+.caso-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.caso-meter-fill.cred { background: linear-gradient(90deg, #F59E0B, #10B981); }
+.caso-meter-fill.trust { background: linear-gradient(90deg, #EC4899, #8B5CF6); }
+.caso-meter-fill.osint { background: linear-gradient(90deg, #38BDF8, #FFD166); }
+
+/* Balance Scale Bar (Acts IV-V) */
+.caso-balance-bar {
+  background: rgba(255,255,255,0.09);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+.caso-balance-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.caso-balance-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #DC2626 0%, #64748B 50%, #16A34A 100%);
+}
+
+.caso-balance-pin {
+  position: absolute;
+  top: -4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  border: 3px solid #22183A;
+  transform: translateX(-50%);
+  transition: left 0.4s cubic-bezier(.22,1,.36,1);
+}
+
+/* Visual Stage */
+.caso-stage {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1D1729;
+  box-shadow: 0 10px 26px rgba(34, 24, 58, 0.16);
+}
+
+.caso-stage-img {
+  width: 100%;
+  height: 205px;
+  object-fit: cover;
+  display: block;
+}
+
+.caso-stage-loc {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(24, 18, 36, 0.84);
+  color: #FFF8EC;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.caso-stage-speaker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, #24193B 0%, #372053 100%);
+  color: #FFF;
+}
+
+.caso-speaker-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #FFD166;
+  flex-shrink: 0;
+  background: #FFF;
+}
+
+.caso-speaker-name {
+  font-weight: 800;
+  font-size: 14.5px;
+  color: #FFFDF8;
+}
+
+.caso-speaker-role {
+  font-size: 11.5px;
+  color: #D8CBE6;
+}
+
+/* Dialogue & Narrative Card */
+.caso-card {
+  background: #FFFDF8;
+  border: 1.5px solid #E7DFEE;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(42, 27, 61, 0.07);
+}
+
+.caso-dialogue-text {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: #241B30;
+  margin: 0 0 12px;
+}
+
+.caso-dialogue-text p {
+  margin: 0 0 10px;
+}
+
+.caso-dialogue-text p:last-child {
+  margin-bottom: 0;
+}
+
+.caso-hl-clue {
+  background: #FEF3C7;
+  color: #92400E;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.caso-hl-law {
+  background: #F3E8FF;
+  color: #6B21A8;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.caso-hl-alert {
+  background: #FEE2E2;
+  color: #991B1B;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+/* Forensic Audio Player */
+.caso-audio-box {
+  background: linear-gradient(135deg, #201736 0%, #321E4D 100%);
+  color: #FFFDF8;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 10px 0 12px;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+}
+
+.caso-audio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.caso-audio-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #FFD166;
+}
+
+.caso-audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.caso-audio-play {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #FFD166;
+  color: #201736;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.caso-audio-wave {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+}
+
+.caso-audio-wave span {
+  flex: 1;
+  background: rgba(255, 209, 102, 0.38);
+  border-radius: 3px;
+  height: 35%;
+  transition: height 0.2s ease;
+}
+
+.caso-audio-box.playing .caso-audio-wave span {
+  background: #FFD166;
+  animation: casoWave 0.7s infinite alternate ease-in-out;
+}
+
+.caso-audio-box.playing .caso-audio-wave span:nth-child(odd) {
+  animation-delay: 0.2s;
+}
+
+@keyframes casoWave {
+  from { height: 22%; }
+  to { height: 95%; }
+}
+
+.caso-audio-transcript-btn {
+  background: rgba(255,255,255,0.12);
+  color: #EFE9F7;
+  border: none;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.caso-audio-transcript {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(255,255,255,0.2);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #E6DDF0;
+  font-style: italic;
+}
+
+/* Choice Buttons */
+.caso-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.caso-choice-btn {
+  text-align: left;
+  background: #FFFFFF;
+  border: 2px solid #DFD4EB;
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: #241B30;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.caso-choice-btn:active {
+  transform: scale(0.985);
+}
+
+.caso-choice-btn:hover {
+  border-color: #830065;
+  background: #FDF7FC;
+}
+
+.caso-choice-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #F1E6F7;
+  color: #7E0060;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.caso-choice-btn.is-correct {
+  border-color: #16A34A;
+  background: #F0FDF4;
+}
+
+.caso-choice-btn.is-wrong {
+  border-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.caso-choice-btn.is-osint {
+  border-color: #0284C7;
+  background: #F0F9FF;
+}
+
+/* Feedback Banner */
+.caso-feedback {
+  margin-top: 12px;
+  border-radius: 14px;
+  padding: 13px 14px;
+  font-size: 13.8px;
+  line-height: 1.52;
+  border-left: 4px solid #7E0060;
+  background: #F8F3FC;
+  color: #241B30;
+}
+
+.caso-feedback.good {
+  border-left-color: #16A34A;
+  background: #ECFDF5;
+}
+
+.caso-feedback.warn {
+  border-left-color: #D97706;
+  background: #FFFBEB;
+}
+
+.caso-feedback.bad {
+  border-left-color: #DC2626;
+  background: #FEF2F2;
+}
+
+.caso-law-chip {
+  display: inline-block;
+  margin-top: 7px;
+  background: #22183A;
+  color: #FFD166;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Mesa de Luz — Interactive Forensic Document */
+.caso-lightbox {
+  background: #231C2E;
+  border-radius: 18px;
+  padding: 14px;
+  color: #FFFDF8;
+}
+
+.caso-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.caso-doc-sheet {
+  position: relative;
+  background: #FBF5E6;
+  color: #221E18;
+  border-radius: 10px;
+  padding: 16px 14px;
+  border: 2px solid #D8C7A4;
+  box-shadow: inset 0 0 24px rgba(139, 108, 60, 0.14), 0 8px 20px rgba(0,0,0,0.35);
+  font-family: Georgia, 'Times New Roman', serif;
+  transition: background 0.3s ease;
+}
+
+.caso-doc-sheet.backlit {
+  background: #FFFDF0;
+  border-color: #F59E0B;
+  box-shadow: inset 0 0 36px rgba(251, 191, 36, 0.35), 0 0 24px rgba(251, 191, 36, 0.25);
+}
+
+.caso-doc-header {
+  text-align: center;
+  border-bottom: 1.5px solid #8A7452;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.caso-doc-header h4 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.caso-doc-header small {
+  font-size: 11px;
+  color: #6B5B45;
+}
+
+.caso-doc-body {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.caso-hotspot {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1.5px dashed rgba(131, 0, 101, 0.28);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 7px 0;
+  font-family: inherit;
+  font-size: 13.3px;
+  line-height: 1.48;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.caso-hotspot:hover {
+  background: rgba(254, 243, 199, 0.65);
+  border-color: #B45309;
+}
+
+.caso-hotspot.found {
+  background: #FEF08A;
+  border: 2px solid #CA8A04;
+  color: #1C1917;
+  font-weight: 700;
+}
+
+.caso-hotspot.decoy-tapped {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+  opacity: 0.72;
+}
+
+.caso-hotspot-tag {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  background: #CA8A04;
+  color: #FFF;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.caso-doc-sig-green {
+  font-family: 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: 21px;
+  color: #15803D;
+}
+
+.caso-doc-watermark {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #7C2D12;
+  background: rgba(251, 191, 36, 0.22);
+  border: 1.5px dashed #B45309;
+  padding: 8px;
+  border-radius: 8px;
+  transform: rotate(-1deg);
+}
+
+/* Agenda de Campo (Acto II) */
+.caso-agenda-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.caso-loc-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #FFFDF8;
+  border: 2px solid #E4DAEE;
+  border-radius: 15px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.caso-loc-card:hover:not(:disabled) {
+  border-color: #830065;
+}
+
+.caso-loc-card:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+
+.caso-loc-thumb {
+  width: 68px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.caso-loc-meta {
+  flex: 1;
+}
+
+.caso-loc-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: #22183A;
+}
+
+.caso-loc-sub {
+  font-size: 12px;
+  color: #5C4E6D;
+  line-height: 1.35;
+}
+
+.caso-status-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.caso-status-pill.open { background: #DCFCE7; color: #166534; }
+.caso-status-pill.hot { background: #FEF3C7; color: #92400E; }
+.caso-status-pill.done { background: #E2E8F0; color: #475569; }
+
+/* Corcho del Despacho (Acto III) */
+.caso-cork {
+  background: radial-gradient(circle at 30% 20%, #8C6239 0%, #5E3F22 100%);
+  border: 4px solid #3B2512;
+  border-radius: 18px;
+  padding: 14px;
+  color: #FFFDF8;
+  box-shadow: inset 0 0 28px rgba(0,0,0,0.35);
+}
+
+.caso-cork-slot {
+  background: #FFFDF5;
+  color: #241B30;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-left: 5px solid #DC2626;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+}
+
+.caso-cork-slot.solved {
+  border-left-color: #CA8A04;
+  background: #FEFCE8;
+}
+
+.caso-cork-pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.caso-cork-pair img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #830065;
+}
+
+.caso-cork-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.caso-cork-opt {
+  text-align: left;
+  background: #F8F4FB;
+  border: 1.5px solid #D9CCE8;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #241B30;
+  cursor: pointer;
+}
+
+.caso-cork-opt:hover {
+  border-color: #830065;
+  background: #FDF4FB;
+}
+
+/* Cross-examination (Ace Attorney style) */
+.caso-testimony-box {
+  background: #FFFDF8;
+  border: 2px solid #22183A;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.caso-testimony-dots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.caso-dots-row {
+  display: flex;
+  gap: 6px;
+}
+
+.caso-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #D6CBE2;
+}
+
+.caso-dot.active {
+  background: #830065;
+  transform: scale(1.25);
+}
+
+.caso-dot.pressed {
+  background: #F59E0B;
+}
+
+.caso-statement-quote {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 16.5px;
+  line-height: 1.48;
+  color: #1D1529;
+  background: #F9F5FC;
+  border-left: 4px solid #830065;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.caso-cross-nav {
+  display: grid;
+  grid-template-columns: 44px 1fr 1fr 44px;
+  gap: 8px;
+}
+
+.caso-btn-nav {
+  border-radius: 12px;
+  border: 1.5px solid #D5C8E4;
+  background: #FFF;
+  font-size: 16px;
+  font-weight: 800;
+  color: #22183A;
+  cursor: pointer;
+}
+
+.caso-btn-press {
+  border-radius: 12px;
+  border: none;
+  background: #1D4ED8;
+  color: #FFF;
+  font-weight: 800;
+  font-size: 13.5px;
+  padding: 12px 8px;
+  cursor: pointer;
+}
+
+.caso-btn-object {
+  border-radius: 12px;
+  border: none;
+  background: #DC2626;
+  color: #FFF;
+  font-weight: 900;
+  font-size: 13.5px;
+  padding: 12px 8px;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+}
+
+/* ¡OBJECIÓN! Splash & Shake */
+.caso-shake {
+  animation: casoShake 0.42s ease;
+}
+
+@keyframes casoShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-0.6deg); }
+  45% { transform: translateX(7px) rotate(0.6deg); }
+  70% { transform: translateX(-4px); }
+}
+
+.caso-objection-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 10, 34, 0.72);
+  pointer-events: none;
+  animation: casoFadeSplash 1.15s ease forwards;
+}
+
+.caso-objection-stamp {
+  background: #DC2626;
+  color: #FFFDF8;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 14px 30px;
+  border: 5px solid #FFD166;
+  border-radius: 14px;
+  transform: rotate(-7deg);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+@keyframes casoFadeSplash {
+  0% { opacity: 0; transform: scale(1.4); }
+  18% { opacity: 1; transform: scale(1); }
+  78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Evidence Picker Sheet & Expediente Drawer */
+.caso-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(20, 14, 32, 0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.caso-sheet {
+  width: 100%;
+  max-width: 680px;
+  max-height: 82dvh;
+  background: #FFFDF8;
+  border-radius: 22px 22px 0 0;
+  padding: 16px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  box-shadow: 0 -12px 32px rgba(0,0,0,0.3);
+}
+
+.caso-sheet-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+
+.caso-sheet-tab {
+  border: 1.5px solid #DDD2EB;
+  background: #F6F1FA;
+  color: #3D2B52;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.caso-sheet-tab.active {
+  background: #830065;
+  border-color: #830065;
+  color: #FFF;
+}
+
+.caso-ev-item {
+  background: #FFF;
+  border: 1.5px solid #E5DCEF;
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+}
+
+.caso-ev-item.clickable {
+  cursor: pointer;
+}
+
+.caso-ev-item.clickable:hover {
+  border-color: #DC2626;
+  background: #FFF5F5;
+}
+
+/* OSINT Real-World Investigation Box */
+.caso-osint-box {
+  background: linear-gradient(135deg, #0F2942 0%, #163C5E 100%);
+  color: #F0F9FF;
+  border-radius: 16px;
+  padding: 14px;
+  margin-top: 12px;
+  border: 1.5px solid #38BDF8;
+}
+
+.caso-osint-badge {
+  display: inline-block;
+  background: #38BDF8;
+  color: #082F49;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 7px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* Ending & Autopsy Screen */
+.caso-ending-stamp {
+  display: inline-block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.caso-ending-stamp.S { background: #FEF3C7; color: #92400E; border: 2px solid #D97706; }
+.caso-ending-stamp.A { background: #E2E8F0; color: #1E293B; border: 2px solid #64748B; }
+.caso-ending-stamp.B { background: #FFEDD5; color: #9A3412; border: 2px solid #EA580C; }
+.caso-ending-stamp.C { background: #FEE2E2; color: #991B1B; border: 2px solid #DC2626; }
+.caso-ending-stamp.D { background: #1E1B2E; color: #FCA5A5; border: 2px solid #EF4444; }
+
+.caso-autopsy-row {
+  background: #FFF;
+  border: 1.5px solid #E5DCEF;
+  border-left: 5px solid #94A3B8;
+  border-radius: 13px;
+  padding: 12px 13px;
+  margin-bottom: 9px;
+}
+
+.caso-autopsy-row.ok { border-left-color: #16A34A; background: #F0FDF4; }
+.caso-autopsy-row.miss { border-left-color: #DC2626; background: #FEF2F2; }
+.caso-autopsy-row.partial { border-left-color: #D97706; background: #FFFBEB; }
+
+.caso-rewind-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.caso-primary-btn {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #830065 0%, #A91079 100%);
+  color: #FFF;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(131, 0, 101, 0.25);
+}
+
+.caso-secondary-btn {
+  width: 100%;
+  border: 2px solid #D5C8E4;
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #FFF;
+  color: #2B1F3A;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
