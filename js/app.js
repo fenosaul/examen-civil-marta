@@ -44,9 +44,9 @@
       badge: 'Vagón 4 · PSOE',
       shortTitle: 'Vagón PSOE',
       img: './assets/vagon-4-psoe.jpg',
-      character: '💼 Político con maletín y Juez de peluca torcida',
+      character: '🌹 Comité de Bienvenida del Vagón PSOE',
       dialogue:
-        '«¡Chist, Marta, entra sin hacer ruido! Aquí brindamos entre sociedades pantalla, pactos parasociales en sobres cerrados y juntas convocadas “sin querer”. Solo alguien que domine la LSC y el levantamiento del velo nos desbarata el chiringuito.»',
+        '«¡Chist, Marta, cierra la puerta que viene la UCO! Aquí dentro tienes a Ámalos apilando cajas de mascarillas con Koldito, a Santos Merdán escondiendo planos de carreteras navarras, a David Sanches preguntando dónde está su despacho de Artes Escénicas de Badajoz, a Leire Díaz con llave inglesa diciendo “yo estoy aquí para limpiar” y a Pedro Sanches escribiendo otra carta de 5 días de reflexión firmada como “El Uno”. ¡Desmonta todo este chiringuito a base de Ley de Sociedades de Capital!»',
       themeClass: 'psoe-theme',
       cardClass: 'vagon-psoe'
     },
@@ -472,7 +472,7 @@
             <span class="tag tag-diff-trampa" style="align-self:flex-start;">⚠️ ¡Incidencia entre Xàtiva y Villena!</span>
             <h2 class="modal-title">¡El tren se ha parado en mitad de la huerta!</h2>
             <p class="modal-text">
-              Por megafonía anuncian que el sistema ferroviario está bloqueado por <strong>200 preguntas tipo test y 40 retos jurídicos</strong> del Máster de Abogacía UV. Avanza vagón a vagón —pasando por la Cafetería, Primera Clase y hasta el temido <strong>Vagón PSOE</strong>— hasta llegar a la Cabina del Maquinista y arrancar rumbo a <strong>Alacant-Terminal</strong>.
+              Por megafonía anuncian que el sistema ferroviario está bloqueado por <strong>200 preguntas tipo test y 40 retos jurídicos</strong> del Máster de Abogacía UV. Avanza vagón a vagón —pasando por la Cafetería, Primera Clase y el legendario <strong>Vagón PSOE</strong> (con Ámalos, Santos Merdán, David Sanches, Leire Díaz y Pedro Sanches intentando que no mires sus sociedades)— hasta llegar a la Cabina del Maquinista y arrancar rumbo a <strong>Alacant-Terminal</strong>.
             </p>
             <button class="btn-primary" id="story-start" type="button">¡A por los 5 vagones! ⚖️</button>
           </div>
