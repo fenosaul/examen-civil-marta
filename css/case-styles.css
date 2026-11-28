@@ -1296,3 +1296,56 @@
   outline: 2px solid #830065;
   outline-offset: 1px;
 }
+
+/* Inline Diegetic Audio Step inside VN Dialog */
+.caso-vn-audio-wrap {
+  background: linear-gradient(135deg, #211836 0%, #312050 100%);
+  border: 1.5px solid #4C3375;
+  border-radius: 14px;
+  padding: 11px 12px;
+  color: #FFFDF8;
+  animation: casoFadeIn 0.22s ease;
+}
+
+.caso-vn-audio-wrap .caso-audio-box {
+  margin: 6px 0 0;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.caso-vn-audio-caption {
+  font-size: 12.2px;
+  line-height: 1.42;
+  color: #EBDFF5;
+}
+
+.caso-vn-audio-caption strong {
+  color: #FFD166;
+}
+
+.caso-vn-stage-note {
+  text-align: center;
+  font-size: 12px;
+  font-style: italic;
+  color: #6B5D7A;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F4EFFA;
+  margin: 2px auto;
+  animation: casoFadeIn 0.22s ease;
+}
+
+.caso-char-locked {
+  opacity: 0.72;
+  background: #F7F4FA !important;
+  border-style: dashed !important;
+}
+
+.caso-loc-card.is-done {
+  opacity: 0.88;
+  border-color: #CBD5E1;
+  background: #F8FAFC;
+}
+
+.caso-loc-card.is-done:hover {
+  border-color: #830065;
+}

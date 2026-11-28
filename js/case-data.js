@@ -72,11 +72,11 @@ window.CASE_DATA = (function () {
   };
 
   const SCENES = {
-    despachoDia: { img: './assets/caso/escena-despacho-dia.jpg', loc: '📍 Despacho de Marta · Barrio de Russafa, València · 26 oct 2026' },
-    villa: { img: './assets/caso/escena-villa-miralles.jpg', loc: '📍 Villa Miralles · Cabo de las Huertas / Altea (Alacant)' },
+    despachoDia: { img: './assets/caso/escena-despacho-dia.jpg', loc: '📍 Despacho de Marta · Barrio de Russafa, València' },
+    villa: { img: './assets/caso/escena-villa-miralles.jpg', loc: '📍 Villa Miralles · Altea / Cabo de las Huertas (Alacant)' },
     colon: { img: './assets/caso/escena-calle-colon.jpg', loc: '📍 Sede Cítricos Miralles · Calle Colón, València' },
     carme: { img: './assets/caso/escena-bar-carme.jpg', loc: '📍 Bar El Fondillón · Barrio del Carme, València' },
-    invernadero: { img: './assets/caso/escena-invernadero.jpg', loc: '📍 Invernadero de Villa Miralles · El Campello / Altea' },
+    invernadero: { img: './assets/caso/escena-invernadero.jpg', loc: '📍 Invernadero de Villa Miralles · Alacant' },
     despachoNoche: { img: './assets/caso/escena-despacho-noche.jpg', loc: '📍 Despacho de Marta (01:20h) · Russafa, València' },
     justicia: { img: './assets/caso/escena-ciudad-justicia.jpg?v=amparo', loc: '📍 Sala 4 · Ciutat de la Justícia (Av. Prof. López Piñero 14, València)' },
     epilogo: { img: './assets/caso/escena-epilogo-atardecer.jpg', loc: '📍 Acantilado de Villa Miralles · Alacant al atardecer' }
@@ -85,49 +85,49 @@ window.CASE_DATA = (function () {
   const AUDIOS = {
     clara: {
       id: 'clara',
-      title: '🎙️ Nota de voz de Clara (Altea · 26 oct 2026, 08:14)',
+      title: '🎙️ Nota de voz de Clara (desde Altea · 08:14)',
       speaker: 'clara',
       src: './assets/caso/audio/audio-01-clara.mp3?v=es2',
       transcript: '«Hola Marta, perdona que te mande un audio tan rápido. Estoy en Villa Miralles, en Altea, y necesito tu ayuda. Hace tres semanas que falleció mi tía-abuela Consuelo, y hoy mi tío Álvaro ha aparecido con un contrato para vender todo el acantilado en setenta y dos horas a una sociedad que nadie conoce, Brisa Levantina. Dice que si no firmo, me arruinan. Por favor, nos vemos en tu despacho de Russafa esta mañana.»'
     },
     pau: {
       id: 'pau',
-      title: '🎙️ Nota de voz de Pau (Imprenta Russafa · 11:05)',
+      title: '🎙️ Nota de voz de Pau (desde la imprenta · hace 10 min)',
       speaker: 'pau',
-      src: './assets/caso/audio/audio-02-pau.mp3?v=es2',
-      transcript: '«¡Marta, escucha esto! He pasado por la imprenta de mi padre en Russafa y me acaban de soltar dos bombas. Primera: el Registro Mercantil de Alicante confirma que Brisa Levantina otorgó escritura hace catorce meses y todavía no se ha inscrito. Segunda: un testigo de Álvaro jura que al salir de la Ciudad de la Justicia en Valencia cruzó la acera y en dos minutos estaba comiendo frente al mar en La Pepica. ¡Mira un mapa, Marta, ahí hay gato encerrado!»'
+      src: './assets/caso/audio/audio-02-pau.mp3?v=es4',
+      transcript: '«¡Marta, ven volando al despacho de Russafa! Acabo de salir de la imprenta de mi padre y me han soltado dos bombas. Primera: el Registro Mercantil de Alicante confirma que Brisa Levantina otorgó escritura hace catorce meses y todavía no se ha inscrito. Y segunda: nos han conseguido una copia del dosier interno de contabilidad de la calle Colón. ¡Subo ahora mismo con las carpetas para que lo revisemos en tu mesa!»'
     },
     alvaro: {
       id: 'alvaro',
-      title: '🎙️ Buzón de voz de Álvaro Miralles (Calle Colón · 13:42)',
+      title: '🎙️ Buzón de voz de Álvaro Miralles (hace 1 hora)',
       speaker: 'alvaro',
       src: './assets/caso/audio/audio-03-alvaro.mp3?v=es3',
       transcript: '«Marta, te dejo este mensaje de cortesía antes de que cometas un error de principiante. Yo no quiero destruir el legado de mi tía Consuelo, quiero salvar doscientas nóminas. Y sobre su salud mental, te recuerdo que el veinte de marzo de dos mil veintiséis estuvimos juntos viendo la Mascletà de las dos de la tarde en la Plaza del Ayuntamiento de Valencia, y ella estaba lúcida y de acuerdo con reestructurar la finca. Piénsalo bien antes de ir al juzgado.»'
     },
     hector: {
       id: 'hector',
-      title: '🎙️ Mensaje de voz de Héctor (Bar El Fondillón · 17:18)',
+      title: '🎙️ Mensaje de voz de Héctor (recibido esta tarde)',
       speaker: 'hector',
       src: './assets/caso/audio/audio-04-hector.mp3?v=es2',
       transcript: '«Así que eres la abogada nueva de mi sobrina Clara. Pásate por mi bar del Carme cuando quieras, Marta. En esta familia, si dices la verdad a la hora del arroz, te cambian la cerradura. Pero yo todavía guardo la servilleta firmada en La Pepica hace doce años, y sé perfectamente cómo juega Beatriz Valls cuando cree que tiene la partida ganada.»'
     },
     ines: {
       id: 'ines',
-      title: '📞 Grabación de llamada · Inés Benavent (20:51)',
+      title: '📞 Grabación telefónica filtrada · Inés Benavent (20:51)',
       speaker: 'ines',
       src: './assets/caso/audio/audio-05-ines.mp3?v=es2',
       transcript: '«Escúchame bien, que solo tengo treinta segundos antes de volver a la junta. Álvaro no tiene ni idea de que el fondo inversor me ha prometido la dirección del complejo hotelero cuando firmemos el traspaso del acantilado. La chica de Altea ya está atada con el recibo en blanco, el jardinero del invernadero no abrirá la boca tras enseñarle el recibo de la autopista, y la abogada de la calle Colón solo ve los papeles que yo le pongo en la carpeta. El viernes cerramos.»'
     },
     mateu: {
       id: 'mateu',
-      title: '🎙️ Confesión de Mateu Llopis (El Campello · 19:10)',
+      title: '🎙️ Testimonio grabado en tu móvil · Mateu Llopis (Invernadero)',
       speaker: 'mateu',
-      src: './assets/caso/audio/audio-06-mateu.mp3?v=es2',
-      transcript: '«Señorita Marta, si me pregunta con respeto por Doña Consuelo, le diré la verdad aunque me cueste la casita de El Campello. El veinte de septiembre la señora descubrió que alguien usaba sus albaranes firmados en blanco. Se enfadó tanto, que estampó su famosa pluma de tinta verde contra la mesa de mármol del invernadero y la partió en dos. Desde aquel día, ni una sola firma suya volvió a ser en tinta verde. Todo lo escribió en negro.»'
+      src: './assets/caso/audio/audio-06-mateu.mp3?v=es4',
+      transcript: '«Quede grabado para el juzgado, señorita Marta, ahora que sé que mi casita está protegida. Soy Mateu Llopis, jardinero de Villa Miralles desde hace cuarenta años. El veinte de septiembre de dos mil veintiséis, Doña Consuelo descubrió que le faltaban albaranes de agosto firmados en blanco. Se enfadó tanto, que estampó su pluma de tinta verde contra la mesa de mármol del invernadero y la partió en dos delante de mí. Desde el veintiuno de septiembre hasta que falleció el dos de octubre, no volvió a firmar ni una sola línea en verde. Todo lo escribió en tinta negra.»'
     },
     amparo: {
       id: 'amparo',
-      title: '⚖️ Apertura de Vista · Magistrada Doña Amparo (Sala 4)',
+      title: '⚖️ En directo desde el estrado · Magistrada Doña Amparo (Sala 4)',
       speaker: 'amparo',
       src: './assets/caso/audio/audio-07-amparo.mp3?v=es2',
       transcript: '«Silencio en la sala cuarta de la Ciudad de la Justicia de Valencia. Letrada, este tribunal no juzga melodramas familiares, sino hechos probados y derecho vigente. Si sostiene que existe fraude documental y simulación societaria, demuéstrelo con el expediente en la mano y con absoluta técnica procesal. Tiene usted la palabra.»'
@@ -243,18 +243,18 @@ window.CASE_DATA = (function () {
   const ACT2_LOCATIONS = {
     russafa: {
       id: 'russafa',
-      title: 'Imprenta familiar de Pau (Russafa)',
-      subtitle: 'Pau ha conseguido la nota del Registro Mercantil sobre Brisa Levantina y un dosier reservado de contabilidad.',
+      title: 'Despacho de Russafa · Carpetas de Pau',
+      subtitle: 'Pau acaba de traerte desde la imprenta familiar la nota del Registro Mercantil sobre Brisa Levantina y un dosier reservado.',
       img: './assets/caso/escena-despacho-dia.jpg',
+      locLabel: '📍 Despacho de Marta · Russafa, València · Martes 27 oct 2026',
       badge: '🏛️ Mercantil + Mesa de Luz #1',
-      audio: 'pau',
       speaker: 'pau',
-      sceneLead: 'Mañana del martes 27 de octubre de 2026. Entras en la imprenta familiar de Pau en Russafa buscando pistas sobre quién está realmente detrás de la misteriosa compradora Brisa Levantina, S.L.',
+      sceneLead: 'Martes 27 de octubre de 2026 por la mañana. Estás revisando el expediente en tu despacho de Russafa cuando te entra una nota de voz acelerada de Pau desde la imprenta de su padre.',
       dialog: [
-        { speaker: 'pau', text: '«¡Pasa, Marta, huele a tinta fresca! Mi padre tiene amigos en media Comunitat y esta mañana nos han caído dos carpetas clave encima de la mesa.»' },
-        { speaker: 'marta', text: '«Dime primero qué ha salido del Registro Mercantil de Alacant sobre Brisa Levantina, S.L.»' },
-        { speaker: 'pau', text: '«Agárrate: otorgaron escritura de constitución ante notario en agosto de 2025 —hace catorce meses—… ¡y todavía no han presentado la inscripción en el Registro! Llevan más de un año operando así.»' },
-        { speaker: 'marta', text: '«¿Catorce meses sin inscribir? Eso cambia por completo contra quién podemos dirigir el golpe…»' }
+        { audio: 'pau', caption: '🎧 <strong>Nota de voz recibida hace 10 minutos:</strong> Pau te avisa desde la imprenta antes de subir corriendo al despacho (pulsa ▶ o abre la transcripción).' },
+        { stageNote: '🚪 Diez minutos después, Pau entra sin aliento en el despacho y extiende dos carpetas gruesas sobre tu mesa.' },
+        { speaker: 'marta', text: '«Acabo de escuchar tu audio, Pau. ¿De verdad Brisa Levantina lleva catorce meses desde la escritura ante notario sin presentarse a inscripción?»' },
+        { speaker: 'pau', text: '«Literal, aquí tienes la certificación del Registro Mercantil de Alacant: escritura de agosto de 2025 y cero inscripción. Además, el dosier de contabilidad que te traigo de la calle Colón quema en las manos… primero fijemos la calificación societaria.»' }
       ],
       evidenceGrant: ['ev_irregular'],
       legalQuestion: {
@@ -374,14 +374,15 @@ window.CASE_DATA = (function () {
       title: 'Sede Calle Colón · Despacho de Álvaro',
       subtitle: 'Reunión tensa con Álvaro Miralles y su directora financiera Inés. Averigua qué urgencia real les empuja.',
       img: './assets/caso/escena-calle-colon.jpg',
+      locLabel: '📍 Sede Cítricos Miralles · Calle Colón, València · Martes 27 oct 2026',
       badge: '💼 Patrimonial + Familia + Audio',
-      audio: 'alvaro',
       speaker: 'alvaro',
-      sceneLead: 'Mediodía en la Calle Colón de València. Subes a la quinta planta acristalada de Cítricos y Fincas Miralles, S.L. para medir de cerca a Álvaro Miralles —y escuchar el mensaje que dejó en tu buzón.',
+      sceneLead: 'Mediodía del martes 27 de octubre en la Calle Colón de València. Mientras subes en el ascensor hacia el despacho de Álvaro Miralles, reproduces el buzón de voz que dejó en tu teléfono hace una hora.',
       dialog: [
-        { speaker: 'alvaro', text: '«Pasa, Marta. Me alegra conocer a la abogada que ha convencido a mi sobrina Clara de jugar a las heroínas. ¿Café? ¿Agua con gas?»' },
-        { speaker: 'marta', text: '«Voy al grano, Álvaro. Pretenden vender por 1,8 millones el acantilado de la sociedad —el 82% del activo, tasado en 14 millones— a una mercantil desconocida. ¿Por qué tanta prisa antes del viernes?»' },
-        { speaker: 'alvaro', text: '«Los románticos pintáis acuarelas; yo pago doscientas nóminas cuando el granizo revienta la cosecha. Escucha el mensaje que te dejé: mi tía Consuelo estaba lucidísima.»' },
+        { audio: 'alvaro', caption: '🎧 <strong>En el ascensor antes de entrar:</strong> escucha el buzón de voz de Álvaro (o abre la transcripción). Fíjate bien en la fecha concreta que menciona.' },
+        { stageNote: '🚪 Se abren las puertas acristaladas de la 5ª planta. Álvaro te recibe tras su mesa mientras Inés Benavent anota en silencio.' },
+        { speaker: 'alvaro', text: '«Pasa, Marta. Me alegra conocer a la abogada que ha convencido a mi sobrina Clara de jugar a las heroínas. ¿Escuchaste mi mensaje sobre aquella Mascletà del 20 de marzo con mi tía Consuelo? Estaba lucidísima.»' },
+        { speaker: 'marta', text: '«Lo he escuchado con mucha atención, Álvaro. Y precisamente me sorprende que quieran vender por 1,8 millones un acantilado tasado en 14 antes del viernes.»' },
         { speaker: 'ines', text: '«(Asomando por la puerta con su libreta gris) Disculpe, señor Miralles, el banco llama por la permuta del solar de Alacant y el aval a primer requerimiento… y el abogado de su exmujer insiste en la liquidación de gananciales y la hipoteca del tercer año.»' },
         { speaker: 'alvaro', text: '«¡Ahora no, Inés, que estamos con visitas!» (Por un segundo, la sonrisa pulida de Álvaro se congela por completo).' }
       ],
@@ -448,15 +449,17 @@ window.CASE_DATA = (function () {
       title: 'Bar El Fondillón (Barrio del Carme)',
       subtitle: 'Reúnete con Héctor Miralles, el sobrino desterrado de la familia. Guarda un acuerdo antiguo y conoce a Beatriz.',
       img: './assets/caso/escena-bar-carme.jpg',
+      locLabel: '📍 Bar El Fondillón · Barrio del Carme, València · Martes 27 oct 2026',
       badge: '🍷 Pacto Parasocial + El Carme',
-      audio: 'hector',
       speaker: 'hector',
-      sceneLead: 'Atardece en el Barrio del Carme de València. Entras en El Fondillón, el bar de jazz y vinos naturales donde Héctor Miralles lleva doce años exiliado de los negocios familiares.',
+      sceneLead: 'Atardece en el Barrio del Carme de València. Antes de empujar la puerta de madera de El Fondillón, vuelves a escuchar el mensaje de voz con el que Héctor Miralles te citó aquí.',
       dialog: [
-        { speaker: 'hector', text: '«Siéntate, Marta. Pongo un poco de jazz bajito y te sirvo un agua —o un fondillón, si no tienes vista mañana—. Así que te toca enfrentarte a Beatriz Valls.»' },
-        { speaker: 'marta', text: '«Por cómo pronuncias su nombre, diría que la conoces bastante mejor que yo.»' },
+        { audio: 'hector', caption: '🎧 <strong>En la puerta del bar:</strong> mensaje de voz recibido de Héctor hace unas horas (pulsa ▶ o abre la transcripción).' },
+        { stageNote: '🎷 Empujas la puerta de El Fondillón. Suena jazz suave y Héctor te invita a sentarte en la barra.' },
+        { speaker: 'hector', text: '«Me alegro de que hayas venido, Marta. Te pongo un agua —o un fondillón, si no tienes vista mañana—. Así que te toca enfrentarte a Beatriz Valls.»' },
+        { speaker: 'marta', text: '«Por cómo pronuncias su nombre en tu mensaje, diría que la conoces bastante mejor que yo.»' },
         { speaker: 'hector', text: '«Fuimos pareja hasta que mi hermano Álvaro montó aquel escándalo contable hace doce años para echarme. Bea eligió el despacho ganador y no la culpo… pero tiene un punto débil: detesta que sus clientes la dejen en ridículo mintiéndole.»' },
-        { speaker: 'hector', text: '«Mira lo que guardo desde aquella cena en el Restaurante La Pepica: una servilleta de tela firmada por nuestra tía Consuelo y los socios prometiendo no vender jamás el acantilado sin unanimidad. ¿Qué piensas hacer con ella?»' }
+        { speaker: 'hector', text: '«Y lo prometido es deuda: aquí tienes la servilleta de La Pepica firmada por nuestra tía Consuelo y los socios prometiendo no vender jamás el acantilado sin unanimidad. ¿Qué piensas hacer con ella?»' }
       ],
       evidenceGrant: ['ev_servilleta'],
       legalQuestion: {
@@ -509,6 +512,7 @@ window.CASE_DATA = (function () {
       title: 'Invernadero de Villa Miralles (Alacant)',
       subtitle: 'Habla con Mateu Llopis, custodio de la finca durante 40 años. Alguien lo está presionando con su alquiler.',
       img: './assets/caso/escena-invernadero.jpg',
+      locLabel: '📍 Invernadero de Villa Miralles · Alacant · Martes 27 oct 2026',
       badge: '🍋 Arrendamientos + Invernadero',
       speaker: 'mateu',
       sceneLead: 'Bajas a la costa alicantina y encuentras a Mateu Llopis dentro del viejo invernadero de hierro forjado. Está nervioso y evita mirarte: necesita saber si puede confiar en ti antes de abrir la boca.',
@@ -543,7 +547,7 @@ window.CASE_DATA = (function () {
             flag: 'mateu_aliado',
             evidenceGrant: ['ev_cuaderno_pluma'],
             unlockAudio: 'mateu',
-            reaction: 'Mateu suelta el aire contenido, sonríe emocionado y te entrega el <strong>Cuaderno del Invernadero</strong> junto con la pluma verde partida: «Gracias, Marta. Escuche la grabación que dejé preparada y cuente conmigo en el juzgado».',
+            reaction: 'Mateu suelta el aire contenido, sonríe emocionado y te entrega el <strong>Cuaderno del Invernadero</strong> junto con la pluma verde partida: «Grábeme esto ahora mismo en su teléfono por si me pasa algo antes de la vista, señorita Marta, y cuente conmigo en el juzgado».',
             autopsyReason: 'Exacto (Cardós Elena): conforme al RDL 29/2026 (octubre 2026), sin causa temporal real probada por el arrendador y tras dos contratos seguidos deviene vivienda habitual (5/7 + 3 años). Además la Ley 3/2013 LCRJA (per arrovat / alfarrassador) es la única ley civil foral valenciana vigente tras 2016.'
           },
           {
@@ -568,12 +572,13 @@ window.CASE_DATA = (function () {
 
     clara_altea: {
       id: 'clara_altea',
-      title: 'Taller de Cerámica en Altea · Reunión con Clara',
+      title: 'Casa-Taller de Clara junto a Villa Miralles (Altea)',
       subtitle: 'Revisa el burofax registral que acaba de enviar Beatriz Valls y habla a solas con tu clienta.',
       img: './assets/caso/escena-villa-miralles.jpg',
+      locLabel: '📍 Casa-Taller de Clara junto a Villa Miralles · Altea · Martes 27 oct 2026',
       badge: '🏺 Sucesiones + Confidencia',
       speaker: 'clara',
-      sceneLead: 'Taller luminoso de cerámica en el casco antiguo de Altea. Beatriz Valls acaba de mandar un burofax intentando bloquear la inscripción de la Alquería (Finca 4.102) en el Registro de la Propiedad, y necesitas aclarar con Clara qué esconde en la carpeta lacrada.',
+      sceneLead: 'Visitas a Clara en su casa-taller de cerámica junto a los naranjos de Villa Miralles, en Altea. Beatriz Valls acaba de mandar un burofax intentando bloquear la inscripción de la Alquería (Finca 4.102) en el Registro de la Propiedad, y necesitas aclarar qué guarda en la carpeta lacrada.',
       dialogIfRecibo: [
         { speaker: 'clara', text: '«Marta, menos mal que llegas. Acaba de entrar este burofax de Beatriz Valls intentando bloquear la inscripción de la Alquería (Finca 4.102) porque dice que aún no he otorgado escritura pública de cuaderno particional.»' },
         { speaker: 'marta', text: '«Antes de responder a Beatriz, Clara, pon tus manos sobre la mesa. He visto el recibo de 45.000 € de tu taller con la fecha en tinta roja… y vi la carpeta lacrada en tu bolso.»' },
@@ -663,16 +668,18 @@ window.CASE_DATA = (function () {
       actTitle: 'Acto I · La Hoja de Encargo',
       type: 'story',
       scene: 'despachoDia',
+      locLabel: '📍 Despacho de Marta · Russafa, València · Lunes 26 oct 2026, 08:55h',
       speaker: 'clara',
-      audio: 'clara',
       evidenceGrant: ['ev_fotocopia', 'ev_testamento'],
-      sceneLead: 'Lunes 26 de octubre de 2026, 09:00h. Despacho de Marta en Russafa (València). Acabas de recibir una nota de voz angustiada desde Altea y tu nueva clienta espera frente a tu mesa con el testamento, la Nota Simple y una fotocopia sospechosa.',
+      sceneLead: 'Lunes 26 de octubre de 2026, 08:55h. Acabas de llegar a tu despacho de Russafa. Antes de hacer pasar a tu nueva clienta —que ya aguarda en recepción—, Pau te acerca el móvil con la nota de voz que te envió hace cuarenta minutos desde Altea.',
       dialog: [
-        { speaker: 'pau', text: '«¡Marta, café doble! Acaba de entrar tu primera gran clienta y viene pálida desde Altea. Escucha su nota de voz arriba y echa un ojo al testamento y la Nota Simple que ya he metido en tu Expediente.»' },
-        { speaker: 'clara', text: '«Gracias por recibirme tan rápido, Marta. Mi tía-abuela Consuelo falleció el 2 de octubre sin hijos, padres ni marido, y me instituyó heredera única: la Alquería y el Invernadero (Finca 4.102) eran suyos en persona, y su 85% de Cítricos y Fincas Miralles, S.L. controla el Acantilado (Finca 4.103, el 82% del activo social, tasado en 14 millones).»' },
-        { speaker: 'clara', text: '«Pero ayer mi tío Álvaro y su abogada Beatriz Valls aparecieron con esta fotocopia de un contrato privado del 14 de septiembre de 2026 vendiendo el acantilado y sus derechos anexos por apenas 1,8 millones a una tal Brisa Levantina, S.L. ¡Quieren escriturarlo este viernes, en setenta y dos horas!»' },
-        { speaker: 'marta', text: '«Espera un momento, Clara… ¿qué era esa carpeta crema con lacre rojo que acabas de volver a meter en el bolso?»' },
-        { speaker: 'clara', text: '«Nada, de verdad… cartas personales de mi tía-abuela. Por favor, ayúdame a parar esa firma antes del viernes.»' }
+        { speaker: 'pau', text: '«¡Marta, café doble! Tu primera gran clienta acaba de llegar pálida desde Altea y espera en recepción. Antes de hacerla pasar, escucha la nota de voz que te mandó a primera hora.»' },
+        { audio: 'clara', caption: '🎧 <strong>Antes de que entre Clara:</strong> reproduces el WhatsApp de voz que te dejó a las 08:14 desde Altea (pulsa ▶ o abre la transcripción).' },
+        { stageNote: '🚪 Pau abre la puerta de recepción. Clara Miralles entra con un maletín de cuero y extiende el testamento, la Nota Simple y una fotocopia sobre tu escritorio.' },
+        { speaker: 'clara', text: '«Gracias por recibirme tan rápido, Marta. Te traigo los papeles completos: mi tía-abuela Consuelo murió sin hijos, padres ni marido, así que soy heredera única de la Alquería y el Invernadero (Finca 4.102) y de su 85% en Cítricos y Fincas Miralles, S.L., propietaria del Acantilado (Finca 4.103, el 82% del activo social, tasado en 14 millones).»' },
+        { speaker: 'clara', text: '«Aquí tienes la fotocopia que trajeron ayer mi tío Álvaro y su abogada Beatriz Valls: un contrato privado del 14 de septiembre de 2026 vendiendo el acantilado por apenas 1,8 millones. ¡El viernes quieren elevarlo a escritura pública!»' },
+        { speaker: 'marta', text: '«Espera un segundo, Clara… ¿qué era esa carpeta crema sellada con lacre rojo que acabas de volver a esconder en tu bolso?»' },
+        { speaker: 'clara', text: '«Nada importante, de verdad… cartas personales de mi tía-abuela. Por favor, dime cómo paramos esa firma antes del viernes.»' }
       ],
       nextLabel: 'Decidir el movimiento procesal urgente (72 horas) →'
     },
@@ -998,15 +1005,17 @@ window.CASE_DATA = (function () {
       actTitle: 'Acto IV · Pasillos y Cuchillos (Calle Colón)',
       type: 'story',
       scene: 'colon',
+      locLabel: '📍 Vestíbulo y Sala de Juntas · Calle Colón, València · Jueves 29 oct 2026',
       speaker: 'ines',
-      audio: 'ines',
       evidenceGrant: ['ev_llamada_ines'],
       sceneLead: 'Jueves 29 de octubre de 2026. Estás en el vestíbulo de la Calle Colón a punto de entrar a la reunión de negociación MASC con Beatriz Valls e Inés Benavent cuando Pau llega corriendo con un archivo de audio.',
       dialog: [
         { speaker: 'pau', text: '«¡Marta, clavaste tu deducción anoche en el Corcho! Un antiguo compañero de la gestoría me ha pasado esta grabación telefónica de Inés Benavent que lo confirma todo. Escúchala antes de entrar.»' },
+        { audio: 'ines', caption: '🎧 <strong>Pau te pasa los auriculares en el pasillo:</strong> escucha esta grabación (o abre la transcripción) antes de entrar a la sala de juntas.' },
         { speaker: 'marta', text: '«Así que Álvaro ni siquiera sabe que Inés está pactando la dirección del complejo hotelero a sus espaldas… y Beatriz tampoco conoce la mitad de la carpeta.»' },
-        { speaker: 'beatriz', text: '«(Dentro de la sala acristalada) Seamos prácticas, Marta. Dentro de esta negociación MASC ofrecemos 600.000 € a tu clienta por desistir hoy, con estricta confidencialidad. Si entras en Sala 4 no tendré piedad.»' },
-        { speaker: 'ines', text: '«(Al salir un segundo al pasillo, en voz baja y helada) Escúchame, lista. Sé lo que husmeaste en Russafa. Si me dejas libre el complejo hotelero, mañana mismo entrego a Álvaro y te devuelvo la alquería intacta. Tú eliges.»' }
+        { stageNote: '🚪 Entráis en la sala acristalada. Beatriz Valls espera con un borrador impreso e Inés os observa con frialdad.' },
+        { speaker: 'beatriz', text: '«Seamos prácticas, Marta. Dentro de esta negociación MASC ofrecemos 600.000 € a tu clienta por desistir hoy, con estricta confidencialidad. Si entras en Sala 4 no tendré piedad.»' },
+        { speaker: 'ines', text: '«(Al cruzarse contigo un segundo en el pasillo, en voz baja y helada) Escúchame, lista. Sé lo que husmeaste en Russafa. Si me dejas libre el complejo hotelero, mañana mismo entrego a Álvaro y te devuelvo la alquería intacta. Tú eliges.»' }
       ],
       nextLabel: 'Decidir tu jugada legal y ética en Calle Colón →'
     },
@@ -1075,12 +1084,12 @@ window.CASE_DATA = (function () {
       actTitle: 'Acto V · Sala 4 de la Ciutat de la Justícia',
       type: 'decision',
       scene: 'justicia',
+      locLabel: '📍 Sala 4 · Ciutat de la Justícia de València · Noviembre 2026',
       speaker: 'amparo',
-      audio: 'amparo',
       auditId: 'q_art285',
       prof: 'Rosa Sendra Morera / Pilar Colomer (Q18 examen real UV)',
       law: 'Arts. 270 y 285.2 LEC (Documentos sobrevenidos + Reposición in voce y Protesta)',
-      sceneLead: 'Noviembre de 2026. Sala 4 de la Ciutat de la Justícia de València. Tras presentar la demanda principal en plazo, hoy se celebra la vista clave ante la Magistrada Doña Amparo Seguí Pons. Un perito acaba de entregar una ampliación sobrevenida y un documento hallado tras interponer la demanda.',
+      sceneLead: 'Noviembre de 2026. Sala 4 de la Ciutat de la Justícia de València. Tras presentar la demanda principal en plazo, hoy se celebra la vista clave ante la Magistrada Doña Amparo Seguí Pons.',
       intro: 'Beatriz pide la inadmisión de esos documentos aportados con posterioridad a la demanda (art. 265 LEC). Doña Amparo mira a su antigua alumna por encima de las gafas, golpea dos veces con su lápiz verde y amaga con inadmitirlos. <strong>¡Tienes tres segundos para reaccionar en sala!</strong>',
       options: [
         {
@@ -1137,7 +1146,7 @@ window.CASE_DATA = (function () {
           requirePress: true,
           contradictionEvidence: ['ev_reverso'],
           customSuccessTitle: '¡FRAUDE DEL 14 DE SEPTIEMBRE DESENMASCARADO!',
-          customSuccessText: 'Proyectas el <strong>reverso al trasluz</strong> en la pantalla de la Sala 4: aparece el tampón blanqueado del <strong>albarán citrícola per arrovat de agosto de 2026</strong> y el párrafo comprimido sobre una firma previa. ¡Demuestras que el contrato del 14/09 fue fabricado sobre una hoja firmada en blanco! (Nota: si hubieras reclutado a Mateu, también habrías pulverizado su anexo del 2 de octubre).'
+          customSuccessText: 'Proyectas el <strong>reverso al trasluz</strong> en la pantalla de la Sala 4: aparece el tampón blanqueado del <strong>albarán citrícola per arrovat de agosto de 2026</strong> y el párrafo comprimido sobre una firma previa. ¡Demuestras ante Doña Amparo que el contrato del 14/09 fue fabricado sobre una hoja firmada en blanco! Inés pierde el color mientras Álvaro se gira atónito hacia ella.'
         },
         {
           id: 'st2',

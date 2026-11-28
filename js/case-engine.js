@@ -34,7 +34,8 @@ window.CASE_ENGINE = (function () {
       etica: 10,
       alertaRival: 0,
       evidence: [],
-      audiosUnlocked: ['clara'],
+      audiosUnlocked: [],
+      metCharacters: ['marta', 'pau', 'clara'],
       flags: {},
       audit: {},
       agendaDone: [],
@@ -88,6 +89,24 @@ window.CASE_ENGINE = (function () {
   function unlockAudio(cs, id) {
     if (!id) return;
     if (!cs.audiosUnlocked.includes(id)) cs.audiosUnlocked.push(id);
+  }
+
+  function meetCharacter(cs, id) {
+    if (!id) return;
+    if (!Array.isArray(cs.metCharacters)) cs.metCharacters = ['marta', 'pau', 'clara'];
+    if (!cs.metCharacters.includes(id)) cs.metCharacters.push(id);
+  }
+
+  function computeProgressPct(cs, step) {
+    const DATA = window.CASE_DATA;
+    const totalMilestones = DATA.STEPS.length + 4; // 16 steps + 5 agenda visits - 1
+    let done = cs.stepIdx;
+    if (step && step.type === 'agenda') {
+      done = cs.stepIdx + (cs.agendaDone ? cs.agendaDone.length : 0);
+    } else if (cs.stepIdx > 4) {
+      done = cs.stepIdx + 4;
+    }
+    return clamp(Math.round((done / totalMilestones) * 100), 6, 100);
   }
 
   function osintCount(cs) {
@@ -250,17 +269,34 @@ window.CASE_ENGINE = (function () {
   function renderDialogBlock(lines, vnKey, cs) {
     if (!lines || !lines.length) return { html: '', done: true };
     const DATA = window.CASE_DATA;
-    const shown = clamp(cs.vnShown[vnKey] || 2, 1, lines.length);
+    const shown = clamp(cs.vnShown[vnKey] || 1, 1, lines.length);
     const done = shown >= lines.length;
     const visible = lines.slice(0, shown);
 
     const html = `
       <div class="caso-vn-log">
-        ${visible.map(ln => {
+        ${visible.map((ln, idx) => {
+          const isLatest = idx === visible.length - 1;
+          const latestAttr = isLatest ? 'data-vn-latest="1"' : '';
+          if (ln.stageNote) {
+            return `<div class="caso-vn-stage-note" ${latestAttr}>${ln.stageNote}</div>`;
+          }
+          if (ln.audio) {
+            unlockAudio(cs, ln.audio);
+            const aud = DATA.AUDIOS[ln.audio];
+            if (aud && aud.speaker) meetCharacter(cs, aud.speaker);
+            return `
+              <div class="caso-vn-audio-wrap" ${latestAttr}>
+                ${ln.caption ? `<div class="caso-vn-audio-caption">${ln.caption}</div>` : ''}
+                ${renderAudioWidget(ln.audio)}
+              </div>
+            `;
+          }
+          if (ln.speaker) meetCharacter(cs, ln.speaker);
           const ch = DATA.CHARACTERS[ln.speaker];
           const isMarta = ln.speaker === 'marta';
           return `
-            <div class="caso-vn-bubble ${isMarta ? 'is-marta' : ''}">
+            <div class="caso-vn-bubble ${isMarta ? 'is-marta' : ''}" ${latestAttr}>
               ${ch ? `<img class="caso-vn-avatar" src="${ch.img}" alt="${ch.name}" />` : ''}
               <div style="flex:1;">
                 <div class="caso-vn-speaker">${ch ? ch.name : 'Narrador'}</div>
@@ -272,7 +308,7 @@ window.CASE_ENGINE = (function () {
         ${!done ? `
           <div class="caso-vn-controls">
             <button type="button" class="caso-primary-btn" style="flex:2;padding:11px 12px;font-size:13.8px;" data-vn-next="${vnKey}" data-vn-total="${lines.length}">
-              💬 Siguiente réplica (${shown}/${lines.length}) ▶
+              💬 Siguiente (${shown}/${lines.length}) ▶
             </button>
             <button type="button" class="caso-secondary-btn" style="flex:1;padding:10px 8px;font-size:12.5px;" data-vn-all="${vnKey}" data-vn-total="${lines.length}">
               ⏩ Todo
@@ -285,13 +321,22 @@ window.CASE_ENGINE = (function () {
   }
 
   function wireDialogControls(root, cs, host, redraw) {
+    function scrollLatest() {
+      setTimeout(() => {
+        const anchor = root.querySelector('[data-vn-anchor="1"]') || root.querySelector('[data-vn-latest="1"]');
+        if (anchor && typeof anchor.scrollIntoView === 'function') {
+          anchor.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 60);
+    }
     root.querySelectorAll('[data-vn-next]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (host.sfxTap) host.sfxTap();
         const k = btn.dataset.vnNext;
         const tot = Number(btn.dataset.vnTotal);
-        cs.vnShown[k] = Math.min((cs.vnShown[k] || 2) + 1, tot);
+        cs.vnShown[k] = Math.min((cs.vnShown[k] || 1) + 1, tot);
         redraw();
+        scrollLatest();
       });
     });
     root.querySelectorAll('[data-vn-all]').forEach(btn => {
@@ -300,6 +345,7 @@ window.CASE_ENGINE = (function () {
         const k = btn.dataset.vnAll;
         cs.vnShown[k] = Number(btn.dataset.vnTotal);
         redraw();
+        scrollLatest();
       });
     });
   }
@@ -385,16 +431,34 @@ window.CASE_ENGINE = (function () {
 
       const audHtml = cs.audiosUnlocked.map(id => renderAudioWidget(id)).join('');
 
-      const charsHtml = Object.values(DATA.CHARACTERS).map(c => `
-        <div class="caso-ev-item" style="display:flex;gap:11px;align-items:center;">
-          <img src="${c.img}" alt="${c.name}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #830065;flex-shrink:0;" />
-          <div>
-            <strong style="font-size:14px;color:#22183A;">${c.name}</strong>
-            <div style="font-size:11.5px;font-weight:700;color:#830065;">${c.role}</div>
-            <p style="margin:3px 0 0;font-size:12.5px;color:#4B3D5C;line-height:1.38;">${c.bio}</p>
+      const metSet = new Set(Array.isArray(cs.metCharacters) && cs.metCharacters.length ? cs.metCharacters : ['marta', 'pau', 'clara']);
+      const allChars = Object.values(DATA.CHARACTERS);
+      const metCount = allChars.filter(c => metSet.has(c.id)).length;
+      const charsHtml = `
+        <div style="font-size:12px;color:#6B5D7A;margin-bottom:8px;">Personajes conocidos hasta ahora: <strong>${metCount}/${allChars.length}</strong> (se desbloquean conforme aparecen en escena).</div>
+      ` + allChars.map(c => {
+        if (!metSet.has(c.id)) {
+          return `
+            <div class="caso-ev-item caso-char-locked" style="display:flex;gap:11px;align-items:center;">
+              <div style="width:52px;height:52px;border-radius:50%;background:#E7DFEE;color:#6B5D7A;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🔒</div>
+              <div>
+                <strong style="font-size:13.5px;color:#5B4D6B;">Personaje por conocer</strong>
+                <div style="font-size:11.5px;color:#7B6C8D;">Avanza en la investigación para descubrir quién es y qué papel juega en Villa Miralles.</div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="caso-ev-item" style="display:flex;gap:11px;align-items:center;">
+            <img src="${c.img}" alt="${c.name}" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #830065;flex-shrink:0;" />
+            <div>
+              <strong style="font-size:14px;color:#22183A;">${c.name}</strong>
+              <div style="font-size:11.5px;font-weight:700;color:#830065;">${c.role}</div>
+              <p style="margin:3px 0 0;font-size:12.5px;color:#4B3D5C;line-height:1.38;">${c.bio}</p>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       const notesHtml = Object.keys(cs.audit || {}).length
         ? Object.entries(cs.audit).map(([aid, rec]) => `
@@ -462,7 +526,7 @@ window.CASE_ENGINE = (function () {
   }
 
   function renderHUD(cs, step) {
-    const actPct = clamp(Math.round((step.act / 5) * 100), 20, 100);
+    const progressPct = computeProgressPct(cs, step);
     return `
       <div class="caso-hud">
         <div class="caso-hud-top">
@@ -474,23 +538,24 @@ window.CASE_ENGINE = (function () {
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:#DED5E8;">
           <span>📂 Pruebas: <strong>${cs.evidence.length}</strong> · 🎙️ Audios: <strong>${cs.audiosUnlocked.length}</strong> · ⚖️ Decisiones: <strong>${decisionsTakenCount(cs)}</strong></span>
-          <span style="color:#FFD166;font-weight:800;">Acto ${step.act}/5</span>
+          <span style="color:#FFD166;font-weight:800;">Acto ${step.act}/5 · ${progressPct}%</span>
         </div>
         <div class="caso-meter-track" style="height:5px;">
-          <div class="caso-meter-fill osint" style="width:${actPct}%"></div>
+          <div class="caso-meter-fill osint" style="width:${progressPct}%"></div>
         </div>
       </div>
     `;
   }
 
-  function renderStage(sceneKey, speakerKey) {
+  function renderStage(sceneKey, speakerKey, locOverride) {
     const DATA = window.CASE_DATA;
     const sc = DATA.SCENES[sceneKey] || DATA.SCENES.despachoDia;
     const sp = speakerKey ? DATA.CHARACTERS[speakerKey] : null;
+    const locText = locOverride || sc.loc;
     return `
       <div class="caso-stage">
-        <img class="caso-stage-img" src="${sc.img}" alt="${sc.loc}" />
-        <div class="caso-stage-loc">${sc.loc}</div>
+        <img class="caso-stage-img" src="${sc.img}" alt="${locText}" />
+        <div class="caso-stage-loc">${locText}</div>
         ${sp ? `
           <div class="caso-stage-speaker">
             <img class="caso-speaker-avatar" src="${sp.img}" alt="${sp.name}" />
@@ -731,12 +796,12 @@ window.CASE_ENGINE = (function () {
       container.innerHTML = `
         <div class="caso-root">
           ${renderHUD(cs, step)}
-          ${renderStage(step.scene, step.speaker)}
+          ${renderStage(step.scene, null, step.locLabel)}
           ${renderContextBar(step.sceneLead)}
           <div class="caso-card">
             ${step.audio ? renderAudioWidget(step.audio) : ''}
             ${dlg.html}
-            ${dlg.done ? renderOsintCard(step.osintChallenge, cs) : ''}
+            ${dlg.done ? `<div data-vn-anchor="1">${renderOsintCard(step.osintChallenge, cs)}</div>` : ''}
             ${dlg.done ? `<button type="button" class="caso-primary-btn" style="margin-top:14px;${osintReady ? '' : 'opacity:0.55;'}" id="caso-next-btn" ${osintReady ? '' : 'disabled'}>${osintReady ? (step.nextLabel || 'Continuar →') : 'Responde primero el apunte de campo arriba'}</button>` : ''}
           </div>
         </div>
@@ -769,7 +834,7 @@ window.CASE_ENGINE = (function () {
         if (cs.flags.clara_confeso) lateProofs.push('la Carta Lacrada en tinta negra que Clara desbloqueó después');
         const proofStr = lateProofs.length ? lateProofs.join(' y ') : 'la ampliación pericial sobrevenida tras presentar la demanda';
         dynDialog = [
-          { speaker: 'amparo', text: '«Se abre la sesión en la Sala 4 de la Ciutat de la Justícia. Veo en estrados a mi antigua alumna, la señora Valls, y a la joven letrada de la parte actora. Escuchen la apertura.»' },
+          { audio: 'amparo', caption: '⚖️ <strong>En directo desde el estrado:</strong> la Magistrada Doña Amparo Seguí Pons abre la sesión en la Sala 4 (pulsa ▶ o abre la transcripción).' },
           { speaker: 'alvaro', text: '«(Susurrando a Beatriz desde la bancada) ¿Estás segura de que esto se cierra hoy, Bea? Inés está demasiado callada.»' },
           { speaker: 'beatriz', text: '«¡Con la venia, Señoría! Impugno de plano que la actora pretenda aportar hoy ' + proofStr + '. Preclusión absoluta ex art. 265 LEC: debieron acompañar la demanda inicial.»' }
         ];
@@ -785,17 +850,19 @@ window.CASE_ENGINE = (function () {
       }
 
       const dlg = renderDialogBlock(dynDialog, step.id, cs);
+      const hasDialog = !!(dynDialog && dynDialog.length);
+      if (step.speaker) meetCharacter(cs, step.speaker);
 
       container.innerHTML = `
         <div class="caso-root">
           ${renderHUD(cs, step)}
-          ${renderStage(step.scene, step.speaker)}
+          ${renderStage(step.scene, hasDialog ? null : step.speaker, step.locLabel)}
           ${renderContextBar(step.sceneLead)}
           <div class="caso-card">
             ${step.audio ? renderAudioWidget(step.audio) : ''}
             ${dlg.html}
             ${dlg.done ? `
-              <div class="caso-guide-box" style="margin-top:6px;">
+              <div class="caso-guide-box" style="margin-top:6px;" data-vn-anchor="1">
                 ⚖️ <strong>Tu turno como abogada:</strong> ${step.intro}
               </div>
               <div class="caso-choices">
@@ -899,7 +966,7 @@ window.CASE_ENGINE = (function () {
           container.innerHTML = `
             <div class="caso-root">
               ${renderHUD(cs, step)}
-              ${renderStage('despachoDia', 'pau')}
+              ${renderStage('despachoDia', 'pau', loc.locLabel)}
               ${renderContextBar('Pau te señala el ticket de peaje de la AP-7 fechado el 14 de septiembre de 2026 que acabas de subrayar en la Mesa de Luz.', '🔎 Pausa de investigación')}
               <div class="caso-card">
                 ${renderOsintCard(loc.postOsint, cs)}
@@ -930,7 +997,7 @@ window.CASE_ENGINE = (function () {
           container.innerHTML = `
             <div class="caso-root">
               ${renderHUD(cs, step)}
-              ${renderStage('villa', 'clara')}
+              ${renderStage('villa', 'clara', loc.locLabel)}
               ${renderContextBar('Has despachado ya la respuesta registral a Beatriz. Ahora estás a solas con Clara en su taller de Altea: la forma en que la trates decidirá si confía en ti.', '🤝 Momento clave con tu clienta')}
               <div class="caso-card">
                 <div style="font-weight:800;font-size:14.8px;color:#22183A;margin-bottom:8px;">${rp.prompt}</div>
@@ -1026,18 +1093,22 @@ window.CASE_ENGINE = (function () {
         const dlg = renderDialogBlock(lines, 'loc_' + loc.id, cs);
         const sceneKey = loc.id === 'russafa' ? 'despachoDia' : loc.id === 'colon' ? 'colon' : loc.id === 'carme' ? 'carme' : loc.id === 'invernadero' ? 'invernadero' : 'villa';
         const locOsintReady = !loc.osintChallenge || !!cs.osintAnswered[loc.osintChallenge.flag];
+        const locAlreadyDone = cs.agendaDone.includes(loc.id);
 
         container.innerHTML = `
           <div class="caso-root">
             ${renderHUD(cs, step)}
-            ${renderStage(sceneKey, loc.speaker)}
+            ${renderStage(sceneKey, null, loc.locLabel)}
             ${renderContextBar(loc.sceneLead)}
             <div class="caso-card">
-              <div style="font-size:11.5px;font-weight:800;color:#830065;margin-bottom:6px;">${loc.badge} · ${loc.title}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+                <div style="font-size:11.5px;font-weight:800;color:#830065;">${loc.badge} · ${loc.title}</div>
+                ${locAlreadyDone ? '<button type="button" class="caso-secondary-btn" style="padding:4px 9px;font-size:11.5px;" id="caso-loc-back-agenda">← Agenda</button>' : ''}
+              </div>
               ${loc.audio ? renderAudioWidget(loc.audio) : ''}
               ${dlg.html}
               ${dlg.done ? `
-                ${renderOsintCard(loc.osintChallenge, cs)}
+                <div data-vn-anchor="1">${renderOsintCard(loc.osintChallenge, cs)}</div>
                 ${locOsintReady ? `
                   <hr style="border:none;border-top:1px dashed #DFD4EB;margin:14px 0;" />
                   <div class="caso-guide-box">⚖️ <strong>Tu decisión en esta visita:</strong> ${q.prompt}</div>
@@ -1069,6 +1140,15 @@ window.CASE_ENGINE = (function () {
           </div>
         `;
         wireHUD();
+        const backAgendaBtn = container.querySelector('#caso-loc-back-agenda');
+        if (backAgendaBtn) {
+          backAgendaBtn.addEventListener('click', () => {
+            if (host.sfxTap) host.sfxTap();
+            cs.agendaActiveLoc = null;
+            cs.agendaSubPhase = 'intro';
+            persistAndRedraw();
+          });
+        }
         if (dlg.done) {
           wireOsint(loc.osintChallenge);
           if (locOsintReady && !answered) {
@@ -1117,32 +1197,32 @@ window.CASE_ENGINE = (function () {
       }
 
       const doneCount = cs.agendaDone.length;
-      const canAdvance = doneCount >= 3;
       const allDone = doneCount >= step.locationsOrder.length;
+      const canAdvance = allDone;
 
       container.innerHTML = `
         <div class="caso-root">
           ${renderHUD(cs, step)}
-          ${renderContextBar('Martes 27 de octubre de 2026. Tienes dos días antes de la negociación para investigar entre València y Alacant, reunir pruebas y ganarte testigos clave. Toca cualquier destino para empezar esa visita.', '🗺️ Fase de Investigación de Campo')}
+          ${renderContextBar('Martes 27 de octubre de 2026. Tienes toda la jornada para investigar entre València y Alacant, reunir las pruebas clave y ganarte testigos. Elige el orden que prefieras para visitar los 5 destinos.', '🗺️ Fase de Investigación de Campo')}
           <div class="caso-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
               <strong style="font-size:16px;color:#22183A;">Agenda de Instrucción (València ↔ Alacant)</strong>
               <span style="font-size:11.5px;font-weight:800;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:999px;">Visitas: ${doneCount} / 5</span>
             </div>
             <p style="margin:0 0 12px;font-size:13.2px;line-height:1.45;color:#4B3D5C;">
-              Necesitas completar <strong>al menos 3 visitas</strong> para pasar a la noche del Acto III. <em>Consejo: visitar las 5 localizaciones (empezando por Russafa si quieres llegar preparada a Altea) te dará la foto completa y todos los aliados posibles.</em>
+              Completa las <strong>5 visitas en el orden que quieras</strong> para reunir todo el expediente antes de la noche en Russafa. <em>Puedes volver a abrir cualquier visita completada si quieres repasar un audio o pista.</em>
             </p>
             <div class="caso-agenda-grid">
               ${step.locationsOrder.map(id => {
                 const loc = DATA.ACT2_LOCATIONS[id];
                 const isDone = cs.agendaDone.includes(id);
                 return `
-                  <button type="button" class="caso-loc-card" data-open-loc="${id}" ${isDone ? 'disabled' : ''}>
+                  <button type="button" class="caso-loc-card ${isDone ? 'is-done' : ''}" data-open-loc="${id}">
                     <img class="caso-loc-thumb" src="${loc.img}" alt="${loc.title}" />
                     <div class="caso-loc-meta">
                       <div class="caso-loc-title">${loc.title}</div>
                       <div class="caso-loc-sub">${loc.subtitle}</div>
-                      <span class="caso-status-pill ${isDone ? 'done' : 'open'}">${isDone ? '✓ Investigado' : loc.badge}</span>
+                      <span class="caso-status-pill ${isDone ? 'done' : 'open'}">${isDone ? '✓ Investigado · Releer' : loc.badge}</span>
                     </div>
                   </button>
                 `;
@@ -1150,7 +1230,7 @@ window.CASE_ENGINE = (function () {
             </div>
             ${canAdvance ? `
               <button type="button" class="caso-primary-btn" style="margin-top:14px;" id="caso-agenda-advance">
-                ${allDone ? '🌙 Pasar al Acto III · La Noche en Russafa (5/5 completadas) →' : `🌙 Pasar al Acto III ahora (${doneCount}/5) →`}
+                🌙 Pasar al Acto III · La Noche en Russafa (5/5 completadas) →
               </button>
             ` : ''}
           </div>
@@ -1321,6 +1401,8 @@ window.CASE_ENGINE = (function () {
 
     // ---------- 6. DOUBLE ACE ATTORNEY CROSS-EXAMINATION ----------
     if (step.type === 'cross') {
+      if (step.witness) meetCharacter(cs, step.witness);
+      meetCharacter(cs, 'amparo');
       if (!cs.crossState) cs.crossState = {};
       if (!cs.crossState[step.id]) {
         cs.crossState[step.id] = { idx: 0, pressed: {}, partialDone: {}, solved: false, solvedTitle: null, solvedText: null, partialMsg: null };
