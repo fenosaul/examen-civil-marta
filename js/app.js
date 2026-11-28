@@ -2080,6 +2080,17 @@
     if (syncBtn) {
       syncBtn.addEventListener('click', async () => {
         sfxTap();
+        if (currentUser && CLOUD) {
+          syncStatus = 'syncing';
+          updateSyncPill();
+          try {
+            const cloudRow = await CLOUD.loadCloudProgress(currentUser.id);
+            if (cloudRow && cloudRow.state && Object.keys(cloudRow.state).length > 0) {
+              state = mergeStates(cloudRow.state, state);
+              try { localStorage.setItem(storageKeyForUser(currentUser), JSON.stringify(state)); } catch (e) {}
+            }
+          } catch (e) {}
+        }
         await flushCloudSave();
         render();
       });

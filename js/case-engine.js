@@ -138,6 +138,7 @@ window.CASE_ENGINE = (function () {
     const art285Ok = !!(cs.audit.q_art285 && cs.audit.q_art285.ok);
     const osintOk = osintCount(cs) >= 2;
     const noIllicit = !cs.flags.intento_prueba_ilicita;
+    const provedCoreInCourt = !!cs.flags.probo_reverso_sala && !!cs.flags.probo_irregular_sala;
 
     if (passed < 4 || cs.cred < 38 || cs.bal <= -14) return 'D';
     if (passed < 6 || cs.bal < 6 || (cs.alertaRival >= 2 && !cs.flags.clara_confeso)) return 'C';
@@ -148,6 +149,7 @@ window.CASE_ENGINE = (function () {
       art285Ok &&
       osintOk &&
       noIllicit &&
+      provedCoreInCourt &&
       cs.cred >= 65 &&
       cs.bal >= 16 &&
       !!cs.flags.clara_confeso &&
@@ -173,7 +175,9 @@ window.CASE_ENGINE = (function () {
     if (passed < 9) reasons.push(`Acertaste ${passed}/11 decisiones jurídicas clave (el Final S exige al menos 9/11).`);
     if (!(cs.audit.q_masc_cautelares && cs.audit.q_masc_cautelares.ok)) reasons.push('Fallaste la jugada procesal inicial del Acto I (Cautelares previas sin MASC + MASC paralelo).');
     if (!(cs.audit.q_art285 && cs.audit.q_art285.ok)) reasons.push('Fallaste la reacción obligatoria ante la inadmisión de medios de prueba en sala (reposición in voce + protesta ex art. 285.2 LEC).');
-    if (cs.flags.intento_prueba_ilicita) reasons.push('Intentaste aportar en la Sala 4 la grabación telefónica obtenida por un tercero (prueba ilícita inadmitida ex art. 287 LEC).');
+    if (!cs.flags.probo_reverso_sala) reasons.push('No demostraste en el primer interrogatorio el fraude material del contrato del 14/09 proyectando el reverso al trasluz.');
+    if (!cs.flags.probo_irregular_sala) reasons.push('No exhibiste en el segundo interrogatorio la certificación del Registro Mercantil acreditando los 14 meses sin inscribir de Brisa Levantina (art. 39 LSC).');
+    if (cs.flags.intento_prueba_ilicita) reasons.push('Intentaste aportar en la Sala 4 la grabación telefónica obtenida por un tercero (prueba ilícita inadmitida ex art. 11.1 LOPJ y art. 287 LEC).');
     if (osintOk < 2) reasons.push(`Superaste solo ${osintOk}/3 verificaciones de campo reales (el Final S exige al menos 2/3 entre Maps, AP-7 y Fallas).`);
     if (cs.cred < 65) reasons.push(`Tu credibilidad en estrado cayó al ${cs.cred}% (demasiadas objeciones erróneas o intentos de aportar prueba ilícita en sala).`);
     if (cs.bal < 16) reasons.push('La balanza procesal en la Sala 4 quedó demasiado baja para lograr una estimación íntegra ejemplar.');
@@ -437,32 +441,35 @@ window.CASE_ENGINE = (function () {
     const hasEv = id => cs.evidence.includes(id);
 
     const nodes = [
-      { id: 'villa', kind: 'entity', label: 'Villa Miralles', sub: '4.102 Personal · 4.103 S.L.', x: 180, y: 138, r: 26, color: '#F59E0B', icon: '🏡', unlocked: true, bio: 'Patrimonio en Altea: Alquería e Invernadero (Finca 4.102, propiedad personal de Consuelo heredada por Clara) + Acantilado (Finca 4.103, 82% del patrimonio de Cítricos y Fincas Miralles, S.L., de la que Clara hereda el 85%).', evs: ['ev_testamento', 'ev_fotocopia', 'ev_reverso'] },
-      { id: 'brisa', kind: 'entity', label: 'Brisa Levantina', sub: hasEv('ev_irregular') ? 'Irregular >1 año (39 LSC)' : 'Compradora S.L.', x: 292, y: 204, r: 22, color: '#EF4444', icon: '🏢', unlocked: hasEv('ev_fotocopia'), bio: hasEv('ev_irregular') ? 'Sociedad devenida irregular (art. 39 LSC): escritura de agosto de 2025 sin inscribir tras 14 meses. Sus socios efectivos responden solidariamente.' : 'Mercantil compradora que figura en la fotocopia del 14/09/2026 por apenas 1,8 M€.', evs: ['ev_irregular', 'ev_fotocopia'] },
-      { id: 'clara', kind: 'char', x: 70, y: 72, r: 22, color: '#10B981', unlocked: met.has('clara'), evs: ['ev_testamento', 'ev_recibo45', 'ev_carpeta_negra'] },
-      { id: 'pau', kind: 'char', x: 180, y: 40, r: 19, color: '#38BDF8', unlocked: met.has('pau'), evs: ['ev_irregular', 'ev_reverso'] },
-      { id: 'mateu', kind: 'char', x: 64, y: 196, r: 21, color: '#22C55E', unlocked: met.has('mateu'), evs: ['ev_cuaderno_pluma', 'ev_ticket_ap7'] },
-      { id: 'alvaro', kind: 'char', x: 288, y: 72, r: 22, color: '#F97316', unlocked: met.has('alvaro') || cs.stepIdx >= 1, evs: ['ev_fotocopia', 'ev_mascleta'] },
-      { id: 'ines', kind: 'char', x: 180, y: 238, r: 22, color: '#DC2626', unlocked: met.has('ines'), evs: ['ev_recibo45', 'ev_ticket_ap7', 'ev_acta_lph', 'ev_llamada_ines'] },
-      { id: 'beatriz', kind: 'char', x: 304, y: 138, r: 21, color: '#A855F7', unlocked: met.has('beatriz'), evs: ['ev_pepica_map'] },
-      { id: 'hector', kind: 'char', x: 70, y: 254, r: 19, color: '#EAB308', unlocked: met.has('hector'), evs: ['ev_servilleta'] }
+      { id: 'villa', kind: 'entity', label: 'Alquería 4.102', sub: 'Personal Consuelo (Altea)', x: 122, y: 136, r: 22, color: '#10B981', icon: '🏡', unlocked: true, bio: 'Finca 4.102 (Alquería e Invernadero en Altea): propiedad PERSONAL de Doña Consuelo, heredada directamente por Clara (poseída por ella → acción declarativa de dominio, art. 348 CC, e inscripción ex art. 14 LH).', evs: ['ev_testamento', 'ev_cuaderno_pluma'] },
+      { id: 'citricos', kind: 'entity', label: 'Cítricos S.L.', sub: 'Finca 4.103 (82%)', x: 214, y: 136, r: 23, color: '#F59E0B', icon: '🏭', unlocked: true, bio: 'Cítricos y Fincas Miralles, S.L. (sede Calle Colón, València): propietaria del Acantilado (Finca 4.103, 82% del patrimonio social, tasada en 14 M€). Clara hereda el 85% de sus participaciones.', evs: ['ev_testamento', 'ev_fotocopia', 'ev_reverso', 'ev_servilleta'] },
+      { id: 'brisa', kind: 'entity', label: 'Brisa Levantina', sub: hasEv('ev_irregular') ? 'Irregular >1 año (39 LSC)' : 'Compradora S.L.', x: 300, y: 214, r: 21, color: '#EF4444', icon: '🏢', unlocked: hasEv('ev_fotocopia'), bio: hasEv('ev_irregular') ? 'Sociedad devenida irregular (art. 39 LSC): escritura de agosto de 2025 sin inscribir tras 14 meses. Sus socios efectivos responden solidariamente.' : 'Mercantil compradora que figura en la fotocopia del 14/09/2026 por apenas 1,8 M€.', evs: ['ev_irregular', 'ev_fotocopia'] },
+      { id: 'clara', kind: 'char', x: 66, y: 66, r: 21, color: '#10B981', unlocked: met.has('clara'), evs: ['ev_testamento', 'ev_recibo45', 'ev_carpeta_negra'] },
+      { id: 'pau', kind: 'char', x: 170, y: 40, r: 19, color: '#38BDF8', unlocked: met.has('pau'), evs: ['ev_irregular', 'ev_reverso'] },
+      { id: 'mateu', kind: 'char', x: 56, y: 194, r: 20, color: '#22C55E', unlocked: met.has('mateu'), evs: ['ev_cuaderno_pluma', 'ev_ticket_ap7'] },
+      { id: 'alvaro', kind: 'char', x: 274, y: 62, r: 21, color: '#F97316', unlocked: met.has('alvaro') || cs.stepIdx >= 1, evs: ['ev_fotocopia', 'ev_mascleta'] },
+      { id: 'ines', kind: 'char', x: 186, y: 238, r: 21, color: '#DC2626', unlocked: met.has('ines'), evs: ['ev_recibo45', 'ev_ticket_ap7', 'ev_acta_lph', 'ev_llamada_ines'] },
+      { id: 'beatriz', kind: 'char', x: 312, y: 132, r: 20, color: '#A855F7', unlocked: met.has('beatriz'), evs: ['ev_pepica_map'] },
+      { id: 'hector', kind: 'char', x: 76, y: 254, r: 19, color: '#EAB308', unlocked: met.has('hector'), evs: ['ev_servilleta'] }
     ];
 
     const byId = {};
     nodes.forEach(n => { byId[n.id] = n; });
 
     const edges = [
-      { from: 'clara', to: 'villa', label: 'Heredera única', full: 'Clara hereda Finca 4.102 (Alquería) + 85% de Cítricos Miralles, S.L. (Finca 4.103).', color: '#10B981', show: true },
-      { from: 'alvaro', to: 'villa', label: 'Venta 1,8 M€', full: 'Álvaro (administrador S.L.) impulsa la venta del Acantilado por 1,8 M€ (tasado en 14 M€).', color: '#F97316', show: byId.alvaro.unlocked },
-      { from: 'beatriz', to: 'alvaro', label: 'Abogada rival', full: 'Beatriz Valls dirige la defensa de Álvaro y Cítricos Miralles, S.L.', color: '#A855F7', show: byId.beatriz.unlocked },
-      { from: 'alvaro', to: 'brisa', label: 'Contrato 14/09', full: 'Álvaro defiende la eficacia del contrato privado del 14/09/2026 con Brisa Levantina.', color: '#EF4444', show: byId.alvaro.unlocked && byId.brisa.unlocked },
-      { from: 'mateu', to: 'villa', label: cs.flags.mateu_aliado ? 'Pluma rota 20/09' : 'Invernadero', full: cs.flags.mateu_aliado ? 'Mateu presenció la rotura de la pluma verde el 20/09/2026 y custodia el Cuaderno.' : 'Mateu lleva 40 años cuidando Villa Miralles y su invernadero.', color: '#22C55E', show: byId.mateu.unlocked },
-      { from: 'ines', to: 'brisa', label: hasEv('ev_llamada_ines') ? 'Pacto hotelero' : 'Finanzas S.L.', full: hasEv('ev_llamada_ines') ? 'Inés negocia en secreto la dirección del futuro complejo hotelero tras la venta.' : 'Inés controla la contabilidad, carpetas y actas de Cítricos Miralles, S.L.', color: '#EF4444', show: byId.ines.unlocked && byId.brisa.unlocked },
+      { from: 'clara', to: 'villa', label: 'Heredera 4.102', full: 'Clara hereda directamente la Finca 4.102 (Alquería e Invernadero), propiedad personal de Doña Consuelo.', color: '#10B981', show: true },
+      { from: 'clara', to: 'citricos', label: 'Socia 85%', full: 'Clara hereda el 85% de las participaciones de Cítricos y Fincas Miralles, S.L. (dueña del Acantilado, Finca 4.103).', color: '#10B981', show: true },
+      { from: 'alvaro', to: 'citricos', label: 'Administrador', full: 'Álvaro administra Cítricos y Fincas Miralles, S.L. e impulsa la venta del Acantilado (Finca 4.103) por 1,8 M€.', color: '#F97316', show: byId.alvaro.unlocked },
+      { from: 'beatriz', to: 'alvaro', label: 'Abogada rival', full: 'Beatriz Valls dirige la defensa de Álvaro y Cítricos y Fincas Miralles, S.L.', color: '#A855F7', show: byId.beatriz.unlocked },
+      { from: 'citricos', to: 'brisa', label: 'Contrato 14/09', full: 'Supuesta venta privada del 14/09/2026 del Acantilado (82% del patrimonio de la S.L.) sin Junta (art. 160.f LSC).', color: '#EF4444', show: byId.brisa.unlocked },
+      { from: 'mateu', to: 'villa', label: cs.flags.mateu_aliado ? 'Pluma rota 20/09' : 'Invernadero', full: cs.flags.mateu_aliado ? 'Mateu presenció la rotura de la pluma verde el 20/09/2026 en el Invernadero y custodia el Cuaderno.' : 'Mateu lleva 40 años cuidando la Alquería y el Invernadero (Finca 4.102).', color: '#22C55E', show: byId.mateu.unlocked },
+      { from: 'ines', to: 'citricos', label: 'Finanzas S.L.', full: 'Inés dirige la contabilidad, carpetas y albaranes de Cítricos y Fincas Miralles, S.L.', color: '#DC2626', show: byId.ines.unlocked },
+      { from: 'ines', to: 'brisa', label: hasEv('ev_llamada_ines') ? 'Pacto hotelero' : 'Vínculo oculto', full: hasEv('ev_llamada_ines') ? 'Inés negocia en secreto la dirección del futuro complejo hotelero tras la venta del Acantilado.' : 'Inés gestiona el expediente de la compradora Brisa Levantina.', color: '#EF4444', show: byId.ines.unlocked && byId.brisa.unlocked },
       { from: 'ines', to: 'clara', label: 'Recibo 45k€ rojo', full: 'Inés gestionó el adelanto B2B de 45.000 € de Clara con una fecha añadida en bolígrafo rojo.', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_recibo45') },
       { from: 'ines', to: 'mateu', label: 'Ticket AP-7', full: 'Inés presionó a Mateu con un supuesto ticket de peaje de la AP-7 del 14/09/2026.', color: '#F43F5E', show: byId.ines.unlocked && hasEv('ev_ticket_ap7') },
       { from: 'hector', to: 'beatriz', label: 'Ex-pareja', full: 'Héctor fue pareja de Beatriz hasta el escándalo contable de hace doce años.', color: '#EAB308', show: byId.hector.unlocked && byId.beatriz.unlocked },
-      { from: 'hector', to: 'villa', label: 'Servilleta Pepica', full: 'Héctor conserva el pacto parasocial firmado en La Pepica sobre el Acantilado.', color: '#EAB308', show: byId.hector.unlocked && hasEv('ev_servilleta') },
-      { from: 'pau', to: 'villa', label: hasEv('ev_reverso') ? 'Albarán ago 26' : 'Investigación', full: hasEv('ev_reverso') ? 'Pau ayuda a destapar el albarán citrícola de agosto blanqueado en el reverso.' : 'Pau te asiste en la investigación registral y documental desde Russafa.', color: '#38BDF8', show: true }
+      { from: 'hector', to: 'citricos', label: 'Servilleta Pepica', full: 'Héctor conserva el pacto parasocial firmado en La Pepica entre socios de Cítricos Miralles.', color: '#EAB308', show: byId.hector.unlocked && hasEv('ev_servilleta') },
+      { from: 'pau', to: 'citricos', label: hasEv('ev_reverso') ? 'Albarán ago 26' : 'Investigación', full: hasEv('ev_reverso') ? 'Pau ayuda a destapar el albarán citrícola de agosto blanqueado en el reverso.' : 'Pau te asiste en la investigación registral y documental desde Russafa.', color: '#38BDF8', show: true }
     ].filter(e => e.show);
 
     const active = byId[selectedNodeId] && byId[selectedNodeId].unlocked ? byId[selectedNodeId] : byId.villa;
@@ -741,6 +748,26 @@ window.CASE_ENGINE = (function () {
       if (e.key === 'Escape') {
         e.preventDefault();
         closeSheet(null);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = Array.from(
+          sheetRoot.querySelectorAll('button:not([disabled]), [tabindex="0"]')
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !sheetRoot.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !sheetRoot.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       }
     }
     document.addEventListener('keydown', onKeyDown);
@@ -1789,12 +1816,20 @@ window.CASE_ENGINE = (function () {
         cs.crossState[step.id] = { idx: 0, pressed: {}, partialDone: {}, solved: false, solvedTitle: null, solvedText: null, partialMsg: null };
       }
       const cst = cs.crossState[step.id];
+      if (!cst.solvedIds) cst.solvedIds = {};
       const st = step.statements[cst.idx] || step.statements[0];
       const pressed = !!cst.pressed[st.id];
       const displayQuote = pressed && st.pressedText ? st.pressedText : st.text;
+      const inadmInAct5 = step.id === 'act5_cross1' && !!cs.flags.prueba_inadmitida_apertura;
+      const mainSts = step.statements.filter(s => s.contradictionEvidence && s.contradictionEvidence.length);
+      const solvedMainCount = mainSts.filter(s => !!cst.solvedIds[s.id]).length;
+      const hasRemainingMain = mainSts.some(s =>
+        !cst.solvedIds[s.id] && s.contradictionEvidence.some(evId => cs.evidence.includes(evId))
+      );
+      const showSolvedPanel = cst.solved && !cst.continueProbing;
 
       let allyCameo = '';
-      if (step.id === 'act5_cross1' && cst.solved && cs.flags.mateu_aliado) {
+      if (step.id === 'act5_cross1' && showSolvedPanel && cs.flags.mateu_aliado && !inadmInAct5) {
         allyCameo = `
           <div class="caso-vn-bubble" style="margin-top:10px;background:#FEFCE8;border-color:#CA8A04;">
             <img class="caso-vn-avatar" src="${DATA.CHARACTERS.mateu.img}" alt="Mateu" />
@@ -1804,7 +1839,7 @@ window.CASE_ENGINE = (function () {
             </div>
           </div>
         `;
-      } else if (step.id === 'act5_cross2' && cst.solved && cs.flags.hector_aliado) {
+      } else if (step.id === 'act5_cross2' && showSolvedPanel && cs.flags.hector_aliado) {
         allyCameo = `
           <div class="caso-vn-bubble" style="margin-top:10px;background:#FEFCE8;border-color:#CA8A04;">
             <img class="caso-vn-avatar" src="${DATA.CHARACTERS.hector.img}" alt="Héctor" />
@@ -1824,27 +1859,41 @@ window.CASE_ENGINE = (function () {
           <div class="caso-testimony-box">
             <div class="caso-testimony-dots">
               <strong style="font-size:13.5px;color:#830065;">${step.title}</strong>
-              <div class="caso-dots-row">
-                ${step.statements.map((s, idx) => `<span class="caso-dot ${idx === cst.idx ? 'active' : ''} ${cst.pressed[s.id] ? 'pressed' : ''}"></span>`).join('')}
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="font-size:11px;font-weight:800;color:#7E0060;">Probados: ${solvedMainCount}/${mainSts.length}</span>
+                <div class="caso-dots-row">
+                  ${step.statements.map((s, idx) => `<span class="caso-dot ${idx === cst.idx ? 'active' : ''} ${cst.solvedIds[s.id] || cst.pressed[s.id] ? 'pressed' : ''}"></span>`).join('')}
+                </div>
               </div>
             </div>
 
-            ${!cst.solved ? `
-              <div class="caso-guide-box">
-                ⚖️ <strong>Cómo interrogar:</strong> 1) Muévete entre las frases con <strong>◀ ▶</strong> · 2) Pulsa <strong>💬 PRESIONAR</strong> en una frase sospechosa para obligar al testigo a concretar · 3) Pulsa <strong>⚡ ¡OBJECIÓN!</strong> y elige la prueba lícita exacta que desmiente esa frase.
+            ${inadmInAct5 ? `
+              <div class="caso-feedback warn" style="margin-bottom:10px;">
+                <strong>⚠️ Prueba pericial y testifical inadmitidas en la apertura (art. 285.2 LEC):</strong> Al no formular recurso de reposición oral + protesta, ni el <em>Reverso al trasluz</em> ni el <em>Cuaderno/testimonio de Mateu</em> pueden practicarse en este interrogatorio. Puedes intentar impactos parciales (AP-7 / Acta LPH) o concluir el interrogatorio.
               </div>
             ` : ''}
 
-            ${cst.solved ? `
+            ${!showSolvedPanel ? `
+              <div class="caso-guide-box">
+                ⚖️ <strong>Cómo interrogar:</strong> 1) Muévete entre las frases con <strong>◀ ▶</strong> · 2) Pulsa <strong>💬 PRESIONAR</strong> en una frase sospechosa para fijar el detalle · 3) Pulsa <strong>⚡ ¡OBJECIÓN!</strong> y elige la prueba lícita exacta. <em>Para el Final S debes demostrar en sala el reverso del 14/09 (Duelo 1) y la irregularidad registral de Brisa Levantina (Duelo 2).</em>
+              </div>
+            ` : ''}
+
+            ${showSolvedPanel ? `
               <div class="caso-feedback">
                 <strong style="font-size:15px;color:#830065;">🔥 ${cst.solvedTitle || step.successTitle}</strong><br/><br/>
                 ${cst.solvedText || step.successText}
               </div>
               ${allyCameo}
-              <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-cross-next">Continuar la vista oral →</button>
+              ${hasRemainingMain ? `
+                <button type="button" class="caso-secondary-btn" style="margin-top:10px;width:100%;" id="caso-cross-probe-more">
+                  ⚡ Seguir interrogando para demostrar también el otro punto clave (${solvedMainCount}/${mainSts.length})
+                </button>
+              ` : ''}
+              <button type="button" class="caso-primary-btn" style="margin-top:10px;" id="caso-cross-next">Continuar la vista oral →</button>
             ` : `
               <div class="caso-statement-quote">
-                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;color:#830065;margin-bottom:4px;">DECLARACIÓN ${cst.idx + 1} DE ${step.statements.length}${pressed && st.pressedText ? ' · ✏️ AMPLIADA TRAS REPREGUNTA' : ''}</div>
+                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;color:#830065;margin-bottom:4px;">DECLARACIÓN ${cst.idx + 1} DE ${step.statements.length}${cst.solvedIds[st.id] ? ' · ✅ YA DESMONTADA' : pressed && st.pressedText ? ' · ✏️ AMPLIADA TRAS REPREGUNTA' : ''}</div>
                 ${displayQuote}
               </div>
               ${pressed ? `
@@ -1864,18 +1913,37 @@ window.CASE_ENGINE = (function () {
                 <button type="button" class="caso-btn-object" id="caso-st-obj">⚡ ¡OBJECIÓN!</button>
                 <button type="button" class="caso-btn-nav" id="caso-st-next" aria-label="Declaración siguiente">▶</button>
               </div>
+              ${(inadmInAct5 || cst.solved) ? `
+                <button type="button" class="caso-primary-btn" style="margin-top:10px;" id="caso-cross-next">
+                  ${inadmInAct5 ? '⚖️ Dar por concluido el interrogatorio (pruebas inadmitidas) →' : 'Continuar la vista oral →'}
+                </button>
+              ` : ''}
             `}
           </div>
         </div>
       `;
       wireHUD();
-      if (cst.solved) {
-        container.querySelector('#caso-cross-next').addEventListener('click', () => {
+      const nextCrossBtn = container.querySelector('#caso-cross-next');
+      if (nextCrossBtn) {
+        nextCrossBtn.addEventListener('click', () => {
           if (host.sfxTap) host.sfxTap();
+          cst.continueProbing = false;
           cs.stepIdx = Math.min(cs.stepIdx + 1, DATA.STEPS.length - 1);
           persistAndRedraw();
         });
-      } else {
+      }
+      const probeMoreBtn = container.querySelector('#caso-cross-probe-more');
+      if (probeMoreBtn) {
+        probeMoreBtn.addEventListener('click', () => {
+          if (host.sfxTap) host.sfxTap();
+          cst.continueProbing = true;
+          const nextUnproved = step.statements.findIndex(s => s.contradictionEvidence && s.contradictionEvidence.length && !cst.solvedIds[s.id]);
+          if (nextUnproved >= 0) cst.idx = nextUnproved;
+          cst.partialMsg = null;
+          softRedraw();
+        });
+      }
+      if (!showSolvedPanel) {
         container.querySelector('#caso-st-prev').addEventListener('click', () => {
           if (host.sfxTap) host.sfxTap();
           cst.idx = (cst.idx - 1 + step.statements.length) % step.statements.length;
@@ -1907,6 +1975,7 @@ window.CASE_ENGINE = (function () {
             const mainValid = st.contradictionEvidence || [];
             const partialValid = st.partialEvidence || [];
             const isIllicit = evId === 'ev_llamada_ines' || (st.illicitEvidence || []).includes(evId);
+            const isExcludedBy285 = inadmInAct5 && (evId === 'ev_reverso' || evId === 'ev_cuaderno_pluma');
 
             if (isIllicit) {
               if (host.sfxTap) host.sfxTap();
@@ -1919,17 +1988,36 @@ window.CASE_ENGINE = (function () {
               if (errEl) {
                 errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 ¡TRES GOLPES DEL LÁPIZ VERDE! Doña Amparo te frena: «¡Inadmitida por ilicitud (<strong>art. 11.1 LOPJ</strong> e incidente del <strong>art. 287 LEC</strong>), letrada! Una grabación de llamada ajena obtenida por un tercero vulnera el secreto de las comunicaciones. Pruebe los hechos con <strong>prueba lícita</strong> de su expediente.»</div>`;
               }
+            } else if (isExcludedBy285) {
+              if (host.sfxTap) host.sfxTap();
+              cs.cred = clamp(cs.cred - 6, 0, 100);
+              cs.bal = clamp(cs.bal - 5, -50, 50);
+              cs.updatedAt = Date.now();
+              host.saveState();
+              const errEl = container.querySelector('#caso-cross-err');
+              if (errEl) {
+                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo te corta con sequedad: «Esa prueba quedó <strong>inadmitida en la apertura de la vista</strong> al no formular usted recurso de reposición oral ni protesta ex <strong>art. 285.2 LEC</strong>. No puede practicarse ahora.»</div>`;
+              }
             } else if (mainValid.includes(evId)) {
               playGavelSfx(host);
               showObjectionSplash('¡CONTRADICCIÓN!');
               const rootEl = container.querySelector('#caso-cross-root');
               if (rootEl) rootEl.classList.add('caso-shake');
+              const firstTimeThisSt = !cst.solvedIds[st.id];
               cst.solved = true;
+              cst.continueProbing = false;
+              cst.solvedIds[st.id] = evId;
               cst.solvedEvidence = evId;
               cst.solvedTitle = st.customSuccessTitle || step.successTitle;
               cst.solvedText = st.customSuccessText || step.successText;
-              cs.cred = clamp(cs.cred + 8, 0, 100);
-              cs.bal = clamp(cs.bal + 10, -50, 50);
+              if (evId === 'ev_reverso') cs.flags.probo_reverso_sala = true;
+              if (evId === 'ev_cuaderno_pluma') cs.flags.probo_pluma_sala = true;
+              if (evId === 'ev_irregular') cs.flags.probo_irregular_sala = true;
+              if (evId === 'ev_carpeta_negra') cs.flags.probo_carta_sala = true;
+              if (firstTimeThisSt) {
+                cs.cred = clamp(cs.cred + 8, 0, 100);
+                cs.bal = clamp(cs.bal + 10, -50, 50);
+              }
               cs.updatedAt = Date.now();
               host.saveState();
               setTimeout(() => softRedraw(), 420);
@@ -2070,15 +2158,11 @@ window.CASE_ENGINE = (function () {
 
     let sentenceSummary = ending.summary;
     if (endCode === 'S') {
-      const c1Ev = cs.crossState && cs.crossState.act5_cross1 && cs.crossState.act5_cross1.solvedEvidence;
-      const c2Ev = cs.crossState && cs.crossState.act5_cross2 && cs.crossState.act5_cross2.solvedEvidence;
-      const d1Txt = c1Ev === 'ev_cuaderno_pluma'
-        ? 'la desacreditación directa del anexo del 2/10 mediante el Cuaderno del Invernadero y la pluma partida (reforzada por la pericial documental del reverso admitida en autos)'
-        : 'la proyección en sala del reverso al trasluz del contrato del 14/09 (albarán citrícola blanqueado de agosto de 2026)';
-      const d2Txt = c2Ev === 'ev_carpeta_negra'
-        ? 'la exhibición en estrado de la Carta en Tinta Negra de Doña Consuelo (unida a la certificación registral de Brisa Levantina obrante en autos)'
-        : 'la exhibición en estrado de la Certificación del Registro Mercantil acreditando 14 meses sin inscribir (art. 39 LSC)';
-      sentenceSummary = `Doña Amparo estima íntegramente tu demanda con imposición de costas a la parte contraria, destacando ${d1Txt} y ${d2Txt}. Se declara la nulidad radical del contrato fabricado sobre el Acantilado (Finca 4.103, sin Junta ex art. 160.f LSC frente a adquirente sin buena fe) y queda despejada la titularidad de Clara sobre la Alquería de Altea (Finca 4.102).`;
+      const extras = [];
+      if (cs.flags.probo_pluma_sala) extras.push('la desacreditación en estrado del anexo del 2/10 con la pluma partida');
+      if (cs.flags.probo_carta_sala) extras.push('la exhibición de la Carta en Tinta Negra de Doña Consuelo');
+      const extraTxt = extras.length ? ` —reforzado además por ${extras.join(' y ')}—` : '';
+      sentenceSummary = `Doña Amparo estima íntegramente tu demanda con imposición de costas a la parte contraria, tras acreditarse en sala el fraude material del contrato del 14/09 (reverso al trasluz de albarán citrícola de agosto) y la irregularidad registral de Brisa Levantina (>1 año sin inscribir, art. 39 LSC)${extraTxt}. Se declara la nulidad radical del contrato sobre el Acantilado (Finca 4.103, sin Junta ex art. 160.f LSC frente a adquirente sin buena fe) y queda despejada la titularidad de Clara sobre la Alquería de Altea (Finca 4.102).`;
     }
 
     container.innerHTML = `

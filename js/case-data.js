@@ -835,13 +835,13 @@ window.CASE_DATA = (function () {
       speaker: 'pau',
       auditId: 'q_preliminares',
       prof: 'Guillermo José Duyos Lledó (Litigación · Actos Preparatorios)',
-      law: 'Arts. 256–263 LEC · Diligencias Preliminares',
-      sceneLead: 'Miércoles 28 de octubre de 2026, 01:20h. Llueve suavemente sobre los tejados de Russafa. Con tus cautelares ya presentadas y antes de formalizar la demanda principal, necesitas ver el contrato ORIGINAL del 14 de septiembre, no una simple fotocopia.',
+      law: 'Arts. 256.1.4º y 256.3 LEC · Diligencias Preliminares Societarias',
+      sceneLead: 'Miércoles 28 de octubre de 2026, 01:20h. Llueve suavemente sobre los tejados de Russafa. Con tus cautelares ya presentadas y antes de formalizar la demanda principal, Clara —como heredera única del 85% de Cítricos y Fincas Miralles, S.L.— necesita ver el contrato ORIGINAL del 14 de septiembre en poder de la sociedad.',
       dialog: [
         { speaker: 'pau', text: '«Tengo el pálpito de hijo de impresor, Marta: esa fotocopia del 14 de septiembre esconde algo en el propio papel físico.»' },
-        { speaker: 'marta', text: '«Exacto. Una fotocopia jamás te deja ver el grano del papel ni el reverso. Necesitamos obligar judicialmente a la parte contraria a exhibir el original antes de formular la demanda principal.»' }
+        { speaker: 'marta', text: '«Exacto. Una fotocopia jamás te deja ver el grano del papel ni el reverso. Como Clara es socia mayoritaria heredera del 85% de la sociedad, podemos exigir judicialmente a la propia S.L. que exhiba el original antes de demandar.»' }
       ],
-      intro: '¿Qué acto preparatorio judicial solicitas para exigir la exhibición del contrato original antes de formular la demanda principal?',
+      intro: '¿Qué acto preparatorio judicial solicitas en nombre de Clara (socia mayoritaria) para exigir a la sociedad la exhibición del contrato original antes de formular la demanda principal?',
       options: [
         {
           text: 'Prueba anticipada del art. 293 LEC sin prestar caución previa, beneficiándote así de un plazo legal de 6 meses completos para interponer la demanda principal.',
@@ -849,15 +849,15 @@ window.CASE_DATA = (function () {
           cred: -10,
           bal: -6,
           reaction: 'Presentas el escrito por esa vía a primera hora. Al final logras inspeccionar el original por presión sobre el expediente, aunque con una nota de reserva del juzgado.',
-          autopsyReason: 'Error: la prueba anticipada exige temor fundado de que no pueda practicarse en juicio y da 2 meses (art. 295.3 LEC), no 6. Para exhibición previa encajada en supuesto tasado proceden diligencias preliminares (art. 256.1 LEC).'
+          autopsyReason: 'Error: la prueba anticipada exige temor fundado de que no pueda practicarse en juicio y da 2 meses (art. 295.3 LEC), no 6. Para exhibición de documentos societarios al socio proceden diligencias preliminares (art. 256.1.4º LEC).'
         },
         {
-          text: 'Diligencias preliminares de exhibición documental encajadas en el art. 256.1 LEC (caución en 3 días y demanda en 1 mes para no perder dicha caución).',
+          text: 'Diligencias preliminares del art. 256.1.4º LEC (exhibición de documentos societarios al socio; caución en 3 días y demanda en 1 mes para no perderla).',
           correct: true,
           cred: +10,
           bal: +8,
-          reaction: 'El juzgado encaja la exhibición del documento societario en el art. 256.1 LEC, despacha el auto y el procurador rival deposita el original sobre tu mesa de luz.',
-          autopsyReason: 'Exacto (Duyos + arts. 256–263 LEC): las diligencias preliminares solo caben en los supuestos tasados del art. 256.1 LEC (aquí exhibición documental societaria/título concreto), exigen caución en 3 días y presentar demanda en 1 mes desde su terminación so pena de perder la caución (art. 256.3 LEC).'
+          reaction: 'El tribunal admite la diligencia preliminar ex art. 256.1.4º LEC (exhibición de documentos y cuentas de la sociedad al socio) y el procurador de la S.L. deposita el original sobre tu mesa de luz.',
+          autopsyReason: 'Exacto (Duyos + arts. 256.1.4º y 256.3 LEC): las diligencias preliminares solo proceden en supuestos tasados; aquí encaja el art. 256.1.4º LEC (petición de un socio o comunero de exhibición de documentos y cuentas de la sociedad dirigida frente a la S.L./administrador), con caución en 3 días y demanda en 1 mes desde su terminación so pena de perder la caución.'
         },
         {
           text: 'Aseguramiento de prueba del art. 297 LEC alegando riesgo de extravío del papel, lo que te garantiza un margen legal de 1 año entero antes de formular demanda.',
@@ -1099,8 +1099,9 @@ window.CASE_DATA = (function () {
           correct: false,
           cred: -14,
           bal: -12,
-          reaction: 'Doña Amparo te observa seria por encima de las gafas de media luna, hace una anotación con el lápiz verde y da paso al interrogatorio sin más trámite.',
-          autopsyReason: 'Trampa real del examen UV (Q18): si no recurres en reposición oral ni formulas protesta contra la inadmisión de un medio de prueba (art. 285.2 LEC), pierdes definitivamente el derecho a reproducirla en segunda instancia.'
+          flag: 'prueba_inadmitida_apertura',
+          reaction: 'Doña Amparo te observa seria por encima de las gafas de media luna y declara firme la inadmisión de la pericial del reverso y la testifical de Mateu antes de dar paso a los interrogatorios.',
+          autopsyReason: 'Trampa real del examen UV (Q18): si no recurres en reposición oral ni formulas protesta contra la inadmisión de un medio de prueba (art. 285.2 LEC), pierdes la prueba en sala y el derecho a reproducirla en segunda instancia.'
         },
         {
           text: 'Formular recurso de reposición in voce (resuelto en el acto) contra la inadmisión de prueba y, si se desestima, protesta (art. 285.2 LEC).',
@@ -1115,7 +1116,8 @@ window.CASE_DATA = (function () {
           correct: false,
           cred: -12,
           bal: -10,
-          reaction: 'Doña Amparo da dos toques secos con el lápiz verde sobre la mesa y te indica con sequedad que prosigas con los interrogatorios sin dilaciones.',
+          flag: 'prueba_inadmitida_apertura',
+          reaction: 'Doña Amparo da dos toques secos con el lápiz verde: «No cabe apelación directa, letrada. Quedan inadmitidas la pericial y la testifical; prosiga el interrogatorio».',
           autopsyReason: 'Error procesal: contra la inadmisión de prueba en Audiencia Previa o vista NO cabe apelación directa ni suspensiva, sino reposición oral en el acto + protesta (art. 285.2 LEC).'
         },
         {
@@ -1123,7 +1125,8 @@ window.CASE_DATA = (function () {
           correct: false,
           cred: -12,
           bal: -10,
-          reaction: 'Beatriz esconde una media sonrisa tras su carpeta mientras Doña Amparo mueve despacio la cabeza y da paso a los interrogatorios.',
+          flag: 'prueba_inadmitida_apertura',
+          reaction: 'Beatriz esconde una media sonrisa tras su carpeta mientras Doña Amparo mueve despacio la cabeza, mantiene la inadmisión probatoria y da paso a los interrogatorios.',
           autopsyReason: 'Error clásico del examen UV (Q17): la rebeldía procesal (art. 496.2 LEC) NUNCA equivale a allanamiento ni a admisión tácita de los hechos.'
         }
       ]
@@ -1323,7 +1326,7 @@ window.CASE_DATA = (function () {
           options: [
             { text: 'Exclusión inmediata de socios por mayoría ordinaria sin necesidad de resolución judicial firme aunque superen el 25% social.', correct: false },
             { text: 'Eficacia directa frente a la sociedad del pacto parasocial de La Pepica para anular de pleno derecho el acuerdo impugnado.', correct: false },
-            { text: 'Responsabilidad personal solidaria de los socios efectivos por sociedad irregular >1 año (art. 39 LSC) y levantamiento del velo.', correct: true }
+            { text: 'Responsabilidad personal solidaria de los socios efectivos por sociedad irregular >1 año (art. 39 LSC) una vez acreditados.', correct: true }
           ]
         },
         {
@@ -1398,7 +1401,7 @@ window.CASE_DATA = (function () {
     { id: 'q_sucesiones_clara', act: 2, title: 'Heredera Única sin Legitimarios (art. 14 LH)', law: 'Art. 14 LH · Art. 807 CC (Duyos Q16)', ideal: 'Al no existir legitimarios (descendientes, ascendientes ni cónyuge) ni persona autorizada para adjudicar, inscribir la Alquería acompañando el título sucesorio (testamento, defunción y últimas voluntades) a instancia privada legitimada.' },
     { id: 'q_alvaro_patrimonio', act: 2, title: 'Permuta de Solar, LCCI (3%/12m) y Art. 1438 CC', law: 'STS 15/06/1992 · Art. 24 LCCI · Art. 1438 CC', ideal: 'Identificar la vulnerabilidad real de Álvaro: sin tercería en solar, 1ª mitad LCCI = 3%/12 cuotas (previo requerimiento de 1 mes), hipoteca pasivo (no carga) y 1438 CC solo separación de bienes.' },
     { id: 'q_parasocial', act: 2, title: 'Pacto Parasocial de La Pepica', law: 'Art. 29, 160.f y 204 LSC · STS 103/2016', ideal: 'Tratar el pacto como inoponible a la sociedad (exigible en civil entre firmantes) y atacar la venta por falta de junta sobre activo esencial (art. 160.f LSC) y abuso de firma en blanco.' },
-    { id: 'q_preliminares', act: 3, title: 'Diligencias Preliminares + Reverso al Trasluz', law: 'Arts. 256.1 y 256.3 LEC · Art. 160.f LSC', ideal: 'Pedir exhibición documental encajada en el art. 256.1 LEC (caución en 3 días y demanda en 1 mes para no perder dicha caución) e inspeccionar los 4 indicios del original.' },
+    { id: 'q_preliminares', act: 3, title: 'Diligencias Preliminares (art. 256.1.4º) + Reverso al Trasluz', law: 'Arts. 256.1.4º y 256.3 LEC · Art. 160.f LSC', ideal: 'Pedir exhibición de documentos societarios en nombre de Clara como socia mayoritaria (art. 256.1.4º LEC; caución en 3 días y demanda en 1 mes para no perderla) e inspeccionar los 4 indicios del original.' },
     { id: 'q_masc_confidencial', act: 4, title: 'Confidencialidad MASC + Prueba Ilícita', law: 'Art. 9 LO 1/2025 · Art. 11.1 LOPJ · Art. 287 LEC', ideal: 'Rechazar ambos acuerdos sin revelar tu as, respetar la confidencialidad MASC (excepciones tasadas art. 9) y no usar la grabación ilícita de terceros (art. 11.1 LOPJ y art. 287 LEC).' },
     { id: 'q_art285', act: 5, title: 'Inadmisión de Prueba en Sala (Art. 285.2 LEC)', law: 'Art. 285.2 LEC (Q18 examen UV)', ideal: 'Frente a la inadmisión de medios de prueba en Audiencia Previa o vista, interponer recurso de reposición in voce (resuelto en el acto) y, si se desestima, protesta (art. 285.2 LEC).' },
     { id: 'q_contraataque', act: 5, title: 'Remate Técnico-Probatorio en Sala', law: 'Arts. 40, 217 y 435 LEC', ideal: 'Mantener el rigor probatorio del art. 217 LEC (asumiendo el recibo B2B con fecha adulterada), sin pedir condena penal al juez civil ni diligencias finales improcedentes.' }
