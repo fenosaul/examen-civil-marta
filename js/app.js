@@ -43,7 +43,7 @@
       num: 4,
       badge: 'Vagón 4 · PSOE',
       shortTitle: 'Vagón PSOE',
-      img: './assets/vagon-4-psoe.jpg',
+      img: './assets/prologo-vagon-psoe.jpg',
       character: '🌹 Comité de Bienvenida del Vagón PSOE',
       dialogue:
         '«¡Chist, Marta, cierra la puerta que viene la UCO! Aquí dentro tienes a Ámalos apilando cajas de mascarillas con Koldito, a Santos Merdán escondiendo planos de carreteras navarras, a David Sanches preguntando dónde está su despacho de Artes Escénicas de Badajoz, a Leire Díaz con llave inglesa diciendo “yo estoy aquí para limpiar” y a Pedro Sanches escribiendo otra carta de 5 días de reflexión firmada como “El Uno”. ¡Desmonta todo este chiringuito a base de Ley de Sociedades de Capital!»',
@@ -898,14 +898,11 @@
       </section>
 
       ${activeVagonNum === 4 ? `
-        <section class="info-card" style="padding:0;overflow:hidden;border-color:rgba(200,29,37,0.25);">
-          <img src="./assets/prologo-vagon-psoe.jpg" alt="Elenco del Vagón PSOE" style="width:100%;aspect-ratio:16/9;object-fit:cover;" loading="lazy" />
-          <div style="padding:12px 14px;">
-            <div style="font-size:12px;font-weight:800;color:var(--psoe-red);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Pasajeros del Vagón PSOE (de izq. a dcha.)</div>
-            <p style="margin:0;font-size:12.5px;line-height:1.45;color:var(--ink-muted);">
-              <strong>Ámalos</strong> (mascarillas y maletas) · <strong>Santos Merdán</strong> (planos de Navarra) · <strong>David Sanches</strong> (buscando su despacho) · <strong>Leire Díaz</strong> (llave inglesa y casete) · <strong>Pedro Sanches</strong> (carta de 5 días).
-            </p>
-          </div>
+        <section class="info-card" style="padding:12px 14px;border-color:rgba(200,29,37,0.25);">
+          <div style="font-size:12px;font-weight:800;color:var(--psoe-red);text-transform:uppercase;letter-spacing:0.05em;">Pasajeros del Vagón PSOE (de izq. a dcha.)</div>
+          <p style="margin:0;font-size:12.5px;line-height:1.45;color:var(--ink-muted);">
+            <strong>Ámalos</strong> (mascarillas y maletas) · <strong>Santos Merdán</strong> (planos de Navarra) · <strong>David Sanches</strong> (buscando su despacho) · <strong>Leire Díaz</strong> (llave inglesa y casete) · <strong>Pedro Sanches</strong> (carta de 5 días).
+          </p>
         </section>
       ` : ''}
 
