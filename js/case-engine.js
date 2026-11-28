@@ -471,13 +471,6 @@ window.CASE_ENGINE = (function () {
                 <strong>${DATA.meta.subtitle}</strong><br/>
                 Ponte la toga en tu primer gran pleito civil y societario. Inspecciona documentos al trasluz, escucha llamadas filtradas con voces reales, caza coartadas geográficas en València y Alacant, grita <em>¡OBJECIÓN!</em> en la Ciutat de la Justícia y desbloquea uno de los <strong>5 finales</strong>.
               </p>
-              <div class="caso-pill-row">
-                <span class="caso-pill">⏱️ 45–60 min</span>
-                <span class="caso-pill">🎙️ 7 Audios reales</span>
-                <span class="caso-pill">🔦 Mesa de Luz & Corcho</span>
-                <span class="caso-pill">🔍 3 Pistas reales (Maps/AP-7/Fallas)</span>
-                <span class="caso-pill">📚 5 Bloques Temario UV</span>
-              </div>
               ${bestTag ? `<div style="margin-bottom:12px;font-size:12.5px;font-weight:800;color:#FFD166;">Mejor desenlace logrado: ${bestTag}</div>` : ''}
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <button type="button" class="caso-primary-btn" id="caso-start-btn">
