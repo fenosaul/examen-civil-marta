@@ -311,8 +311,13 @@
   function mergeStates(base, incoming) {
     const a = Object.assign(defaultState(), base || {});
     const b = Object.assign(defaultState(), incoming || {});
-    const aCount = Object.keys(a.answers || {}).length + Object.keys(a.extrasDone || {}).length;
-    const bCount = Object.keys(b.answers || {}).length + Object.keys(b.extrasDone || {}).length;
+    const casoScore = s => {
+      const c = s && s.caso;
+      if (!c) return 0;
+      return (c.stepIdx || 0) * 3 + (c.evidence ? c.evidence.length : 0) + Object.keys(c.audit || {}).length * 2 + (c.agendaDone ? c.agendaDone.length * 2 : 0);
+    };
+    const aCount = Object.keys(a.answers || {}).length + Object.keys(a.extrasDone || {}).length + casoScore(a);
+    const bCount = Object.keys(b.answers || {}).length + Object.keys(b.extrasDone || {}).length + casoScore(b);
     return bCount >= aCount ? b : a;
   }
 

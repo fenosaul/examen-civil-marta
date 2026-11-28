@@ -1,6 +1,6 @@
 /* =====================================================================
    MODO CASO · INTERACTIVE LAWYER RPG ENGINE
-   "El Expediente de Villa Miralles" · Diálogos Vivos · Consecuencias Reales
+   "El Expediente de Villa Miralles" · Narrativa Guiada · Cero Bugs
    ===================================================================== */
 window.CASE_ENGINE = (function () {
   'use strict';
@@ -39,20 +39,20 @@ window.CASE_ENGINE = (function () {
       audit: {},
       agendaDone: [],
       agendaActiveLoc: null,
-      agendaSubPhase: 'intro', // 'intro' | 'lightbox' | 'postOsint' | 'roleplay' | 'letter'
+      agendaSubPhase: 'intro',
       lightboxFound: {},
       lightboxBacklit: false,
       corkPicked: {},
       corkDone: false,
       corkHits: 0,
-      crossState: {}, // { [stepId]: { idx, pressed: {}, partialDone: {}, solved: false, partialMsg: null } }
+      crossState: {},
       closingPicked: {},
       closingDone: false,
       closingHits: 0,
       stepAnswered: {},
       roleplayAnswered: {},
       osintAnswered: {},
-      vnShown: {}, // { [sceneKey]: number of dialogue lines revealed }
+      vnShown: {},
       checkpoints: {},
       checkpointActEntered: 0,
       bestEnding: null
@@ -69,7 +69,6 @@ window.CASE_ENGINE = (function () {
     return copy;
   }
 
-  // Bug-free checkpoint saver: never overwrites with 'ending', and refreshes cleanly when entering a new act!
   function saveCheckpoint(cs, actNum, stepType) {
     if (stepType === 'ending') return;
     if (!cs.checkpoints) cs.checkpoints = {};
@@ -104,18 +103,24 @@ window.CASE_ENGINE = (function () {
     return DATA.IDEAL_AUTOPSY_CHECKLIST.filter(c => cs.audit[c.id] && cs.audit[c.id].ok).length;
   }
 
-  // Strict, fair 5-ending evaluator: Final S requires genuine legal mastery + key allies + clean ethics!
+  // Strict, consistent 5-ending evaluator (no S without core procedural mastery, no contradiction with cred/bal!)
   function computeEnding(cs) {
     if (cs.flags.pacto_pasillo_aceptado) return 'A';
     const passed = passedAuditCount(cs);
     const corkOk = (cs.corkHits || 0) >= 2;
     const closeOk = (cs.closingHits || 0) >= 2;
+    const mascOk = !!(cs.audit.q_masc_cautelares && cs.audit.q_masc_cautelares.ok);
+    const art285Ok = !!(cs.audit.q_art285 && cs.audit.q_art285.ok);
 
     if (passed < 4 || cs.cred < 38 || cs.bal <= -14) return 'D';
     if (passed < 6 || cs.bal < 6 || (cs.alertaRival >= 2 && !cs.flags.clara_confeso)) return 'C';
 
     const idealQualifies =
       passed >= 9 &&
+      mascOk &&
+      art285Ok &&
+      cs.cred >= 65 &&
+      cs.bal >= 16 &&
       !!cs.flags.clara_confeso &&
       !!cs.flags.mateu_aliado &&
       !cs.flags.pacto_turbio_ines &&
@@ -128,19 +133,25 @@ window.CASE_ENGINE = (function () {
     return 'B';
   }
 
-  function missingForIdeal(cs) {
+  function missingForIdeal(cs, endCode) {
+    if (endCode === 'S') return [];
     if (cs.flags.pacto_pasillo_aceptado) {
       return ['Firmaste el acuerdo extrajudicial de 600.000 € en el Acto IV antes de entrar a la Sala 4. Rebobina al Acto IV para rechazar el cheque y ganar el juicio completo.'];
     }
     const reasons = [];
     const passed = passedAuditCount(cs);
     if (passed < 9) reasons.push(`Acertaste ${passed}/11 decisiones jurídicas clave (el Final S exige al menos 9/11).`);
+    if (!(cs.audit.q_masc_cautelares && cs.audit.q_masc_cautelares.ok)) reasons.push('Fallaste la jugada procesal inicial del Acto I (Cautelares previas sin MASC + MASC paralelo).');
+    if (!(cs.audit.q_art285 && cs.audit.q_art285.ok)) reasons.push('Fallaste la reacción obligatoria ante la inadmisión de prueba en sala (arts. 270 y 285.2 LEC).');
+    if (cs.cred < 65) reasons.push(`Tu credibilidad en estrado cayó al ${cs.cred}% (demasiadas objeciones erróneas o intentos de aportar prueba ilícita en sala).`);
+    if (cs.bal < 16) reasons.push('La balanza procesal en la Sala 4 quedó demasiado baja para lograr una estimación íntegra ejemplar.');
     if (!cs.flags.clara_confeso) reasons.push('No lograste que Clara confiara plenamente en ti para entregarte la Carta en Tinta Negra.');
-    if (!cs.flags.mateu_aliado) reasons.push('No blindaste el hogar de Mateu (LAU 2026) para que subiera al estrado con el Cuaderno del Invernadero.');
+    if (!cs.flags.mateu_aliado) reasons.push('No blindaste el hogar de Mateu (RDL 29/2026) para que subiera al estrado con el Cuaderno del Invernadero.');
     if (cs.flags.pacto_turbio_ines || cs.etica < 0) reasons.push('Cruzaste una línea ética o de confidencialidad que Doña Amparo censuró en sala.');
     if (cs.alertaRival >= 2) reasons.push('Enseñaste tus cartas antes de tiempo, permitiendo a Beatriz anticipar tu estrategia.');
     if ((cs.corkHits || 0) < 2) reasons.push(`Fijaste solo ${cs.corkHits || 0}/3 hilos acertados en el Corcho del Despacho.`);
     if ((cs.closingHits || 0) < 2) reasons.push(`Acertaste solo ${cs.closingHits || 0}/3 pilares en el Alegato Final.`);
+    if (!reasons.length) reasons.push('Pequeños tropiezos acumulados en sala impidieron alcanzar la Sentencia Magistral.');
     return reasons;
   }
 
@@ -171,6 +182,16 @@ window.CASE_ENGINE = (function () {
       osc.start();
       osc.stop(ctx.currentTime + 0.23);
     } catch (e) {}
+  }
+
+  function renderContextBar(leadText, kicker) {
+    if (!leadText) return '';
+    return `
+      <div class="caso-context-bar">
+        <span class="caso-context-kicker">${kicker || '📖 Contexto de la escena'}</span>
+        ${leadText}
+      </div>
+    `;
   }
 
   function renderAudioWidget(audioId) {
@@ -226,7 +247,6 @@ window.CASE_ENGINE = (function () {
     });
   }
 
-  // Visual Novel multi-turn dialogue block (interactive reveal with instant "Ver todo" option!)
   function renderDialogBlock(lines, vnKey, cs) {
     if (!lines || !lines.length) return { html: '', done: true };
     const DATA = window.CASE_DATA;
@@ -325,6 +345,7 @@ window.CASE_ENGINE = (function () {
     `;
   }
 
+  // Keyboard-accessible Expediente & Evidence Picker Sheet!
   function renderExpedienteSheet(cs, onClose, pickMode) {
     const DATA = window.CASE_DATA;
     const sheetRoot = document.createElement('div');
@@ -337,15 +358,26 @@ window.CASE_ENGINE = (function () {
             const ev = DATA.EVIDENCE[id];
             if (!ev) return '';
             const isLetter = id === 'ev_carpeta_negra' && !pickMode;
+            if (pickMode) {
+              return `
+                <button type="button" class="caso-ev-btn" data-pick-ev="${ev.id}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                    <strong style="font-size:14px;color:#22183A;">${ev.icon} ${ev.title}</strong>
+                    <span style="font-size:10.5px;font-weight:800;background:#F3E8FF;color:#7E0060;padding:2px 8px;border-radius:999px;">${ev.tag}</span>
+                  </div>
+                  <p style="margin:0;font-size:12.8px;line-height:1.45;color:#4B3D5C;">${ev.summary}</p>
+                  <div style="margin-top:7px;font-size:12px;font-weight:900;color:#DC2626;">⚡ Elegir esta prueba para ¡OBJECIÓN!</div>
+                </button>
+              `;
+            }
             return `
-              <div class="caso-ev-item ${pickMode ? 'clickable' : ''}" data-pick-ev="${ev.id}">
+              <div class="caso-ev-item">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
                   <strong style="font-size:14px;color:#22183A;">${ev.icon} ${ev.title}</strong>
                   <span style="font-size:10.5px;font-weight:800;background:#F3E8FF;color:#7E0060;padding:2px 8px;border-radius:999px;">${ev.tag}</span>
                 </div>
                 <p style="margin:0;font-size:12.8px;line-height:1.45;color:#4B3D5C;">${ev.summary}</p>
                 ${isLetter ? `<div style="margin-top:10px;">${renderLetterCard()}</div>` : ''}
-                ${pickMode ? '<div style="margin-top:7px;font-size:12px;font-weight:900;color:#DC2626;">👆 Tocar para gritar ¡OBJECIÓN! con esta prueba</div>' : ''}
               </div>
             `;
           }).join('')
@@ -374,7 +406,7 @@ window.CASE_ENGINE = (function () {
         : '<p style="font-size:13.5px;color:#6B5D7A;">Tus decisiones quedarán registradas aquí. Su valoración jurídica completa se revelará tras la Sentencia.</p>';
 
       sheetRoot.innerHTML = `
-        <div class="caso-sheet">
+        <div class="caso-sheet" role="dialog" aria-modal="true" aria-label="Expediente del Caso">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <strong style="font-size:16px;color:#22183A;">${pickMode ? '⚖️ Elige la prueba para ¡OBJECIÓN!' : '📁 Expediente · Villa Miralles'}</strong>
             <button type="button" class="caso-hud-btn" style="background:#22183A;color:#FFF;" id="caso-sheet-close">✕ Cerrar</button>
@@ -386,7 +418,7 @@ window.CASE_ENGINE = (function () {
               <button type="button" class="caso-sheet-tab ${tab === 'personas' ? 'active' : ''}" data-stab="personas">👥 Personajes</button>
               <button type="button" class="caso-sheet-tab ${tab === 'notas' ? 'active' : ''}" data-stab="notas">📝 Decisiones (${decisionsTakenCount(cs)})</button>
             </div>
-          ` : ''}
+          ` : '<div class="caso-guide-box">Selecciona la prueba concreta que desmiente la afirmación que el testigo acaba de hacer en pantalla.</div>'}
           <div>
             ${tab === 'pruebas' ? evHtml : tab === 'audios' ? audHtml : tab === 'personas' ? charsHtml : notesHtml}
           </div>
@@ -495,6 +527,10 @@ window.CASE_ENGINE = (function () {
           </div>
         </div>
 
+        <div class="caso-guide-box" style="background:rgba(255,255,255,0.1);border-color:rgba(255,209,102,0.3);color:#F3ECFA;">
+          🔎 <strong>Cómo inspeccionar:</strong> Lee cada párrafo del papel y <strong>toca los pasajes que te parezcan sospechosos o ilegales</strong> para subrayarlos.${lb.canFlip ? ' Pulsa <strong>«🔄 Voltear al trasluz»</strong> para mirar detrás de la hoja.' : ''}
+        </div>
+
         <div class="caso-doc-sheet ${cs.lightboxBacklit && lb.canFlip ? 'backlit' : ''}">
           <div class="caso-doc-header">
             <h4>${side === 'back' ? lb.backHeader : lb.frontHeader}</h4>
@@ -565,7 +601,7 @@ window.CASE_ENGINE = (function () {
               <h2 class="caso-cover-title">${DATA.meta.title}</h2>
               <p class="caso-cover-sub">
                 <strong>${DATA.meta.subtitle}</strong><br/>
-                Ponte la toga en tu primer gran pleito civil y societario. Cada decisión que tomes moldeará el juicio, tus testigos y las pruebas en sala sin avisarte si has acertado o caído en una trampa: solo al escuchar la <strong>Sentencia</strong> descubrirás uno de los <strong>5 finales</strong> y la Autopsia completa de tu actuación.
+                Ponte en la piel de Marta en su primer gran pleito civil y societario (octubre–noviembre de 2026). Nadie te dirá sobre la marcha si tus decisiones son acertadas: cada paso moldea tus aliados, tus pruebas y cuál de los <strong>5 finales</strong> obtendrás al escuchar la Sentencia.
               </p>
               ${bestTag ? `<div style="margin-bottom:12px;font-size:12.5px;font-weight:800;color:#FFD166;">Mejor desenlace logrado: ${bestTag}</div>` : ''}
               <div style="display:flex;flex-direction:column;gap:8px;">
@@ -574,6 +610,19 @@ window.CASE_ENGINE = (function () {
                 </button>
                 ${hasProgress ? '<button type="button" class="caso-secondary-btn" id="caso-restart-btn" style="background:rgba(255,255,255,0.1);color:#FFF;border-color:rgba(255,255,255,0.28);">🔄 Empezar una partida nueva desde cero</button>' : ''}
               </div>
+            </div>
+          </div>
+
+          <div class="caso-card">
+            <div style="font-weight:800;font-size:13.5px;color:#7E0060;margin-bottom:8px;">🧭 CÓMO SE JUEGA (3 pasos sencillos)</div>
+            <div class="caso-guide-box" style="margin-bottom:8px;">
+              <strong>1. Lee los diálogos y escucha los audios:</strong> abre tu <strong>📁 Expediente</strong> arriba en cualquier momento para consultar la Nota Simple, tus pruebas, grabaciones y fichas de personajes.
+            </div>
+            <div class="caso-guide-box" style="margin-bottom:8px;">
+              <strong>2. Investiga y deduce:</strong> examina papeles reales en la Mesa de Luz, contrasta si quieres las coartadas de València y Alacant fuera del juego y fija tu teoría en el Corcho.
+            </div>
+            <div class="caso-guide-box" style="margin-bottom:0;">
+              <strong>3. Defiende el caso en la Sala 4:</strong> presiona a los testigos, presenta la prueba lícita exacta con <strong>¡OBJECIÓN!</strong> y descubre tras la Sentencia la Autopsia completa de cada decisión.
             </div>
           </div>
 
@@ -591,9 +640,6 @@ window.CASE_ENGINE = (function () {
                 `;
               }).join('')}
             </div>
-            <p style="margin:6px 0 0;font-size:12.5px;line-height:1.45;color:#5C4E6D;">
-              💡 <strong>Consejo de detective:</strong> Algunas coartadas mencionan direcciones, autopistas y fechas <em>reales</em> de València y Alacant. Contrastarlas fuera del juego puede marcar la diferencia en la Sala 4.
-            </p>
           </div>
         </div>
       `;
@@ -601,7 +647,8 @@ window.CASE_ENGINE = (function () {
       container.querySelector('#caso-start-btn').addEventListener('click', () => {
         if (host.sfxTap) host.sfxTap();
         cs.started = true;
-        saveCheckpoint(cs, 1, 'story');
+        // Only create Act 1 checkpoint on fresh start — never overwrite current Act checkpoint on Resume!
+        if (!hasProgress) saveCheckpoint(cs, 1, 'story');
         persistAndRedraw();
       });
       const rBtn = container.querySelector('#caso-restart-btn');
@@ -665,7 +712,7 @@ window.CASE_ENGINE = (function () {
       });
     }
 
-    // ---------- 1. STORY STEP (WITH VISUAL NOVEL DIALOGUE!) ----------
+    // ---------- 1. STORY STEP ----------
     if (step.type === 'story') {
       let storyDialog = step.dialog;
       if (step.id === 'act4_negociacion_intro' && storyDialog && storyDialog.length) {
@@ -679,44 +726,48 @@ window.CASE_ENGINE = (function () {
         };
       }
       const dlg = renderDialogBlock(storyDialog, step.id, cs);
+      const osintReady = !step.osintChallenge || !!cs.osintAnswered[step.osintChallenge.flag];
+
       container.innerHTML = `
         <div class="caso-root">
           ${renderHUD(cs, step)}
           ${renderStage(step.scene, step.speaker)}
+          ${renderContextBar(step.sceneLead)}
           <div class="caso-card">
             ${step.audio ? renderAudioWidget(step.audio) : ''}
             ${dlg.html}
             ${dlg.done ? renderOsintCard(step.osintChallenge, cs) : ''}
-            ${dlg.done ? `<button type="button" class="caso-primary-btn" style="margin-top:14px;" id="caso-next-btn">${step.nextLabel || 'Continuar →'}</button>` : ''}
+            ${dlg.done ? `<button type="button" class="caso-primary-btn" style="margin-top:14px;${osintReady ? '' : 'opacity:0.55;'}" id="caso-next-btn" ${osintReady ? '' : 'disabled'}>${osintReady ? (step.nextLabel || 'Continuar →') : 'Responde primero el apunte de campo arriba'}</button>` : ''}
           </div>
         </div>
       `;
       wireHUD();
       if (dlg.done) {
         wireOsint(step.osintChallenge);
-        container.querySelector('#caso-next-btn').addEventListener('click', () => {
-          if (host.sfxTap) host.sfxTap();
-          cs.stepIdx = Math.min(cs.stepIdx + 1, DATA.STEPS.length - 1);
-          persistAndRedraw();
-        });
+        const nxt = container.querySelector('#caso-next-btn');
+        if (nxt && osintReady) {
+          nxt.addEventListener('click', () => {
+            if (host.sfxTap) host.sfxTap();
+            cs.stepIdx = Math.min(cs.stepIdx + 1, DATA.STEPS.length - 1);
+            persistAndRedraw();
+          });
+        }
       }
       return;
     }
 
-    // ---------- 2. LEGAL / TACTICAL DECISION STEP (ZERO SPOILERS!) ----------
+    // ---------- 2. LEGAL / TACTICAL DECISION STEP ----------
     if (step.type === 'decision') {
       const chosenIdx = cs.stepAnswered[step.id];
       const answered = chosenIdx !== undefined;
       const chosenOpt = answered ? step.options[chosenIdx] : null;
 
-      // Dynamic courtroom opening dialogue for Act V!
       let dynDialog = step.dialog || null;
       if (step.id === 'act5_apertura') {
-        const proofsEarned = [];
-        if (cs.flags.reverso_descubierto) proofsEarned.push('el informe del reverso al trasluz');
-        if (cs.flags.mateu_aliado) proofsEarned.push('el Cuaderno del Invernadero entregado por Mateu');
-        if (cs.flags.clara_confeso) proofsEarned.push('la Carta Lacrada en tinta negra de Doña Consuelo');
-        const proofStr = proofsEarned.length ? proofsEarned.join(', ') : 'los documentos recabados durante la instrucción';
+        const lateProofs = [];
+        if (cs.flags.mateu_aliado) lateProofs.push('el Cuaderno del Invernadero entregado tarde por Mateu');
+        if (cs.flags.clara_confeso) lateProofs.push('la Carta Lacrada en tinta negra que Clara desbloqueó después');
+        const proofStr = lateProofs.length ? lateProofs.join(' y ') : 'la ampliación pericial sobrevenida tras presentar la demanda';
         dynDialog = [
           { speaker: 'amparo', text: '«Se abre la sesión en la Sala 4 de la Ciutat de la Justícia. Veo en estrados a mi antigua alumna, la señora Valls, y a la joven letrada de la parte actora. Escuchen la apertura.»' },
           { speaker: 'alvaro', text: '«(Susurrando a Beatriz desde la bancada) ¿Estás segura de que esto se cierra hoy, Bea? Inés está demasiado callada.»' },
@@ -739,11 +790,14 @@ window.CASE_ENGINE = (function () {
         <div class="caso-root">
           ${renderHUD(cs, step)}
           ${renderStage(step.scene, step.speaker)}
+          ${renderContextBar(step.sceneLead)}
           <div class="caso-card">
             ${step.audio ? renderAudioWidget(step.audio) : ''}
             ${dlg.html}
             ${dlg.done ? `
-              <div class="caso-dialogue-text"><p>${step.intro}</p></div>
+              <div class="caso-guide-box" style="margin-top:6px;">
+                ⚖️ <strong>Tu turno como abogada:</strong> ${step.intro}
+              </div>
               <div class="caso-choices">
                 ${step.options.map((opt, i) => {
                   const cls = answered && i === chosenIdx ? 'is-osint' : '';
@@ -758,7 +812,7 @@ window.CASE_ENGINE = (function () {
               </div>
               ${answered ? `
                 <div class="caso-feedback">
-                  <strong>📌 Decisión ejecutada en el expediente:</strong><br/>
+                  <strong>📌 Qué ocurre tras tu decisión:</strong><br/>
                   ${chosenOpt.reaction}
                 </div>
                 <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-dec-next">Continuar expediente →</button>
@@ -817,13 +871,12 @@ window.CASE_ENGINE = (function () {
         if (loc.evidenceGrant) grantEvidence(cs, loc.evidenceGrant);
         if (loc.audio) unlockAudio(cs, loc.audio);
 
-        // Subphase: Lightbox #1 (Russafa)
         if (cs.agendaSubPhase === 'lightbox' && loc.lightbox) {
           const lbKey = 'loc_' + loc.id;
           container.innerHTML = `
             <div class="caso-root">
               ${renderHUD(cs, step)}
-              ${renderLightboxWidget(loc.lightbox, lbKey, cs, loc.postOsint ? '🔍 Verificar comprobante de la AP-7 →' : '✓ Volver a la Agenda →')}
+              ${renderLightboxWidget(loc.lightbox, lbKey, cs, loc.postOsint ? '🔍 Contrastar comprobante de la AP-7 →' : '✓ Volver a la Agenda →')}
             </div>
           `;
           wireHUD();
@@ -841,13 +894,13 @@ window.CASE_ENGINE = (function () {
           return;
         }
 
-        // Subphase: Real OSINT #2 Card (AP-7) after Lightbox #1!
         if (cs.agendaSubPhase === 'postOsint' && loc.postOsint) {
           const osDone = !!cs.osintAnswered[loc.postOsint.flag];
           container.innerHTML = `
             <div class="caso-root">
               ${renderHUD(cs, step)}
               ${renderStage('despachoDia', 'pau')}
+              ${renderContextBar('Pau te señala el ticket de peaje de la AP-7 fechado el 14 de septiembre de 2026 que acabas de subrayar en la Mesa de Luz.', '🔎 Pausa de investigación')}
               <div class="caso-card">
                 ${renderOsintCard(loc.postOsint, cs)}
                 ${osDone ? '<button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-postosint-done">✓ Completar visita en Russafa y volver a la Agenda →</button>' : ''}
@@ -869,7 +922,6 @@ window.CASE_ENGINE = (function () {
           return;
         }
 
-        // Subphase: Separate Interpersonal Roleplay Choice with Clara!
         if (cs.agendaSubPhase === 'roleplay' && loc.roleplayChoice) {
           const rp = loc.roleplayChoice;
           const rpIdx = cs.roleplayAnswered[loc.id];
@@ -879,8 +931,9 @@ window.CASE_ENGINE = (function () {
             <div class="caso-root">
               ${renderHUD(cs, step)}
               ${renderStage('villa', 'clara')}
+              ${renderContextBar('Has despachado ya la respuesta registral a Beatriz. Ahora estás a solas con Clara en su taller de Altea: la forma en que la trates decidirá si confía en ti.', '🤝 Momento clave con tu clienta')}
               <div class="caso-card">
-                <div style="font-weight:800;font-size:14.8px;color:#22183A;margin-bottom:8px;">🤝 ${rp.prompt}</div>
+                <div style="font-weight:800;font-size:14.8px;color:#22183A;margin-bottom:8px;">${rp.prompt}</div>
                 <div class="caso-choices">
                   ${rp.options.map((o, i) => {
                     const cls = rpAnswered && i === rpIdx ? 'is-osint' : '';
@@ -938,7 +991,6 @@ window.CASE_ENGINE = (function () {
           return;
         }
 
-        // Subphase: Full Readable Black-Ink Letter!
         if (cs.agendaSubPhase === 'letter') {
           container.innerHTML = `
             <div class="caso-root">
@@ -946,7 +998,7 @@ window.CASE_ENGINE = (function () {
               <div class="caso-card">
                 ${renderLetterCard()}
                 <div class="caso-feedback" style="margin-top:12px;">
-                  <strong>✉️ Guardada en tu Expediente:</strong> Ahora comprendes la trampa póstuma de Doña Consuelo y el perdón hacia Héctor. Podrás releer esta carta en cualquier momento desde tu Expediente.
+                  <strong>✉️ Guardada en tu Expediente:</strong> Ahora conoces el plan póstumo de Doña Consuelo y podrás releer esta carta en cualquier momento desde tu Expediente.
                 </div>
                 <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-letter-done">✓ Guardar la Carta en Tinta Negra y volver a la Agenda →</button>
               </div>
@@ -963,7 +1015,6 @@ window.CASE_ENGINE = (function () {
           return;
         }
 
-        // Main location scene (Visual Novel Dialogue + Optional Audio + Optional OSINT + Legal Question)
         const q = loc.legalQuestion;
         const ansKey = 'locq_' + loc.id;
         const chosenIdx = cs.stepAnswered[ansKey];
@@ -974,40 +1025,44 @@ window.CASE_ENGINE = (function () {
           : loc.dialog;
         const dlg = renderDialogBlock(lines, 'loc_' + loc.id, cs);
         const sceneKey = loc.id === 'russafa' ? 'despachoDia' : loc.id === 'colon' ? 'colon' : loc.id === 'carme' ? 'carme' : loc.id === 'invernadero' ? 'invernadero' : 'villa';
+        const locOsintReady = !loc.osintChallenge || !!cs.osintAnswered[loc.osintChallenge.flag];
 
         container.innerHTML = `
           <div class="caso-root">
             ${renderHUD(cs, step)}
             ${renderStage(sceneKey, loc.speaker)}
+            ${renderContextBar(loc.sceneLead)}
             <div class="caso-card">
               <div style="font-size:11.5px;font-weight:800;color:#830065;margin-bottom:6px;">${loc.badge} · ${loc.title}</div>
               ${loc.audio ? renderAudioWidget(loc.audio) : ''}
               ${dlg.html}
               ${dlg.done ? `
                 ${renderOsintCard(loc.osintChallenge, cs)}
-                <hr style="border:none;border-top:1px dashed #DFD4EB;margin:14px 0;" />
-                <div style="font-weight:800;font-size:14.5px;color:#22183A;margin-bottom:8px;">⚖️ ${q.prompt}</div>
-                <div class="caso-choices">
-                  ${q.options.map((opt, i) => {
-                    const cls = answered && i === chosenIdx ? 'is-osint' : '';
-                    const dim = answered && i !== chosenIdx ? 'style="opacity:0.55;"' : '';
-                    return `
-                      <button type="button" class="caso-choice-btn ${cls}" ${dim} data-loc-opt="${i}" ${answered ? 'disabled' : ''}>
-                        <span class="caso-choice-letter">${['A', 'B', 'C', 'D'][i]}</span>
-                        <span>${opt.text}</span>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-                ${answered ? `
-                  <div class="caso-feedback">
-                    <strong>📌 Reacción en escena:</strong><br/>
-                    ${chosenOpt.reaction}
+                ${locOsintReady ? `
+                  <hr style="border:none;border-top:1px dashed #DFD4EB;margin:14px 0;" />
+                  <div class="caso-guide-box">⚖️ <strong>Tu decisión en esta visita:</strong> ${q.prompt}</div>
+                  <div class="caso-choices">
+                    ${q.options.map((opt, i) => {
+                      const cls = answered && i === chosenIdx ? 'is-osint' : '';
+                      const dim = answered && i !== chosenIdx ? 'style="opacity:0.55;"' : '';
+                      return `
+                        <button type="button" class="caso-choice-btn ${cls}" ${dim} data-loc-opt="${i}" ${answered ? 'disabled' : ''}>
+                          <span class="caso-choice-letter">${['A', 'B', 'C', 'D'][i]}</span>
+                          <span>${opt.text}</span>
+                        </button>
+                      `;
+                    }).join('')}
                   </div>
-                  ${chosenOpt.unlockAudio ? renderAudioWidget(chosenOpt.unlockAudio) : ''}
-                  <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-loc-next">
-                    ${loc.lightbox ? '🔍 Abrir Mesa de Luz #1 (Inspeccionar papeles) →' : loc.roleplayChoice ? '💬 Hablar en privado con Clara →' : '✓ Completar visita y volver a la Agenda →'}
-                  </button>
+                  ${answered ? `
+                    <div class="caso-feedback">
+                      <strong>📌 Reacción en escena:</strong><br/>
+                      ${chosenOpt.reaction}
+                    </div>
+                    ${chosenOpt.unlockAudio ? renderAudioWidget(chosenOpt.unlockAudio) : ''}
+                    <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-loc-next">
+                      ${loc.lightbox ? '🔍 Abrir Mesa de Luz #1 (Inspeccionar papeles) →' : loc.roleplayChoice ? '💬 Hablar en privado con Clara →' : '✓ Completar visita y volver a la Agenda →'}
+                    </button>
+                  ` : ''}
                 ` : ''}
               ` : ''}
             </div>
@@ -1016,7 +1071,7 @@ window.CASE_ENGINE = (function () {
         wireHUD();
         if (dlg.done) {
           wireOsint(loc.osintChallenge);
-          if (!answered) {
+          if (locOsintReady && !answered) {
             container.querySelectorAll('[data-loc-opt]').forEach(btn => {
               btn.addEventListener('click', () => {
                 const idx = Number(btn.dataset.locOpt);
@@ -1040,7 +1095,7 @@ window.CASE_ENGINE = (function () {
                 softRedraw();
               });
             });
-          } else {
+          } else if (locOsintReady && answered) {
             container.querySelector('#caso-loc-next').addEventListener('click', () => {
               if (host.sfxTap) host.sfxTap();
               if (loc.lightbox) {
@@ -1061,7 +1116,6 @@ window.CASE_ENGINE = (function () {
         return;
       }
 
-      // Agenda Overview Screen
       const doneCount = cs.agendaDone.length;
       const canAdvance = doneCount >= 3;
       const allDone = doneCount >= step.locationsOrder.length;
@@ -1069,13 +1123,14 @@ window.CASE_ENGINE = (function () {
       container.innerHTML = `
         <div class="caso-root">
           ${renderHUD(cs, step)}
+          ${renderContextBar('Martes 27 de octubre de 2026. Tienes dos días antes de la negociación para investigar entre València y Alacant, reunir pruebas y ganarte testigos clave. Toca cualquier destino para empezar esa visita.', '🗺️ Fase de Investigación de Campo')}
           <div class="caso-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-              <strong style="font-size:16px;color:#22183A;">🗺️ Agenda de Instrucción (València ↔ Alacant)</strong>
+              <strong style="font-size:16px;color:#22183A;">Agenda de Instrucción (València ↔ Alacant)</strong>
               <span style="font-size:11.5px;font-weight:800;background:#FEF3C7;color:#92400E;padding:4px 10px;border-radius:999px;">Visitas: ${doneCount} / 5</span>
             </div>
-            <p style="margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#4B3D5C;">
-              Investiga cada punto clave entre València y Alacant para reunir testigos, documentos y grabaciones. <strong>Necesitas al menos 3 visitas</strong> para pasar al Acto III (completar las 5 te dará todos los aliados y pruebas).
+            <p style="margin:0 0 12px;font-size:13.2px;line-height:1.45;color:#4B3D5C;">
+              Necesitas completar <strong>al menos 3 visitas</strong> para pasar a la noche del Acto III. <em>Consejo: visitar las 5 localizaciones (empezando por Russafa si quieres llegar preparada a Altea) te dará la foto completa y todos los aliados posibles.</em>
             </p>
             <div class="caso-agenda-grid">
               ${step.locationsOrder.map(id => {
@@ -1173,6 +1228,7 @@ window.CASE_ENGINE = (function () {
       container.innerHTML = `
         <div class="caso-root">
           ${renderHUD(cs, step)}
+          ${renderContextBar(step.sceneLead)}
           ${renderLightboxWidget(step, step.id, cs, '📌 Llevar hallazgos al Corcho del Despacho →')}
         </div>
       `;
@@ -1184,7 +1240,7 @@ window.CASE_ENGINE = (function () {
       return;
     }
 
-    // ---------- 5. ACT III CORKBOARD (EARNED DEDUCTION OF INÉS!) ----------
+    // ---------- 5. ACT III CORKBOARD ----------
     if (step.type === 'corkboard') {
       const pickedCount = step.slots.filter(s => cs.corkPicked[s.id] !== undefined).length;
       const allPicked = pickedCount === step.slots.length;
@@ -1193,6 +1249,7 @@ window.CASE_ENGINE = (function () {
         <div class="caso-root">
           ${renderHUD(cs, step)}
           ${renderStage(step.scene, 'pau')}
+          ${renderContextBar(step.sceneLead)}
           <div class="caso-cork">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <strong style="font-size:15px;color:#FFD166;">${step.title}</strong>
@@ -1262,26 +1319,25 @@ window.CASE_ENGINE = (function () {
       return;
     }
 
-    // ---------- 6. DOUBLE ACE ATTORNEY CROSS-EXAMINATION (INÉS & BEATRIZ/ÁLVARO!) ----------
+    // ---------- 6. DOUBLE ACE ATTORNEY CROSS-EXAMINATION ----------
     if (step.type === 'cross') {
       if (!cs.crossState) cs.crossState = {};
       if (!cs.crossState[step.id]) {
-        cs.crossState[step.id] = { idx: 0, pressed: {}, partialDone: {}, solved: false, partialMsg: null };
+        cs.crossState[step.id] = { idx: 0, pressed: {}, partialDone: {}, solved: false, solvedTitle: null, solvedText: null, partialMsg: null };
       }
       const cst = cs.crossState[step.id];
       const st = step.statements[cst.idx] || step.statements[0];
       const pressed = !!cst.pressed[st.id];
       const displayQuote = pressed && st.pressedText ? st.pressedText : st.text;
 
-      // Live Witness Cameo banners when allies earned in Act II step up in court!
       let allyCameo = '';
       if (step.id === 'act5_cross1' && cst.solved && cs.flags.mateu_aliado) {
         allyCameo = `
           <div class="caso-vn-bubble" style="margin-top:10px;background:#FEFCE8;border-color:#CA8A04;">
             <img class="caso-vn-avatar" src="${DATA.CHARACTERS.mateu.img}" alt="Mateu" />
             <div>
-              <div class="caso-vn-speaker">🍋 Testigo en Estrado · Mateu Llopis (Aliado del Acto II)</div>
-              <div class="caso-vn-text">«Juro decir la verdad, Señoría. Yo estaba delante el 20 de septiembre cuando Doña Consuelo partió esa pluma verde en dos sobre el mármol. Y traje el cuaderno entero para que Su Señoría vea que desde el 21 todo está en negro.»</div>
+              <div class="caso-vn-speaker">🍋 Testigo en Estrado · Mateu Llopis</div>
+              <div class="caso-vn-text">«Juro decir la verdad, Señoría. Yo estaba delante el 20 de septiembre de 2026 cuando Doña Consuelo partió esa pluma verde en dos sobre el mármol. Y traje el cuaderno entero para que Su Señoría vea que desde el 21 todo está en negro.»</div>
             </div>
           </div>
         `;
@@ -1290,7 +1346,7 @@ window.CASE_ENGINE = (function () {
           <div class="caso-vn-bubble" style="margin-top:10px;background:#FEFCE8;border-color:#CA8A04;">
             <img class="caso-vn-avatar" src="${DATA.CHARACTERS.hector.img}" alt="Héctor" />
             <div>
-              <div class="caso-vn-speaker">🍷 Testigo en Estrado · Héctor Miralles (Aliado del Acto II)</div>
+              <div class="caso-vn-speaker">🍷 Testigo en Estrado · Héctor Miralles</div>
               <div class="caso-vn-text">«Lo siento, Bea… pero esta vez tu cliente tampoco te contó toda la verdad. Aquí está la servilleta de La Pepica y el historial de quién ha vaciado esta empresa mientras todos miraban hacia otro lado.»</div>
             </div>
           </div>
@@ -1301,6 +1357,7 @@ window.CASE_ENGINE = (function () {
         <div class="caso-root" id="caso-cross-root">
           ${renderHUD(cs, step)}
           ${renderStage(step.scene, step.witness)}
+          ${renderContextBar(step.sceneLead)}
           <div class="caso-testimony-box">
             <div class="caso-testimony-dots">
               <strong style="font-size:13.5px;color:#830065;">${step.title}</strong>
@@ -1308,12 +1365,17 @@ window.CASE_ENGINE = (function () {
                 ${step.statements.map((s, idx) => `<span class="caso-dot ${idx === cst.idx ? 'active' : ''} ${cst.pressed[s.id] ? 'pressed' : ''}"></span>`).join('')}
               </div>
             </div>
-            <p style="margin:0 0 10px;font-size:12.5px;color:#5C4E6D;">${step.subtitle}</p>
+
+            ${!cst.solved ? `
+              <div class="caso-guide-box">
+                ⚖️ <strong>Cómo interrogar:</strong> 1) Muévete entre las frases con <strong>◀ ▶</strong> · 2) Pulsa <strong>💬 PRESIONAR</strong> en una frase sospechosa para obligar al testigo a concretar · 3) Pulsa <strong>⚡ ¡OBJECIÓN!</strong> y elige la prueba lícita exacta que desmiente esa frase.
+              </div>
+            ` : ''}
 
             ${cst.solved ? `
               <div class="caso-feedback">
-                <strong style="font-size:15px;color:#830065;">🔥 ${step.successTitle}</strong><br/><br/>
-                ${step.successText}
+                <strong style="font-size:15px;color:#830065;">🔥 ${cst.solvedTitle || step.successTitle}</strong><br/><br/>
+                ${cst.solvedText || step.successText}
               </div>
               ${allyCameo}
               <button type="button" class="caso-primary-btn" style="margin-top:12px;" id="caso-cross-next">Continuar la vista oral →</button>
@@ -1334,10 +1396,10 @@ window.CASE_ENGINE = (function () {
               ` : ''}
               <div id="caso-cross-err"></div>
               <div class="caso-cross-nav">
-                <button type="button" class="caso-btn-nav" id="caso-st-prev" aria-label="Anterior">◀</button>
+                <button type="button" class="caso-btn-nav" id="caso-st-prev" aria-label="Declaración anterior">◀</button>
                 <button type="button" class="caso-btn-press" id="caso-st-press">💬 PRESIONAR</button>
                 <button type="button" class="caso-btn-object" id="caso-st-obj">⚡ ¡OBJECIÓN!</button>
-                <button type="button" class="caso-btn-nav" id="caso-st-next" aria-label="Siguiente">▶</button>
+                <button type="button" class="caso-btn-nav" id="caso-st-next" aria-label="Declaración siguiente">▶</button>
               </div>
             `}
           </div>
@@ -1370,11 +1432,10 @@ window.CASE_ENGINE = (function () {
         });
         container.querySelector('#caso-st-obj').addEventListener('click', () => {
           if (host.sfxTap) host.sfxTap();
-          // Enforce pressing when witness hasn't yet committed to the hidden slip!
           if (st.requirePress && !cst.pressed[st.id]) {
             const errEl = container.querySelector('#caso-cross-err');
             if (errEl) {
-              errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo levanta su lápiz verde: «Aún no ha concretado ese extremo en el interrogatorio, letrada. <strong>PRESIONE</strong> primero esta declaración para fijar el detalle en acta antes de presentar prueba.»</div>`;
+              errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo levanta su lápiz verde: «Aún no ha concretado ese extremo en el interrogatorio, letrada. Pulse primero <strong>💬 PRESIONAR</strong> para fijar el detalle en acta antes de presentar prueba.»</div>`;
             }
             return;
           }
@@ -1398,6 +1459,8 @@ window.CASE_ENGINE = (function () {
               const rootEl = container.querySelector('#caso-cross-root');
               if (rootEl) rootEl.classList.add('caso-shake');
               cst.solved = true;
+              cst.solvedTitle = st.customSuccessTitle || step.successTitle;
+              cst.solvedText = st.customSuccessText || step.successText;
               cs.cred = clamp(cs.cred + 8, 0, 100);
               cs.bal = clamp(cs.bal + 10, -50, 50);
               setTimeout(() => softRedraw(), 420);
@@ -1407,7 +1470,7 @@ window.CASE_ENGINE = (function () {
                 if (host.sfxTap) host.sfxTap();
                 const errEl = container.querySelector('#caso-cross-err');
                 if (errEl) {
-                  errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo arquea la ceja: «Presenta ese documento pero en su instrucción no supo demostrar qué dato real lo contradecía. Pruebe con otra prueba sólida de su expediente.»</div>`;
+                  errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo arquea la ceja: «Presenta ese documento, pero en su instrucción no supo demostrar qué dato real lo contradecía. Pruebe con otra prueba sólida de su expediente.»</div>`;
                 }
               } else {
                 playGavelSfx(host);
@@ -1427,7 +1490,7 @@ window.CASE_ENGINE = (function () {
               cs.bal = clamp(cs.bal - 5, -50, 50);
               const errEl = container.querySelector('#caso-cross-err');
               if (errEl) {
-                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo golpea con el lápiz verde: «Esa prueba no contradice de forma directa esta afirmación concreta, letrada. Revise las declaraciones, presione para fijar contradicciones y elija el documento exacto.»</div>`;
+                errEl.innerHTML = `<div class="caso-feedback" style="margin-bottom:10px;">🔨 Doña Amparo golpea con el lápiz verde: «Esa prueba no contradice directamente esta declaración concreta, letrada. Revise qué documento prueba exactamente esta fecha o afirmación.»</div>`;
               }
             }
           }, true);
@@ -1443,6 +1506,7 @@ window.CASE_ENGINE = (function () {
         <div class="caso-root">
           ${renderHUD(cs, step)}
           ${renderStage(step.scene, step.speaker)}
+          ${renderContextBar(step.sceneLead)}
           <div class="caso-card">
             <strong style="font-size:15.5px;color:#22183A;">${step.title}</strong>
             <p style="margin:5px 0 12px;font-size:13.3px;color:#4B3D5C;">${step.subtitle}</p>
@@ -1497,7 +1561,7 @@ window.CASE_ENGINE = (function () {
       return;
     }
 
-    // ---------- 8. ENDING + FULL POST-CASE JURIDICAL AUTOPSY ----------
+    // ---------- 8. ENDING + FULL DETAILED AUTOPSY ----------
     const endCode = computeEnding(cs);
     const ending = DATA.ENDINGS[endCode];
     const rankOrder = { S: 5, A: 4, B: 3, C: 2, D: 1 };
@@ -1513,12 +1577,16 @@ window.CASE_ENGINE = (function () {
     const passedChecks = passedAuditCount(cs);
     const syncPct = Math.round((passedChecks / totalChecks) * 100);
     const osintScore = osintCount(cs);
-    const gaps = endCode === 'S' ? [] : missingForIdeal(cs);
+    const gaps = missingForIdeal(cs, endCode);
+    const wentToTrial = !cs.flags.pacto_pasillo_aceptado;
+
+    const corkStep = DATA.STEPS.find(s => s.type === 'corkboard');
+    const closingStep = DATA.STEPS.find(s => s.type === 'closing');
 
     const osintBreakdown = [
       { flag: 'pepica_pillada', title: '🗺️ Coartada geográfica La Pepica vs. Ciutat de la Justícia', ideal: 'Son ~4,5 km (>50 min a pie) entre Av. Prof. López Piñero 14 y el Passeig de Neptú 6 (Malvarrosa).' },
-      { flag: 'ap7_pillado', title: '🛣️ Ticket de Peaje AP-7 (14/09/2024)', ideal: 'La autopista AP-7 entre Alicante y Tarragona dejó de ser de peaje el 1 de enero de 2020.' },
-      { flag: 'mascleta_pillada', title: '🧨 Mascletà del 20 de marzo de 2024', ideal: 'Las Fallas acaban el 19 de marzo con la Cremà: el 20 de marzo no hay Mascletà en València.' }
+      { flag: 'ap7_pillado', title: '🛣️ Ticket de Peaje AP-7 (14/09/2026)', ideal: 'La autopista AP-7 entre Alicante y Tarragona dejó de ser de peaje el 1 de enero de 2020.' },
+      { flag: 'mascleta_pillada', title: '🧨 Mascletà del 20 de marzo de 2026', ideal: 'Las Fallas acaban el 19 de marzo con la Cremà: el 20 de marzo no hay Mascletà en València.' }
     ];
 
     container.innerHTML = `
@@ -1533,8 +1601,9 @@ window.CASE_ENGINE = (function () {
             <p class="caso-cover-sub" style="font-style:italic;color:#F8EFE2;">${ending.epilogue}</p>
             <div class="caso-pill-row">
               <span class="caso-pill">🎯 Decisiones jurídicas: ${passedChecks}/${totalChecks} (${syncPct}%)</span>
+              <span class="caso-pill">⚖️ Credibilidad: ${cs.cred}%</span>
               <span class="caso-pill">📌 Corcho: ${cs.corkHits || 0}/3</span>
-              <span class="caso-pill">⚖️ Alegato: ${cs.closingHits || 0}/3</span>
+              ${wentToTrial ? `<span class="caso-pill">🏛️ Alegato: ${cs.closingHits || 0}/3</span>` : ''}
               <span class="caso-pill">🔍 Campo: ${osintScore}/3</span>
             </div>
           </div>
@@ -1543,16 +1612,16 @@ window.CASE_ENGINE = (function () {
         <div class="caso-card">
           <strong style="font-size:16.5px;color:#22183A;">🔬 AUTOPSIA JURÍDICA · Por qué obtuviste el Final ${endCode}</strong>
 
-          ${gaps.length ? `
+          ${endCode === 'S' ? `
+            <div class="caso-feedback good" style="margin:10px 0 12px;">
+              <strong>🏆 ¡Actuación de matrícula de honor!</strong> Cumpliste todos los requisitos jurídicos, procesales, éticos y de aliados para lograr la Sentencia Magistral.
+            </div>
+          ` : `
             <div class="caso-feedback warn" style="margin:10px 0 12px;">
               <strong>🧭 Qué te separó del Final Ideal (Final S):</strong>
               <ul style="margin:6px 0 0;padding-left:18px;font-size:12.8px;">
                 ${gaps.map(g => `<li style="margin-bottom:4px;">${g}</li>`).join('')}
               </ul>
-            </div>
-          ` : `
-            <div class="caso-feedback good" style="margin:10px 0 12px;">
-              <strong>🏆 ¡Actuación de matrícula de honor!</strong> Cumpliste todos los requisitos jurídicos, éticos y de aliados para alcanzar la Sentencia Magistral.
             </div>
           `}
 
@@ -1560,8 +1629,8 @@ window.CASE_ENGINE = (function () {
             <strong style="font-size:13.8px;color:#22183A;">🤝 Aliados y Hallazgos Especiales</strong>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
               <span class="caso-status-pill ${cs.flags.clara_confeso ? 'open' : 'done'}">${cs.flags.clara_confeso ? '✅ Carta en Tinta Negra' : '❌ Sin Carta en Tinta Negra'}</span>
-              <span class="caso-status-pill ${cs.flags.mateu_aliado ? 'open' : 'done'}">${cs.flags.mateu_aliado ? '✅ Mateu en estrado' : '❌ Mateu no declaró'}</span>
-              <span class="caso-status-pill ${cs.flags.hector_aliado ? 'open' : 'done'}">${cs.flags.hector_aliado ? '✅ Héctor en estrado' : '❌ Héctor no declaró'}</span>
+              <span class="caso-status-pill ${cs.flags.mateu_aliado ? 'open' : 'done'}">${cs.flags.mateu_aliado ? (wentToTrial ? '✅ Mateu declaró en sala' : '🤝 Mateu aliado (sin vista)') : '❌ Mateu no colaboró'}</span>
+              <span class="caso-status-pill ${cs.flags.hector_aliado ? 'open' : 'done'}">${cs.flags.hector_aliado ? (wentToTrial ? '✅ Héctor declaró en sala' : '🤝 Héctor aliado (sin vista)') : '❌ Héctor no colaboró'}</span>
               <span class="caso-status-pill ${cs.flags.lph_pillado ? 'open' : 'done'}">${cs.flags.lph_pillado ? '✅ Acta LPH 17.8 detectada' : '🔎 Acta LPH sin revisar'}</span>
             </div>
           </div>
@@ -1583,6 +1652,48 @@ window.CASE_ENGINE = (function () {
               </div>
             `;
           }).join('')}
+
+          ${corkStep && cs.corkDone ? `
+            <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed #DFD4EB;">
+              <strong style="font-size:14.5px;color:#22183A;">📌 Desglose del Corcho (${cs.corkHits || 0}/3)</strong>
+              <div style="margin-top:8px;">
+                ${corkStep.slots.map(sl => {
+                  const selIdx = cs.corkPicked[sl.id];
+                  const selOpt = selIdx !== undefined ? sl.options[selIdx] : null;
+                  const okOpt = sl.options.find(o => o.correct);
+                  const isOk = !!(selOpt && selOpt.correct);
+                  return `
+                    <div class="caso-autopsy-row ${isOk ? 'ok' : 'miss'}">
+                      <strong style="font-size:12.8px;">${isOk ? '✅' : '❌'} ${sl.label}</strong>
+                      ${selOpt ? `<div style="font-size:12px;color:#4B3D5C;margin-top:3px;"><strong>Elegiste:</strong> ${selOpt.text}</div>` : ''}
+                      ${!isOk && okOpt ? `<div style="font-size:12px;color:#166534;margin-top:3px;"><strong>Correcta:</strong> ${okOpt.text}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${closingStep && cs.closingDone && wentToTrial ? `
+            <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed #DFD4EB;">
+              <strong style="font-size:14.5px;color:#22183A;">⚖️ Desglose del Alegato Final (${cs.closingHits || 0}/3)</strong>
+              <div style="margin-top:8px;">
+                ${closingStep.pillars.map(p => {
+                  const selIdx = cs.closingPicked[p.id];
+                  const selOpt = selIdx !== undefined ? p.options[selIdx] : null;
+                  const okOpt = p.options.find(o => o.correct);
+                  const isOk = !!(selOpt && selOpt.correct);
+                  return `
+                    <div class="caso-autopsy-row ${isOk ? 'ok' : 'miss'}">
+                      <strong style="font-size:12.8px;">${isOk ? '✅' : '❌'} ${p.label}</strong>
+                      ${selOpt ? `<div style="font-size:12px;color:#4B3D5C;margin-top:3px;"><strong>Elegiste:</strong> ${selOpt.text}</div>` : ''}
+                      ${!isOk && okOpt ? `<div style="font-size:12px;color:#166534;margin-top:3px;"><strong>Correcta:</strong> ${okOpt.text}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
 
           <div style="margin-top:14px;padding-top:12px;border-top:1.5px dashed #DFD4EB;">
             <strong style="font-size:14.5px;color:#22183A;">🔍 Verificaciones de Campo Reales (${osintScore}/3)</strong>
@@ -1646,6 +1757,7 @@ window.CASE_ENGINE = (function () {
     render,
     stopAudio,
     defaultCaseState,
-    computeEnding
+    computeEnding,
+    missingForIdeal
   };
 })();
